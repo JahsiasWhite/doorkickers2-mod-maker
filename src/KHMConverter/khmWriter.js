@@ -58,6 +58,9 @@ export class KHMWriter {
     const box = new THREE.Box3().setFromBufferAttribute(position);
     const size = new THREE.Vector3();
     box.getSize(size);
+
+    // TODO: I have to center here to look right
+    // This is a hacky way to center the model, but it works for now
     const maxDim = Math.max(size.x, size.y, size.z);
     const scale = 1.0 / maxDim;
     const center = box.getCenter(new THREE.Vector3());
@@ -68,7 +71,7 @@ export class KHMWriter {
     this.writeBones();
 
     // Helpers (none for now)
-    this.writeHelpers();
+    this.writeHelpers(model);
 
     // Meshes
     this.writeMeshes(mesh, position, box);
@@ -87,7 +90,7 @@ export class KHMWriter {
     // sObjectBase
     this.writeString(mesh.name || 'mesh', MAX_NAME);
     this.writeUint32(1); // id
-    this.writeUint32(0); // parent id
+    this.writeUint32(4294967295); // parent id
 
     for (let i = 0; i < 16; i++)
       this.writeFloat32(i === 0 || i === 5 || i === 10 || i === 15 ? 1 : 0); // mat local
@@ -179,9 +182,60 @@ export class KHMWriter {
     this.writeUint8(0);
   }
 
-  writeHelpers() {
-    // TODO: Need to figure these out still, they weren't behaving as expected
-    this.writeUint8(0);
+  writeHelpers(model) {
+    const helpers = model.helpers;
+    if (!helpers) {
+      this.writeUint8(0);
+      return;
+    }
+
+    const count = helpers.length;
+    this.writeUint8(count);
+    if (!count) return;
+
+    let id = 0;
+    for (const helper of helpers) {
+      this.writeString(helper.szName, 48); // name string, fixed length
+
+      this.writeUint32(id++);
+      this.writeUint32(helper.uiParentId);
+
+      const yUpToZUp = new THREE.Matrix4().set(
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      );
+
+      const matLocal = new THREE.Matrix4()
+        .fromArray(helper.matLocal)
+        .multiply(yUpToZUp); // Convert to Z-up
+      const matGlobal = new THREE.Matrix4()
+        .fromArray(helper.matGlobal)
+        .multiply(yUpToZUp); // Convert to Z-up
+
+      const matLocalArray = matLocal.clone().transpose().toArray();
+      const matGlobalArray = matGlobal.clone().transpose().toArray();
+
+      for (const value of matLocalArray) {
+        this.writeFloat32(value);
+      }
+      for (const value of matGlobalArray) {
+        this.writeFloat32(value);
+      }
+    }
   }
 
   writeAnimation() {

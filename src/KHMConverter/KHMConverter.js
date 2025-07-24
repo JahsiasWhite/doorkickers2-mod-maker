@@ -73,6 +73,14 @@ const KHMConverter = ({ setSelectedOption }) => {
     scene.current.add(light);
     scene.current.add(new THREE.AmbientLight(0xffffff, 0.3));
 
+    transform.current.addEventListener('objectChange', () => {
+      const obj = transform.current.object;
+      if (!obj || !obj.userData.isHelper) return;
+
+      // console.log(`🟢 "${obj.name}" moved to`, obj.position, previewModel);
+      updateGLBHelperRotation();
+    });
+
     animate();
   };
 
@@ -90,7 +98,7 @@ const KHMConverter = ({ setSelectedOption }) => {
       // Cleanup helper orbs
       // transform.detach(); // needed? removes controls from the orb
       helperColorMap = {}; // reset color map for helpers
-      renderHelperLegend();
+      renderHelperLegend({});
       removeHelperOrbs(); // TODO: Why does it not remove all in one call??
       removeHelperOrbs();
       removeHelperOrbs();
@@ -156,6 +164,11 @@ const KHMConverter = ({ setSelectedOption }) => {
     // geo.scale(scale, scale, scale);
 
     addVisualHelpers(model, meshMaterial);
+
+    // Add a bounding box helper around the model
+    const box = new THREE.Box3().setFromObject(currentModel);
+    const boxHelper = new THREE.Box3Helper(box, 0xffff00); // yellow wireframe
+    scene.current.add(boxHelper);
   };
 
   const applyDDSTexture = async (e) => {
@@ -183,10 +196,12 @@ const KHMConverter = ({ setSelectedOption }) => {
     meshMaterial.needsUpdate = true;
   };
 
+  let previewGroup = new THREE.Group();
   const handlePreviewGLB = async (e) => {
     if (e.target.files.length === 0) return;
 
     if (previewModel) scene.current.remove(previewModel);
+    if (previewGroup) scene.current.remove(previewGroup);
     if (currentModel) {
       scene.current.remove(currentModel);
 
@@ -212,14 +227,24 @@ const KHMConverter = ({ setSelectedOption }) => {
       const scale = 1.0 / Math.max(size.x, size.y, size.z);
       previewModel.scale.set(scale, scale, scale);
       previewModel.position.sub(center.multiplyScalar(scale));
-      scene.current.add(previewModel);
+      // scene.current.add(previewModel);
+
+      previewGroup.add(previewModel);
+
+      const box2 = new THREE.Box3().setFromObject(previewModel);
+      const boxHelper = new THREE.Box3Helper(box2, 0xffff00); // yellow wireframe
+      previewGroup.add(boxHelper);
+
+      scene.current.add(previewGroup);
     });
   };
 
   const handleRotate = (dir) => {
-    if (previewModel) {
+    if (previewGroup) {
       exportRotationY += (dir * Math.PI) / 2;
-      previewModel.rotation.y = exportRotationY;
+      // previewModel.rotation.y = exportRotationY;
+      previewGroup.rotation.y = exportRotationY;
+      updateGLBHelperRotation();
     }
   };
 
@@ -320,20 +345,20 @@ const KHMConverter = ({ setSelectedOption }) => {
         blob.userData.isHelper = true;
         scene.current.add(blob);
 
-        renderHelperLegend();
+        renderHelperLegend(helperColorMap);
       }
     }
   }
 
   // Shows what colors belong to what helpers
   let helperColorMap = {};
-  function renderHelperLegend(colorMap) {
-    const legend = document.getElementById('helperLegend');
+  function renderHelperLegend(colorMap, documentId = 'helperLegend') {
+    const legend = document.getElementById(documentId);
     if (!legend) return;
 
     legend.style.display = 'block'; // show when helpers exist
     legend.innerHTML = ``;
-    for (const [name, color] of Object.entries(helperColorMap)) {
+    for (const [name, color] of Object.entries(colorMap)) {
       legend.innerHTML += `
        <div>
          <span style="background:${color};"></span>${name}
@@ -359,6 +384,65 @@ const KHMConverter = ({ setSelectedOption }) => {
     });
   }
 
+  const glbHelpers = []; // track manually added helper objects
+  // document.getElementById('addHelperBtn').addEventListener('click', () => {
+  const handleAddHelper = () => {
+    if (!previewModel) {
+      alert('Load a GLB model first.');
+      return;
+    }
+
+    const helperName = prompt(
+      'Enter helper name (e.g., muzzle, optics_socket, optics_socket_pistol, IKHandL, silencer_socket, underbarrel):'
+    );
+    if (!helperName) return;
+
+    // Create sphere helper
+    const sphere = new THREE.Mesh(
+      new THREE.SphereGeometry(0.02),
+      new THREE.MeshBasicMaterial({ color: 0xff00ff }) // pick any starter color
+    );
+
+    // Start at model center
+    const box = new THREE.Box3().setFromObject(previewModel);
+    const center = box.getCenter(new THREE.Vector3());
+    sphere.position.copy(center);
+
+    sphere.name = helperName;
+    sphere.userData.isHelper = true;
+    glbHelpers.push(sphere);
+
+    previewGroup.add(sphere);
+    transform.current.attach(sphere); // auto-attach for placement
+
+    console.log(`🟣 Helper "${helperName}" added at`, sphere.position);
+
+    const color = sphere.material.color.getStyle();
+    renderHelperLegend(
+      Object.fromEntries(glbHelpers.map((h) => [h.name, color])),
+      'helperLegendGLB'
+    );
+
+    previewModel.helpers = glbHelpers;
+  };
+
+  function updateGLBHelperRotation() {
+    const helperData = glbHelpers.map((h, i) => {
+      const matGlobal = h.matrixWorld.clone(); // world transform
+      const matLocal = h.matrix.clone(); // local to parent
+
+      return {
+        helper: h,
+        szName: h.name,
+        uiId: i,
+        uiParentId: glbHelpers.length,
+        matLocal: Array.from(matLocal.elements),
+        matGlobal: Array.from(matGlobal.elements),
+      };
+    });
+    previewModel.helpers = helperData;
+  }
+
   return (
     <div style={{ height: '100%', overflow: 'hidden', background: '#000' }}>
       {/* <div style={{ zIndex: '1', position: 'relative' }}>
@@ -369,11 +453,16 @@ const KHMConverter = ({ setSelectedOption }) => {
 
       <div className="ui-container">
         <div className="ui-warning">
-          This is a work in progress. There are major limitations when
-          converting a GLB to KHM file. There are headers that still need to be
-          added to the model to make it fully functional. For example, "muzzle"
-          defines where the particle effects will emit from the gun{' '}
+          <span style={{ color: 'red' }}>
+            ⚠️ Rotating the GLB model will cause issues. {` `}
+          </span>
+          Helpers do not rotate correctly with the model, so I recommend placing
+          them only after you're done rotating. Additionally, helper placement
+          may need to be mirrored. For example, if you rotate the model 180° to
+          the right, place the helper on the left side to appear on the right.
+          This tool is still a work in progress, so expect some bugs.
         </div>
+
         {/* KHM Panel */}
         <div className="ui-panel" id="khmPanel">
           <h2>KHM Viewer</h2>
@@ -384,7 +473,7 @@ const KHMConverter = ({ setSelectedOption }) => {
             accept=".khm"
             onChange={handleLoadModel}
           />
-          <div id="helperLegend"></div>
+          <div id="helperLegend" className="helperLegend"></div>
           <label htmlFor="ddsInput">DDS Texture</label>
           <input
             type="file"
@@ -406,6 +495,10 @@ const KHMConverter = ({ setSelectedOption }) => {
           />
           <button onClick={() => handleRotate(-1)}>Rotate Left 90°</button>
           <button onClick={() => handleRotate(1)}>Rotate Right 90°</button>
+          <button onClick={handleAddHelper} id="addHelperBtn">
+            + Add Helper
+          </button>
+          <div id="helperLegendGLB" className="helperLegend"></div>
           <button onClick={exportKHM}>Export GLB to KHM</button>
         </div>
       </div>
