@@ -86,8 +86,8 @@ const ItemRoute = ({ type, Component }) => {
 
 const sectionRoutes = (section) => {
   if (!section.items) {
-    const { Component } = section;
-    return (
+    const { Component, type } = section;
+    return [
       <Route
         key={section.path}
         path={section.path}
@@ -96,8 +96,19 @@ const sectionRoutes = (section) => {
             <Component />
           </Page>
         }
-      />
-    );
+      />,
+      type && (
+        <Route
+          key={`${section.path}/item`}
+          path={`${section.path}/:itemId`}
+          element={
+            <Page title={section.title}>
+              <ItemRoute type={type} Component={Component} />
+            </Page>
+          }
+        />
+      ),
+    ];
   }
 
   return [

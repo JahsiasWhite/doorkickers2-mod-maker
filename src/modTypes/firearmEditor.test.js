@@ -27,11 +27,19 @@ const filesByPath = (form) =>
 
 const importFrom = async (xml, type, name, strings = {}) => {
   const doc = parseXml(xml);
-  const ctx = { docs: [doc], binds: collectBinds([doc]), strings, loadFile: null };
-  const node = Array.from(doc.getElementsByTagName(MOD_TYPES[type].importTag)).find(
-    (n) => n.getAttribute('name') === name,
-  );
-  return { ...MOD_TYPES[type].initial, ...(await MOD_TYPES[type].fromXml(node, ctx)) };
+  const ctx = {
+    docs: [doc],
+    binds: collectBinds([doc]),
+    strings,
+    loadFile: null,
+  };
+  const node = Array.from(
+    doc.getElementsByTagName(MOD_TYPES[type].importTag),
+  ).find((n) => n.getAttribute('name') === name);
+  return {
+    ...MOD_TYPES[type].initial,
+    ...(await MOD_TYPES[type].fromXml(node, ctx)),
+  };
 };
 
 describe('localization strings', () => {
@@ -61,7 +69,10 @@ describe('localization strings', () => {
     const form = gun({
       params: [
         { label: 'caliberInfoText', value: '4.6x30mm' },
-        { label: 'operationInfoText', value: '@firearm_operation_semifull_name' },
+        {
+          label: 'operationInfoText',
+          value: '@firearm_operation_semifull_name',
+        },
       ],
     });
     const files = filesByPath(form);
@@ -77,7 +88,11 @@ describe('localization strings', () => {
   });
 
   it('applies to every equipment type', () => {
-    const files = filesByPath({ ...armor.initial, name: 'Vest', tooltip: 'Plate vest' });
+    const files = filesByPath({
+      ...armor.initial,
+      name: 'Vest',
+      tooltip: 'Plate vest',
+    });
     expect(files['localization/mod_armor_vest.txt']).toContain(
       '@mod_armor_vest_name=Plate vest',
     );
@@ -106,7 +121,9 @@ describe('localization strings', () => {
 describe('firearm editor data', () => {
   it('uses only attack types that exist in the game by default', () => {
     const known = new Set(gameData.attackTypes.map((a) => a.name));
-    firearm.initial.attackTypes.forEach((at) => expect(known.has(at.name)).toBe(true));
+    firearm.initial.attackTypes.forEach((at) =>
+      expect(known.has(at.name)).toBe(true),
+    );
   });
 
   it('writes attack types, muzzle flash and sounds from the form', () => {
@@ -114,7 +131,11 @@ describe('firearm editor data', () => {
       gun({
         attackTypes: [
           { name: 'Rangers_RapidFire', rangeMeters: '7' },
-          { name: 'Rangers_CarbineAimedFire', rangeMeters: '9999', disabled: true },
+          {
+            name: 'Rangers_CarbineAimedFire',
+            rangeMeters: '9999',
+            disabled: true,
+          },
         ],
         muzzleFlash: {
           lightTemplate: 'ShotLightLarge',
@@ -174,10 +195,14 @@ describe('firearm editor data', () => {
       'attachSlot="prop_front_rifle"',
     );
     expect(
-      firearm.generate(gun({ model3D: model, inventoryBinding: 'SecondaryWeapon' })),
+      firearm.generate(
+        gun({ model3D: model, inventoryBinding: 'SecondaryWeapon' }),
+      ),
     ).toContain('attachSlot="prop_sidearm"');
     expect(
-      firearm.generate(gun({ model3D: model, modelAttachSlot: 'prop_back_rifle' })),
+      firearm.generate(
+        gun({ model3D: model, modelAttachSlot: 'prop_back_rifle' }),
+      ),
     ).toContain('attachSlot="prop_back_rifle"');
   });
 });
@@ -262,7 +287,10 @@ describe('a weapon mod end to end', () => {
     const zip = new JSZip();
     files.forEach(({ path, content }) => zip.file(path, content));
     const bytes = await zip.generateAsync({ type: 'uint8array' });
-    const imported = await readModFile({ name: 'raider.zip', arrayBuffer: async () => bytes.buffer });
+    const imported = await readModFile({
+      name: 'raider.zip',
+      arrayBuffer: async () => bytes.buffer,
+    });
 
     const [item] = imported.items;
     expect(item.form.tooltip).toBe('Raider SMG');

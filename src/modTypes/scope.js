@@ -22,6 +22,7 @@ const scope = {
   pluralLabel: 'scopes',
   importTag: 'Scope',
   requiresName: true,
+  workshopTag: 'Equipment',
 
   initial: {
     type: 'scope',

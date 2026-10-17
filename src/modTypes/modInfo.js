@@ -12,12 +12,13 @@ const MOD_XML_HELP = `<!--
 -->`;
 
 // The mod.xml every mod needs at its root
-export const generateModXml = ({ title, description, author }) =>
+export const generateModXml = ({ title, description, author }, tags = []) =>
   `${MOD_XML_HELP}\n${render(
     el('Mod', [
       { label: 'title', value: title },
       { label: 'description', value: description },
       { label: 'author', value: author },
+      { label: 'tags', value: tags.join(',') },
       { label: 'gameVersion', value: '100' },
     ]),
   )}\n`;

@@ -25,6 +25,7 @@ const armor = {
   pluralLabel: 'armor',
   importTag: 'Armor',
   requiresName: true,
+  workshopTag: 'Equipment',
 
   initial: {
     type: 'armor',

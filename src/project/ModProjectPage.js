@@ -25,12 +25,14 @@ const downloadBlob = (blob, fileName) => {
 };
 
 // Every editor that can add an item to a mod, grouped by section
-const ADDABLE = SECTIONS.filter((s) => s.items?.some((i) => i.type)).map(
-  (section) => ({
-    title: section.title.replace(/^(Create New|Edit) /, ''),
-    items: section.items.filter((i) => i.type),
-  }),
-);
+const ADDABLE = SECTIONS.filter(
+  (s) => s.type || s.items?.some((i) => i.type),
+).map((section) => ({
+  title: section.title.replace(/^(Create New|Edit) /, ''),
+  items: section.type
+    ? [{ type: section.type, title: section.title.replace(/^Create New /, '') }]
+    : section.items.filter((i) => i.type),
+}));
 
 const ProjectSwitcher = () => {
   const {

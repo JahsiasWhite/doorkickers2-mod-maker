@@ -178,6 +178,19 @@ const SAMPLES = {
       loseSounds: [],
     },
   },
+
+  squad: {
+    ...MOD_TYPES.squad.initial,
+    name: 'SHADOW TEAM',
+    nameUI: 'Shadow Team',
+    description: 'Quiet professionals',
+    classes: MOD_TYPES.squad.initial.classes.map((c) => ({
+      ...c,
+      id: 'c1',
+      name: 'ShadowLead',
+      nameUI: 'Lead',
+    })),
+  },
 };
 
 // Generates XML, then imports it back the way the Import button does

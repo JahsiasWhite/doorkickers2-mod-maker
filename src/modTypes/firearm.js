@@ -173,6 +173,7 @@ const firearm = {
   pluralLabel: 'firearms',
   importTag: 'Firearm',
   requiresName: true,
+  workshopTag: 'Equipment',
 
   initial: {
     type: 'firearm',

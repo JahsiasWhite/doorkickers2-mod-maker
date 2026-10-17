@@ -48,6 +48,7 @@ const ammo = {
   pluralLabel: 'ammo',
   importTag: 'Ammo',
   requiresName: true,
+  workshopTag: 'Equipment',
 
   initial: {
     type: 'ammo',

@@ -18,7 +18,7 @@ const KHMConverter = React.lazy(() => import('./KHMConverter/KHMConverter.js'));
 /**
  * Every page in the app. A section either has its own `Component`, or a list
  * of `items` shown as a menu at /<section> with each item at /<section>/<item>.
- * Items with a mod `type` are editors: /<section>/<item> starts a new one and
+ * Items (or sections) with a mod `type` are editors: /<section>/<item> starts a new one and
  * /<section>/<item>/<itemId> edits that item in the open mod.
  */
 const SECTIONS = [
@@ -61,6 +61,7 @@ const SECTIONS = [
   },
   {
     path: 'squad',
+    type: 'squad',
     title: 'Create New Squad',
     icon: '/MenuIcons/shield.svg',
     description:
@@ -145,6 +146,9 @@ const SECTIONS = [
 // Editor URL for a mod type, optionally for an existing item
 export const editorPath = (type, itemId) => {
   for (const section of SECTIONS) {
+    if (section.type === type) {
+      return itemId ? `/${section.path}/${itemId}` : `/${section.path}`;
+    }
     const item = section.items?.find((i) => i.type === type);
     if (item) {
       const base = `/${section.path}/${item.path}`;

@@ -7,6 +7,7 @@ import { attrList, children } from '../xml/read.js';
 export const humanParams = {
   type: 'humanParams',
   label: 'Human Parameters',
+  workshopTag: 'Other',
   pluralLabel: 'human params',
   importTag: 'HumanParams',
   initial: { type: 'humanParams', humanParams: [] },
@@ -19,6 +20,7 @@ export const humanParams = {
 export const soundRanges = {
   type: 'soundRanges',
   label: 'Sound Ranges',
+  workshopTag: 'Other',
   pluralLabel: 'sound ranges',
   importTag: 'SoundsRangeMeters',
   initial: { type: 'soundRanges', soundRanges: [] },
@@ -31,6 +33,7 @@ export const soundRanges = {
 export const xpTables = {
   type: 'xpTables',
   label: 'XP Tables',
+  workshopTag: 'Other',
   pluralLabel: 'XP tables',
   importTag: 'XPGainTable',
   initial: { type: 'xpTables', xpTables: [] },

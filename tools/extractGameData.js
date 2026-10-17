@@ -185,6 +185,97 @@ const paramValues = (attr) =>
 const withText = (tokens) =>
   tokens.map((token) => ({ value: token, text: strings[token] || '' }));
 
+/* ---------- Units, trooper classes and equipment (for the squad editor) ---------- */
+
+// Writes a parsed node back out as XML (attributes and children only)
+const toXml = (node, indent = '') => {
+  const attrs = Object.entries(node.attrs)
+    .map(([k, v]) => ` ${k}="${v}"`)
+    .join('');
+  if (node.children.length === 0) return `${indent}<${node.tag}${attrs}/>`;
+  return [
+    `${indent}<${node.tag}${attrs}>`,
+    ...node.children.map((c) => toXml(c, indent + '\t')),
+    `${indent}</${node.tag}>`,
+  ].join('\n');
+};
+
+// Every equipment item name, grouped by its tag (Firearm, Armor, Grenade...)
+const SKIP_EQUIPMENT_TAGS = ['Bind', 'Unbind', 'FirearmAttackTypes'];
+const equipmentByTag = {};
+equipmentFiles.forEach((file) => {
+  const tree = readTree(path.join(dataDir, 'equipment', file));
+  all(tree, 'Equipment').forEach((root) =>
+    root.children
+      .filter((c) => c.attrs.name && !SKIP_EQUIPMENT_TAGS.includes(c.tag))
+      .forEach((c) => {
+        (equipmentByTag[c.tag] = equipmentByTag[c.tag] || []).push(
+          c.attrs.name,
+        );
+      }),
+  );
+});
+
+const unitsTree = readTree(path.join(dataDir, 'units', 'units.xml'));
+const units = all(unitsTree, 'Unit').map((u) => ({
+  name: u.attrs.name,
+  classes: all(u, 'Class').map((c) => c.attrs.name),
+}));
+
+// Core Human children the squad editor edits; others are kept as raw XML
+const CORE_HUMAN = ['Id', 'FOV', 'Brain', 'Mobility', 'Equipment'];
+const CORE_ENTITY = ['RenderObject3D', 'Breakable', 'PhysicalParams', 'Human'];
+
+const trooperClasses = [];
+fs.readdirSync(path.join(dataDir, 'entities'))
+  .filter((f) => /^humans_goodguys.*\.xml$/.test(f))
+  .sort()
+  .forEach((file) => {
+    const tree = readTree(path.join(dataDir, 'entities', file));
+    all(tree, 'Entity').forEach((entity) => {
+      const human = child(entity, 'Human');
+      if (human?.attrs.type !== 'GoodGuy' || !human.attrs.class) return;
+      const mobility = child(human, 'Mobility');
+      const move = child(mobility, 'MoveSpeed')?.attrs || {};
+      const turn = child(mobility, 'TurnSpeed')?.attrs || {};
+      trooperClasses.push({
+        entity: entity.attrs.name,
+        unit: human.attrs.unit,
+        class: human.attrs.class,
+        renderObjects: entity.children
+          .filter((c) => c.tag === 'RenderObject3D')
+          .map((r) => ({
+            ...r.attrs,
+            ...(child(r, 'Specular')
+              ? { specular: child(r, 'Specular').attrs }
+              : {}),
+          })),
+        health: child(entity, 'PhysicalParams')?.attrs.health,
+        voicePack: child(human, 'Id')?.attrs.voicePack,
+        fovDegrees: child(human, 'FOV')?.attrs.degrees,
+        fovDistance: child(human, 'FOV')?.attrs.distanceMeters,
+        suppressionRecovery: child(human, 'Brain')?.attrs.suppressionRecovery,
+        moveSpeedMin: move.min,
+        moveSpeedDefault: move.defaultMetersPerSec,
+        moveSpeedMax: move.max,
+        turnSpeedMin: turn.min,
+        turnSpeedDefault: turn.defaultMetersPerSec,
+        turnSpeedMax: turn.max,
+        defaultEquipment: (child(human, 'Equipment')?.children || []).map(
+          (i) => i.attrs.name,
+        ),
+        entityExtraXml: entity.children
+          .filter((c) => !CORE_ENTITY.includes(c.tag))
+          .map((c) => toXml(c))
+          .join('\n'),
+        humanExtraXml: human.children
+          .filter((c) => !CORE_HUMAN.includes(c.tag))
+          .map((c) => toXml(c))
+          .join('\n'),
+      });
+    });
+  });
+
 /* ---------- Write ---------- */
 
 const versions = fs
@@ -242,6 +333,36 @@ const data = {
       muzzle.flatMap((m) => m.children.map((c) => c.attrs.particles)),
     ),
   },
+  units,
+  classIcons: uniqueSorted(all(unitsTree, 'Class').map((c) => c.attrs.iconTex)),
+  flagTextures: uniqueSorted(
+    all(unitsTree, 'Unit').map((u) => u.attrs.flagTex),
+  ),
+  // portrait pool of each player unit: { Rangers: [{ tex, gender }] }
+  portraits: Object.fromEntries(
+    units.map((u) => [
+      u.name,
+      all(
+        readTree(path.join(dataDir, 'units', 'human_identities.xml')),
+        'Portrait',
+      )
+        .filter((p) => p.attrs.unit === u.name && p.attrs.tex)
+        .map((p) => ({ tex: p.attrs.tex, gender: p.attrs.gender || '0' })),
+    ]),
+  ),
+  commanderVoices: uniqueSorted(
+    all(unitsTree, 'Unit').map((u) => u.attrs.voicepack),
+  ),
+  trooperVoices: countValues(trooperClasses.map((t) => t.voicePack)),
+  // humans_goodguys_release.xml redefines some classes; the later file wins
+  trooperClasses: [
+    ...new Map(trooperClasses.map((t) => [`${t.unit}/${t.class}`, t])).values(),
+  ],
+  equipment: Object.fromEntries(
+    Object.entries(equipmentByTag)
+      .filter(([tag]) => !['Firearm', 'Ammo', 'Scope'].includes(tag))
+      .map(([tag, names]) => [tag, [...new Set(names)]]),
+  ),
   sounds: Object.fromEntries(
     Object.entries(soundSlots).map(([slot, names]) => [
       slot,

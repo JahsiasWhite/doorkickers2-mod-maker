@@ -4,6 +4,7 @@ import scope from './scope.js';
 import firearm from './firearm.js';
 import { humanParams, soundRanges, xpTables } from './gameSettings.js';
 import { textures, soundtrack } from './media.js';
+import squad from './squad.js';
 
 /**
  * Every kind of thing the mod maker can produce. Each mod type defines:
@@ -15,6 +16,9 @@ import { textures, soundtrack } from './media.js';
  *   extraFiles(form)- optional: more generated files, e.g. localization
  *                     strings: [{ path, content }]
  *   requiresName    - item must be named before export
+ *   validate(form)  - optional: { errors: [], warnings: [] } of messages
+ *   workshopTag     - optional: Steam Workshop tag for mods containing it
+ *   globalIds(form) - optional: IDs that must not repeat anywhere in the mod
  *   importTag, pluralLabel, fromXml(element, ctx)
  *                   - optional: load an item from mod/game XML into the form
  */
@@ -28,6 +32,7 @@ export const MOD_TYPES = {
   xpTables,
   textures,
   soundtrack,
+  squad,
 };
 
 // Every generated file for one item: its XML plus any extra files

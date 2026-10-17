@@ -180,12 +180,31 @@ export const modifiersFromXml = (item) => {
 };
 
 // Every <Bind> in the upload: [{ eqp, to: [names] }]
+// The game accepts three forms (see !help_equipment.txt and the squad template):
+//   <Bind eqp="A" to="B"/>
+//   <Bind eqp="A"><to name="B"/>...</Bind>
+//   <Bind to="B"><eqp name="A"/>...</Bind>
 export const collectBinds = (docs) =>
   docs.flatMap((doc) =>
-    Array.from(doc.getElementsByTagName('Bind')).map((bind) => ({
-      eqp: bind.getAttribute('eqp'),
-      to: children(bind, 'to').map((t) => t.getAttribute('name')),
-    })),
+    Array.from(doc.getElementsByTagName('Bind')).flatMap((bind) => {
+      const eqp = bind.getAttribute('eqp');
+      const to = bind.getAttribute('to');
+      if (eqp) {
+        return [
+          {
+            eqp,
+            to: [
+              ...(to ? [to] : []),
+              ...children(bind, 'to').map((t) => t.getAttribute('name')),
+            ],
+          },
+        ];
+      }
+      return children(bind, 'eqp').map((e) => ({
+        eqp: e.getAttribute('name'),
+        to: to ? [to] : [],
+      }));
+    }),
   );
 
 // Names listed under <Bind eqp="name">

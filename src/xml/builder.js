@@ -20,6 +20,10 @@ const normalizeAttrs = (attrs) => {
   );
 };
 
+// Use as an attribute value to write an empty attribute (e.g. text="")
+// instead of leaving it out
+export const EMPTY = Object.freeze({ toString: () => '' });
+
 export const el = (tag, attrs, ...children) => ({
   kind: 'element',
   tag,

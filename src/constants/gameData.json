@@ -11052,6 +11052,1393 @@
    "RpgLaunch_02"
   ]
  },
+ "units": [
+  {
+   "name": "Rangers",
+   "classes": [
+    "Assault",
+    "Support",
+    "Marksman",
+    "Grenadier"
+   ]
+  },
+  {
+   "name": "Nowheraki",
+   "classes": [
+    "SwatLeader",
+    "SwatAssaulter",
+    "SwatSapper",
+    "SwatMilitia"
+   ]
+  },
+  {
+   "name": "CIA",
+   "classes": [
+    "Undercover",
+    "BlackOps"
+   ]
+  }
+ ],
+ "classIcons": [
+  "data/textures/gui/deploy/class_icon_assaulter.dds",
+  "data/textures/gui/deploy/class_icon_blackops.dds",
+  "data/textures/gui/deploy/class_icon_grenadier.dds",
+  "data/textures/gui/deploy/class_icon_marksman.dds",
+  "data/textures/gui/deploy/class_icon_nowheraki_assaulter.dds",
+  "data/textures/gui/deploy/class_icon_nowheraki_leader.dds",
+  "data/textures/gui/deploy/class_icon_nowheraki_militia.dds",
+  "data/textures/gui/deploy/class_icon_nowheraki_sapper.dds",
+  "data/textures/gui/deploy/class_icon_support.dds",
+  "data/textures/gui/deploy/class_icon_undercover.dds"
+ ],
+ "flagTextures": [
+  "data/textures/gui/squads/cia_bg_01.dds",
+  "data/textures/gui/squads/nowheraki_bg_01.dds",
+  "data/textures/gui/squads/rangers_bg_01.dds"
+ ],
+ "portraits": {
+  "Rangers": [
+   {
+    "tex": "data/textures/portraits/ranger13.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/ranger14.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/ranger15.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/ranger26.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/ranger39.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/ranger61.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/ranger64.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/ranger67.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/ranger72.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/ranger88.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/ranger1.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger2.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger3.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger4.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger5.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger6.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger7.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger8.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger9.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger10.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger11.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger12.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger16.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger17.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger18.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger19.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger20.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger21.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger22.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger23.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger24.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger25.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger27.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger28.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger29.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger30.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger31.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger32.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger33.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger34.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger35.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger36.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger37.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger38.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger40.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger41.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger42.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger43.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger44.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger45.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger46.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger47.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger48.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger49.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger50.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger51.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger52.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger53.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger54.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger55.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger56.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger57.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger58.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger59.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger60.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger62.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger63.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger65.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger66.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger68.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger69.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger70.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger71.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger73.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger74.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger75.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger76.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger77.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger78.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger79.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger80.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger81.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger82.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger83.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger84.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger85.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger86.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger87.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/ranger89.dds",
+    "gender": "0"
+   }
+  ],
+  "Nowheraki": [
+   {
+    "tex": "data/textures/portraits/nwswat1.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat2.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat3.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat4.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat5.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat6.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat7.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat8.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat9.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat10.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat11.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat12.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat13.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat14.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat15.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat16.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat17.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat18.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat19.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat20.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat21.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat22.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat23.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat24.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat25.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat26.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat27.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat28.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat29.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat30.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/nwswat31.dds",
+    "gender": "0"
+   }
+  ],
+  "CIA": [
+   {
+    "tex": "data/textures/portraits/cia1.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia2.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia3.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia4.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia5.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia6.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia7.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia8.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia9.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia10.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia11.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia12.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia13.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia14.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia15.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia16.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia17.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia18.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia19.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia20.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia21.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia22.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia23.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia24.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia25.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia26.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia27.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia28.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia29.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia30.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia31.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia32.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia33.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia34.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia35.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia36.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia37.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia38.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia39.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia40.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia41.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia42.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia43.dds",
+    "gender": "0"
+   },
+   {
+    "tex": "data/textures/portraits/cia44.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/cia45.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/cia46.dds",
+    "gender": "1"
+   },
+   {
+    "tex": "data/textures/portraits/cia47.dds",
+    "gender": "1"
+   }
+  ]
+ },
+ "commanderVoices": [
+  "commander_eng"
+ ],
+ "trooperVoices": [
+  "ranger_female",
+  "ranger_male",
+  "nws_male",
+  "cia_female",
+  "cia_male"
+ ],
+ "trooperClasses": [
+  {
+   "entity": "CIA Undercover Fem Temp",
+   "unit": "CIA",
+   "class": "Undercover",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/cia_undercover.khm",
+     "diffuseTex": "data/models/humans/civilian_male_war_correspondent.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/cia_scarf.khm",
+     "diffuseTex": "data/models/humans/attachments/cia_scarf_beret_01.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/cia_jacket.khm",
+     "diffuseTex": "data/models/humans/attachments/cia_jacket.dds",
+     "windAnimated": "1"
+    }
+   ],
+   "health": "100",
+   "voicePack": "cia_female",
+   "fovDegrees": "90",
+   "fovDistance": "999",
+   "suppressionRecovery": "30.0",
+   "moveSpeedMin": "1",
+   "moveSpeedDefault": "2",
+   "moveSpeedMax": "9",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "IronSights",
+    "G17 Pistol CIA BOps",
+    "IronSights_Pistol",
+    "Flashbang Single",
+    "CIA Concealable LVL2",
+    "CapUndercover",
+    "Lockpick"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": "<Concealment default=\"10\" canHide=\"true\"/>"
+  },
+  {
+   "entity": "CIA BlackOps Fem Temp",
+   "unit": "CIA",
+   "class": "BlackOps",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/cia_blackops.khm",
+     "diffuseTex": "data/models/humans/cia_01.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/cia_vest_01.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_assaulter_vest.dds"
+    }
+   ],
+   "health": "100",
+   "voicePack": "cia_female",
+   "fovDegrees": "90",
+   "fovDistance": "999",
+   "suppressionRecovery": "40.0",
+   "moveSpeedMin": "1.1",
+   "moveSpeedDefault": "2.28",
+   "moveSpeedMax": "9",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "M4 CIA BOps",
+    "IronSights",
+    "G17 Pistol CIA BOps",
+    "IronSights_Pistol",
+    "Flashbang",
+    "Stinger",
+    "Lockpick",
+    "Poncho",
+    "CapBlackOps",
+    "CIA TacVest Level III"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": "<Concealment default=\"7\"/>\n<Doctrine name=\"Rifles_ObscuredTargetsDMR\"/>"
+  },
+  {
+   "entity": "Ranger Assaulter Fem",
+   "unit": "Rangers",
+   "class": "Assault",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/ranger_assaulter.khm",
+     "diffuseTex": "data/models/humans/ranger_assaulter.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_assaulter_vest.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_assaulter_vest.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_assaulter_helmet.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_assaulter_helmet.dds",
+     "attachSlot": "Bip001 Head",
+     "specular": {
+      "shininess": "8",
+      "intensity": "1.3"
+     }
+    }
+   ],
+   "health": "100",
+   "voicePack": "ranger_female",
+   "fovDegrees": "90",
+   "fovDistance": "999",
+   "suppressionRecovery": "30.0",
+   "moveSpeedMin": "1.1",
+   "moveSpeedDefault": "2.28",
+   "moveSpeedMax": "10",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "M16A4",
+    "IronSights",
+    "M9 Pistol",
+    "IronSights_Pistol",
+    "Flashbang",
+    "Frag Grenade",
+    "Crowbar",
+    "HelmetACH",
+    "Rangers SFLCS Level III"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": ""
+  },
+  {
+   "entity": "Ranger Support Fem",
+   "unit": "Rangers",
+   "class": "Support",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/ranger_support.khm",
+     "diffuseTex": "data/models/humans/ranger_support.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_support_vest.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_support_vest.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_sidepouch_right.khm",
+     "attachSlot": "vest_right",
+     "skipGOSSAO": "true",
+     "diffuseTex": "data/models/humans/attachments/ranger_sidepouch.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_sidepouch_left.khm",
+     "attachSlot": "vest_left",
+     "skipGOSSAO": "true",
+     "diffuseTex": "data/models/humans/attachments/ranger_sidepouch.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_support_helmet.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_support_helmet.dds",
+     "attachSlot": "Bip001 Head",
+     "specular": {
+      "shininess": "8",
+      "intensity": "1.3"
+     }
+    }
+   ],
+   "health": "100",
+   "voicePack": "ranger_female",
+   "fovDegrees": "90",
+   "fovDistance": "999",
+   "suppressionRecovery": "30.0",
+   "moveSpeedMin": "1.1",
+   "moveSpeedDefault": "2.28",
+   "moveSpeedMax": "10",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "M249SPW",
+    "IronSights",
+    "M9 Pistol",
+    "IronSights_Pistol",
+    "Smoke Grenade",
+    "Frag Grenade",
+    "Crowbar",
+    "HelmetACH",
+    "Rangers SFLCS Level III"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": "<Doctrine name=\"Rifles_ObscuredTargetsLMG\"/>"
+  },
+  {
+   "entity": "Ranger Medic Fem",
+   "unit": "Rangers",
+   "class": "Medic",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/ranger_medic.khm",
+     "diffuseTex": "data/models/humans/ranger_medic.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_medic_vest.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_medic_vest.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_arm_pocket.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_arm_pocket_medic.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_medic_helmet.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_medic_helmet.dds",
+     "attachSlot": "Bip001 Head",
+     "specular": {
+      "shininess": "8",
+      "intensity": "1.3"
+     }
+    }
+   ],
+   "health": "100",
+   "voicePack": "ranger_female",
+   "fovDegrees": "90",
+   "fovDistance": "999",
+   "suppressionRecovery": "30.0",
+   "moveSpeedMin": "1.1",
+   "moveSpeedDefault": "2.28",
+   "moveSpeedMax": "10",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "M16A4",
+    "IronSights",
+    "M9 Pistol",
+    "IronSights_Pistol",
+    "Smoke Grenade",
+    "Smoke Grenade",
+    "Crowbar",
+    "HelmetACH",
+    "Rangers SFLCS Level III"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": ""
+  },
+  {
+   "entity": "Ranger Marksman Fem",
+   "unit": "Rangers",
+   "class": "Marksman",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/ranger_marksman.khm",
+     "diffuseTex": "data/models/humans/ranger_marksman.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_marksman_vest.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_marksman_vest.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_marksmanmesh.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_marksmanmesh.dds",
+     "blendMode": "none",
+     "alphaTest": "true"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_marksman_wristmap.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_marksman_wristmap.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_marksman_helmet.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_marksman_helmet.dds",
+     "attachSlot": "Bip001 Head",
+     "specular": {
+      "shininess": "8",
+      "intensity": "1.3"
+     }
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_marksman_headmesh.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_marksman_headmesh.dds",
+     "blendMode": "none",
+     "alphaTest": "true",
+     "attachSlot": "Bip001 Head"
+    }
+   ],
+   "health": "100",
+   "voicePack": "ranger_female",
+   "fovDegrees": "90",
+   "fovDistance": "999",
+   "suppressionRecovery": "30.0",
+   "moveSpeedMin": "1.1",
+   "moveSpeedDefault": "2.28",
+   "moveSpeedMax": "10",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "M16A4Marksman",
+    "M150RCO",
+    "M9 Pistol",
+    "IronSights_Pistol",
+    "Smoke Grenade",
+    "Frag Grenade",
+    "Crowbar",
+    "HelmetACH",
+    "Rangers SFLCS Level III"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": "<Doctrine name=\"Rifles_ObscuredTargetsDMR\"/>"
+  },
+  {
+   "entity": "Ranger Grenadier Fem",
+   "unit": "Rangers",
+   "class": "Grenadier",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/ranger_grenadier.khm",
+     "diffuseTex": "data/models/humans/ranger_grenadier.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_grenadier_vest.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_grenadier_vest.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_grenadier_helmet.khm",
+     "diffuseTex": "data/models/humans/attachments/ranger_grenadier_helmet.dds",
+     "attachSlot": "Bip001 Head",
+     "specular": {
+      "shininess": "8",
+      "intensity": "1.3"
+     }
+    }
+   ],
+   "health": "100",
+   "voicePack": "ranger_female",
+   "fovDegrees": "90",
+   "fovDistance": "999",
+   "suppressionRecovery": "30.0",
+   "moveSpeedMin": "1.1",
+   "moveSpeedDefault": "2.28",
+   "moveSpeedMax": "10",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "M16A4/M203",
+    "IronSights",
+    "Smoke Grenade",
+    "Frag Grenade",
+    "Crowbar",
+    "HelmetACH",
+    "Rangers SFLCS Level III"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": ""
+  },
+  {
+   "entity": "SwatAssaulter",
+   "unit": "Nowheraki",
+   "class": "SwatAssaulter",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/swat_assaulter.khm",
+     "diffuseTex": "data/models/humans/swat_assaulter.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/swat_assaulter_vest.khm",
+     "diffuseTex": "data/models/humans/attachments/swat_assaulter_vest.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/cia_scarf.khm",
+     "diffuseTex": "data/models/humans/attachments/swat_scarf_beret.dds"
+    }
+   ],
+   "health": "100",
+   "voicePack": "nws_male",
+   "fovDegrees": "90",
+   "fovDistance": "999",
+   "suppressionRecovery": "20.0",
+   "moveSpeedMin": "1.0",
+   "moveSpeedDefault": "2.15",
+   "moveSpeedMax": "10",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "AKM NWS",
+    "Frag Grenade Single",
+    "Frag Grenade Single",
+    "Crowbar",
+    "CapNowherakiAssaulter"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": "<Doctrine name=\"NWS_InverseScopeAdvantage\"/>\n<Doctrine name=\"NWS_NativeSpeaker\"/>"
+  },
+  {
+   "entity": "SwatLeader",
+   "unit": "Nowheraki",
+   "class": "SwatLeader",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/swat_leader.khm",
+     "diffuseTex": "data/models/humans/swat_leader.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/swat_leader_vest.khm",
+     "diffuseTex": "data/models/humans/attachments/swat_leader_vest.dds"
+    }
+   ],
+   "health": "100",
+   "voicePack": "nws_male",
+   "fovDegrees": "90",
+   "fovDistance": "999",
+   "suppressionRecovery": "24.0",
+   "moveSpeedMin": "1.0",
+   "moveSpeedDefault": "2.15",
+   "moveSpeedMax": "10",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "AKM GL NWS",
+    "M9 Pistol NWS",
+    "IronSights_Pistol",
+    "Frag Grenade Single",
+    "NWS Smoke Grenade Single",
+    "Crowbar",
+    "CapNowherakiBeret"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": "<Doctrine name=\"NWS_InspiringLeader\"/>\n<Doctrine name=\"NWS_InverseScopeAdvantage\"/>\n<Doctrine name=\"NWS_NativeSpeaker\"/>"
+  },
+  {
+   "entity": "SwatSapper",
+   "unit": "Nowheraki",
+   "class": "SwatSapper",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/swat_sapper.khm",
+     "diffuseTex": "data/models/humans/swat_sapper.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/swat_sapper_vest.khm",
+     "diffuseTex": "data/models/humans/attachments/swat_sapper_vest.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/swat_vestcollar.khm",
+     "diffuseTex": "data/models/humans/attachments/swat_vestcollar.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_sidepouch_right.khm",
+     "attachSlot": "vest_right",
+     "skipGOSSAO": "true",
+     "diffuseTex": "data/models/humans/attachments/ranger_sidepouch.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/ranger_sidepouch_left.khm",
+     "attachSlot": "vest_left",
+     "skipGOSSAO": "true",
+     "diffuseTex": "data/models/humans/attachments/swat_sidepouch.dds"
+    }
+   ],
+   "health": "100",
+   "voicePack": "nws_male",
+   "fovDegrees": "90",
+   "fovDistance": "999",
+   "suppressionRecovery": "15.0",
+   "moveSpeedMin": "1.0",
+   "moveSpeedDefault": "2.15",
+   "moveSpeedMax": "10",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "AKM NWS",
+    "NWS Vest Extended",
+    "Frag Grenade Single",
+    "NWS Door Charge",
+    "Crowbar",
+    "HelmetACHNWS"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": "<Doctrine name=\"NWS_InverseScopeAdvantage\"/>\n<Doctrine name=\"NWS_NativeSpeaker\"/>"
+  },
+  {
+   "entity": "SwatMilitia",
+   "unit": "Nowheraki",
+   "class": "SwatMilitia",
+   "renderObjects": [
+    {
+     "model": "data/models/humans/swat_militia.khm",
+     "diffuseTex": "data/models/humans/swat_militia.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/enemy_vest_ammo.khm",
+     "diffuseTex": "data/models/humans/attachments/enemy_vest_diffuse.dds"
+    },
+    {
+     "model": "data/models/humans/attachments/swat_armband.khm",
+     "diffuseTex": "data/models/humans/attachments/swat_armband.dds",
+     "attachSlot": "Bip001 R UpperArm"
+    }
+   ],
+   "health": "100",
+   "voicePack": "nws_male",
+   "fovDegrees": "80",
+   "fovDistance": "999",
+   "suppressionRecovery": "12.0",
+   "moveSpeedMin": "1.0",
+   "moveSpeedDefault": "2.15",
+   "moveSpeedMax": "10",
+   "turnSpeedMin": "6",
+   "turnSpeedDefault": "13",
+   "turnSpeedMax": "20",
+   "defaultEquipment": [
+    "Type 56 NWS Militia",
+    "Frag Grenade Single",
+    "Frag Grenade Single",
+    "FeetOfSteel",
+    "CapNowherakiHeadband"
+   ],
+   "entityExtraXml": "",
+   "humanExtraXml": "<Concealment default=\"0\" canHide=\"false\"/>\n<Doctrine name=\"NWS_InverseScopeAdvantage\"/>\n<Doctrine name=\"NWS_NativeSpeaker\"/>"
+  }
+ ],
+ "equipment": {
+  "Disguise": [
+   "Poncho",
+   "HostageBlackHood",
+   "HostageHandTies"
+  ],
+  "Empty": [
+   "EmptyUtility",
+   "EmptyPrimary",
+   "EmptySecondary",
+   "EmptyHelmet",
+   "EmptyHelmetNVG",
+   "EmptyArmor",
+   "EmptySupportGear",
+   "EmptyPrimaryMuzzle",
+   "EmptySecondaryMuzzle"
+  ],
+  "Helmet": [
+   "HelmetACH",
+   "HelmetACHNWS",
+   "CapNowherakiAssaulter",
+   "CapNowherakiBeret",
+   "HelmetACHNWSTroop",
+   "HelmetACHNWSLeader",
+   "HelmetFAST",
+   "HelmetFASTMandible",
+   "HelmetFASTRF",
+   "HelmetIHPS",
+   "CapUndercover",
+   "CapBlackOps",
+   "HelmetBumpBlackOps",
+   "HelmetFASTBlackOps",
+   "CapNowherakiHeadband",
+   "CapNowherakiBandana",
+   "CapUSFlagBandana",
+   "CapBlackOpsHeadband",
+   "SantaHat",
+   "HelmetSkullCrusherNWS",
+   "SSI HelmetFAST",
+   "HelmetFASTDracon"
+  ],
+  "HelmetNVG": [
+   "NVG",
+   "NVG_02",
+   "NVGSkullCrusherNWS",
+   "NVGSkullCrusherWMHax",
+   "SSI NVG"
+  ],
+  "Armor": [
+   "NWS Vest GodsArmor",
+   "Rangers SFLCS Level III",
+   "Rangers SFLCS Level IV",
+   "CIA TacVest Level III",
+   "CIA TacVest Level IV",
+   "Rangers SFLCS Extended",
+   "Rangers SFLCS Level IV Sides",
+   "Rangers NoPlates",
+   "CIA Concealable LVL2",
+   "CIA Concealable LVL3A Limited",
+   "CIA Concealable LVL3A",
+   "Rangers Jumpable",
+   "Rangers Jumpable Swimmer",
+   "Bodyguard SoftArmor",
+   "Bodyguard HeavyArmor",
+   "SSI Raid Vest",
+   "NWS Vest FrontPlate",
+   "NWS Vest FrontPlateMilitia",
+   "NWS Vest Level III",
+   "NWS Vest Extended",
+   "NWS Vest Extended Leader",
+   "NWS Vest Level IV Front"
+  ],
+  "DynamicHammer": [
+   "Dynamic Hammer"
+  ],
+  "BoltCutter": [
+   "Bolt Cutter"
+  ],
+  "Grenade": [
+   "Smoke Grenade Single",
+   "Frag Grenade Single",
+   "Flashbang Single",
+   "Stinger Single",
+   "Smoke Grenade",
+   "Smoke Grenade Kit",
+   "Frag Grenade",
+   "Frag Grenade Kit",
+   "Flashbang",
+   "Flashbang Kit",
+   "Stinger",
+   "Frag Grenade Enemy",
+   "NWS Smoke Grenade Single",
+   "Molotov Single",
+   "Extra_MolotovShrapnel",
+   "Molotov Pyro",
+   "Frag Grenade Extra"
+  ],
+  "ExplosiveCharge": [
+   "Slap Charge Kit",
+   "Slap Charge",
+   "Breaching Charge",
+   "NWS Door Charge",
+   "NWS Door Charge Kit",
+   "NWS Demo Charge",
+   "Demo Charge Ric"
+  ],
+  "TECTorch": [
+   "TEC Torch"
+  ],
+  "Lockpick": [
+   "Lockpick",
+   "HouseKeys"
+  ],
+  "LockpickMachine": [
+   "Lockpick Machine"
+  ],
+  "Crowbar": [
+   "Crowbar"
+  ],
+  "SpyCamera": [
+   "Spy Camera"
+  ],
+  "SuicideBomb": [
+   "Suicide Bomb"
+  ],
+  "Shield": [
+   "NWS Shield Lvl III",
+   "NWS Shield Lvl IV"
+  ],
+  "FeetOfSteel": [
+   "FeetOfSteel",
+   "FeetOfSteelTawr"
+  ]
+ },
  "sounds": {
   "Equip": [
    "rifle_eqp",

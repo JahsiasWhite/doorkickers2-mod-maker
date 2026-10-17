@@ -8,6 +8,7 @@ import { comment, el, render } from '../xml/builder.js';
 export const textures = {
   type: 'textures',
   label: 'Main Menu Background',
+  workshopTag: 'UI',
   initial: {
     type: 'textures',
     parallaxSpeedX: 0.0,
@@ -155,6 +156,7 @@ const soundNode = (id, entries) =>
 export const soundtrack = {
   type: 'soundtrack',
   label: 'Music',
+  workshopTag: 'Sound',
   initial: {
     type: 'soundtrack',
     files: {

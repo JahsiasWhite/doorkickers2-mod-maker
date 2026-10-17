@@ -46,7 +46,10 @@ describe('project items', () => {
     let project = readyProject();
     expect(project.items.map((i) => i.id)).toEqual(['a1', 'a2']);
 
-    project = updateItem(project, 'a1', (form) => ({ ...form, name: 'Light Vest' }));
+    project = updateItem(project, 'a1', (form) => ({
+      ...form,
+      name: 'Light Vest',
+    }));
     expect(project.items[0].form.name).toBe('Light Vest');
 
     project = updateItem(project, 'a2', ammo({ name: 'replaced' }));
@@ -64,10 +67,14 @@ describe('project items', () => {
 });
 
 describe('validateProject', () => {
-  const messages = (project) => validateProject(project).errors.map((e) => e.message);
+  const messages = (project) =>
+    validateProject(project).errors.map((e) => e.message);
 
   it('accepts a complete project', () => {
-    expect(validateProject(readyProject())).toEqual({ errors: [], warnings: [] });
+    expect(validateProject(readyProject())).toEqual({
+      errors: [],
+      warnings: [],
+    });
   });
 
   it('needs items, a title and an author', () => {
@@ -79,9 +86,16 @@ describe('validateProject', () => {
   });
 
   it('flags unnamed equipment', () => {
-    const project = addItem(readyProject(), 'scope', MOD_TYPES.scope.initial, 's1');
+    const project = addItem(
+      readyProject(),
+      'scope',
+      MOD_TYPES.scope.initial,
+      's1',
+    );
     const { errors } = validateProject(project);
-    expect(errors).toEqual([{ itemId: 's1', message: 'A Scope item has no name.' }]);
+    expect(errors).toEqual([
+      { itemId: 's1', message: 'A Scope item has no name.' },
+    ]);
   });
 
   it('flags two items with the same name', () => {
@@ -95,10 +109,18 @@ describe('validateProject', () => {
   });
 
   it('flags items that would write the same file', () => {
-    let project = addItem(readyProject(), 'armor', armor({ name: 'Heavy/Vest' }));
+    let project = addItem(
+      readyProject(),
+      'armor',
+      armor({ name: 'Heavy/Vest' }),
+    );
     expect(messages(project)[0]).toMatch(/would overwrite/);
 
-    project = addItem(readyProject(), 'humanParams', MOD_TYPES.humanParams.initial);
+    project = addItem(
+      readyProject(),
+      'humanParams',
+      MOD_TYPES.humanParams.initial,
+    );
     project = addItem(project, 'humanParams', MOD_TYPES.humanParams.initial);
     expect(messages(project)).toEqual([
       'The mod has more than one Human Parameters. Keep just one.',

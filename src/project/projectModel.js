@@ -97,6 +97,7 @@ export const validateProject = (project) => {
   const byPath = new Map();
   const byName = new Map();
   const byAsset = new Map();
+  const byGlobalId = new Map();
 
   items.forEach((item) => {
     const modType = getModType(item.type);
@@ -154,6 +155,26 @@ export const validateProject = (project) => {
       }
     }
 
+    (modType.globalIds ? modType.globalIds(item.form) : []).forEach((id) => {
+      if (byGlobalId.has(id) && byGlobalId.get(id) !== item.id) {
+        errors.push({
+          itemId: item.id,
+          message: `"${id}" is used by two items. IDs like class names must be unique in the mod.`,
+        });
+      }
+      byGlobalId.set(id, item.id);
+    });
+
+    if (modType.validate) {
+      const result = modType.validate(item.form);
+      result.errors.forEach((message) =>
+        errors.push({ itemId: item.id, message }),
+      );
+      result.warnings.forEach((message) =>
+        warnings.push({ itemId: item.id, message }),
+      );
+    }
+
     modType.assets(item.form).forEach(({ path: assetPath, file }) => {
       const existing = byAsset.get(assetPath);
       if (
@@ -179,7 +200,12 @@ export const validateProject = (project) => {
  * an XML string or an uploaded File. Assets with the same path are kept once.
  */
 export const buildProjectFiles = (project) => {
-  const files = [{ path: 'mod.xml', content: generateModXml(project.details) }];
+  const files = [
+    {
+      path: 'mod.xml',
+      content: generateModXml(project.details, workshopTags(project)),
+    },
+  ];
 
   const image = project.details.image;
   if (image) {
@@ -205,6 +231,15 @@ export const buildProjectFiles = (project) => {
 
   return files;
 };
+
+// Steam Workshop tags for everything in the mod, e.g. "Equipment,New Unit"
+export const workshopTags = (project) => [
+  ...new Set(
+    project.items
+      .map((item) => getModType(item.type).workshopTag)
+      .filter(Boolean),
+  ),
+];
 
 export const exportFileName = (project) =>
   `${safeFileName(project.details.title || 'mod')}.zip`;
