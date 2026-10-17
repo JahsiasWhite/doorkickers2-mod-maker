@@ -13,7 +13,7 @@ const basename = (path) => path.split(/[\\/]/).pop();
 // Load every XML file from the upload, keeping the zip so assets can be pulled out later
 export const readImportFile = async (file) => {
   if (file.name.toLowerCase().endsWith('.zip')) {
-    const zip = await JSZip.loadAsync(file);
+    const zip = await JSZip.loadAsync(await file.arrayBuffer());
     const docs = [];
     for (const entry of zip.file(/\.xml$/i)) {
       const doc = parseXml(await entry.async('text'));

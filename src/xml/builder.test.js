@@ -21,7 +21,12 @@ describe('xml builder', () => {
 
   it('accepts checklist pairs as attributes', () => {
     expect(
-      render(el('M', [{ label: 'x', value: 1 }, { label: 'y', value: '-2' }])),
+      render(
+        el('M', [
+          { label: 'x', value: 1 },
+          { label: 'y', value: '-2' },
+        ]),
+      ),
     ).toBe('<M x="1" y="-2"/>');
   });
 

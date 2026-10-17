@@ -14,7 +14,10 @@ export const parseXml = (text) => {
   if (!strict.querySelector('parsererror')) return strict;
 
   const body = text.replace(/<\?xml[^>]*\?>/, '');
-  const loose = parser.parseFromString(`<Root>${body}</Root>`, 'application/xml');
+  const loose = parser.parseFromString(
+    `<Root>${body}</Root>`,
+    'application/xml',
+  );
   if (!loose.querySelector('parsererror')) return loose;
 
   return null;

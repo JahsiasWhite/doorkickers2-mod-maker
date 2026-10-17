@@ -1,0 +1,222 @@
+import { MOD_TYPES, getModType } from '../modTypes/index.js';
+import { generateModXml } from '../modTypes/modInfo.js';
+import { safeFileName } from '../modTypes/equipmentShared.js';
+import { validateXml } from '../xml/xmlUtils.js';
+import {
+  FirearmsCIA,
+  FirearmsEnemy,
+  FirearmsNWS,
+  FirearmsPistols,
+  FirearmsRifles,
+  FirearmsSpecial,
+} from '../constants/Firearms.js';
+import Ammo from '../constants/Ammo.js';
+import Scopes from '../constants/Scopes.js';
+
+/**
+ * A mod project: the mod's details plus every item in it.
+ *
+ *   {
+ *     id, createdAt, updatedAt,
+ *     details: { title, author, description, image: File | null },
+ *     items: [{ id, type, form }]   // form is that mod type's data model
+ *   }
+ *
+ * Everything here is pure (no storage, no React) so it can be unit tested.
+ */
+
+export const newId = () => Math.random().toString(36).slice(2, 10);
+
+export const createProject = (details = {}) => ({
+  id: newId(),
+  createdAt: Date.now(),
+  updatedAt: Date.now(),
+  details: {
+    title: '',
+    author: '',
+    description: '',
+    image: null,
+    ...details,
+  },
+  items: [],
+});
+
+export const itemName = (item) =>
+  item.form.name?.trim() || getModType(item.type).label;
+
+export const addItem = (project, type, form, id = newId()) => ({
+  ...project,
+  items: [...project.items, { id, type, form: { ...form, type } }],
+});
+
+export const updateItem = (project, id, updater) => ({
+  ...project,
+  items: project.items.map((item) =>
+    item.id === id
+      ? {
+          ...item,
+          form: typeof updater === 'function' ? updater(item.form) : updater,
+        }
+      : item,
+  ),
+});
+
+export const removeItem = (project, id) => ({
+  ...project,
+  items: project.items.filter((item) => item.id !== id),
+});
+
+export const duplicateItem = (project, id, newItemId = newId()) => {
+  const index = project.items.findIndex((item) => item.id === id);
+  if (index < 0) return project;
+  const original = project.items[index];
+  const copy = {
+    id: newItemId,
+    type: original.type,
+    form: original.form.name
+      ? { ...original.form, name: `${original.form.name} copy` }
+      : { ...original.form },
+  };
+  const items = [...project.items];
+  items.splice(index + 1, 0, copy);
+  return { ...project, items };
+};
+
+// Game settings, music and backgrounds each replace one fixed file,
+// so a mod can only contain one of each
+export const isSingleton = (type) => !getModType(type).requiresName;
+
+const BUILT_IN_NAMES = new Set([
+  ...FirearmsCIA,
+  ...FirearmsEnemy,
+  ...FirearmsNWS,
+  ...FirearmsPistols,
+  ...FirearmsRifles,
+  ...FirearmsSpecial,
+  ...Ammo,
+  ...Scopes,
+]);
+
+/**
+ * Problems that would stop the mod working, plus softer warnings.
+ * Returns { errors: [{ itemId?, message }], warnings: [...] }
+ */
+export const validateProject = (project) => {
+  const errors = [];
+  const warnings = [];
+  const { details, items } = project;
+
+  if (items.length === 0) errors.push({ message: 'Add at least one item.' });
+  if (!details.title?.trim()) errors.push({ message: 'Give the mod a title.' });
+  if (!details.author?.trim()) errors.push({ message: 'Add an author name.' });
+
+  const byPath = new Map();
+  const byName = new Map();
+  const byAsset = new Map();
+
+  items.forEach((item) => {
+    const modType = getModType(item.type);
+    const label = `${modType.label} "${itemName(item)}"`;
+
+    if (modType.requiresName && !item.form.name?.trim()) {
+      errors.push({
+        itemId: item.id,
+        message: `A ${modType.label} item has no name.`,
+      });
+      return;
+    }
+
+    const xmlError = validateXml(modType.generate(item.form));
+    if (xmlError) {
+      errors.push({
+        itemId: item.id,
+        message: `${label} makes invalid XML: ${xmlError}`,
+      });
+    }
+
+    const path = modType.outputPath(item.form);
+    if (byPath.has(path)) {
+      const other = byPath.get(path);
+      errors.push({
+        itemId: item.id,
+        message: isSingleton(item.type)
+          ? `The mod has more than one ${modType.label}. Keep just one.`
+          : `${label} would overwrite ${other}'s file. Rename one of them.`,
+      });
+    } else {
+      byPath.set(path, label);
+    }
+
+    if (modType.requiresName) {
+      const name = item.form.name.trim();
+      if (byName.has(name)) {
+        errors.push({
+          itemId: item.id,
+          message: `Two items are named "${name}". Equipment names must be unique.`,
+        });
+      } else {
+        byName.set(name, label);
+      }
+      if (BUILT_IN_NAMES.has(name)) {
+        warnings.push({
+          itemId: item.id,
+          message: `${label} has the same name as a built-in item and will replace it in the game.`,
+        });
+      }
+    }
+
+    modType.assets(item.form).forEach(({ path: assetPath, file }) => {
+      const existing = byAsset.get(assetPath);
+      if (
+        existing &&
+        existing.file !== file &&
+        existing.file.size !== file.size
+      ) {
+        warnings.push({
+          itemId: item.id,
+          message: `${label} and ${existing.label} both upload a different "${assetPath}". Only the first is kept.`,
+        });
+      } else if (!existing) {
+        byAsset.set(assetPath, { file, label });
+      }
+    });
+  });
+
+  return { errors, warnings };
+};
+
+/**
+ * Every file in the exported mod: [{ path, content }] where content is
+ * an XML string or an uploaded File. Assets with the same path are kept once.
+ */
+export const buildProjectFiles = (project) => {
+  const files = [{ path: 'mod.xml', content: generateModXml(project.details) }];
+
+  const image = project.details.image;
+  if (image) {
+    const ext = image.name.split('.').pop().toLowerCase();
+    files.push({ path: `mod_image.${ext}`, content: image });
+  }
+
+  const seen = new Set(['mod.xml']);
+  const push = (path, content) => {
+    if (seen.has(path)) return;
+    seen.add(path);
+    files.push({ path, content });
+  };
+
+  project.items.forEach((item) => {
+    const modType = getModType(item.type);
+    push(modType.outputPath(item.form), modType.generate(item.form));
+    modType.assets(item.form).forEach(({ path, file }) => push(path, file));
+  });
+
+  return files;
+};
+
+export const exportFileName = (project) =>
+  `${safeFileName(project.details.title || 'mod')}.zip`;
+
+export const IMPORTABLE_TYPES = Object.values(MOD_TYPES)
+  .filter((t) => t.fromXml)
+  .map((t) => t.type);

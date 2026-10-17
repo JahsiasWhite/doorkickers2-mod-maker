@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
+import useItemForm from '../hooks/useItemForm.js';
+import FormToolbar from '../components/FormToolbar.js';
 import { textures } from '../modTypes/media.js';
 
 import XmlPreview from '../components/XmlPreview.js';
@@ -7,7 +9,7 @@ import SingleFileUpload from '../components/SingleFileUpload.js';
 import Slider from '../components/Slider.js';
 
 const Textures = () => {
-  const [equipmentForm, setEquipmentForm] = useState(textures.initial);
+  const [equipmentForm, setEquipmentForm, draft] = useItemForm(textures);
 
   const handleFileUpload = (file, filePath) => {
     setEquipmentForm((prev) => ({
@@ -34,7 +36,10 @@ const Textures = () => {
   const updateLayerSpeed = (index, axis, value) => {
     setEquipmentForm((prev) => {
       const updatedLayers = [...prev.bgImages];
-      updatedLayers[index][axis] = parseFloat(value);
+      updatedLayers[index] = {
+        ...updatedLayers[index],
+        [axis]: parseFloat(value),
+      };
       return { ...prev, bgImages: updatedLayers };
     });
   };
@@ -170,7 +175,8 @@ const Textures = () => {
       <BackButton text={'Textures'} />
 
       <h2 className="text-lg font-semibold mb-4 text-white">Edit Textures</h2>
-      <form className="space-y-4">
+      <FormToolbar type="textures" draft={draft} />
+      <form key={draft.version} className="space-y-4">
         <div className="grid grid-cols-2">
           <div className="text-white border rounded p-2">
             <h3 className="font-semibold mb-4">Upload background image</h3>
@@ -231,7 +237,7 @@ const Textures = () => {
         </div>
 
         {/* XML Preview */}
-        <XmlPreview equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} draft={draft} />
       </form>
     </div>
   );

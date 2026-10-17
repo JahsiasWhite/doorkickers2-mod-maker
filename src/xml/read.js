@@ -23,7 +23,10 @@ export const unknownChildrenXml = (el, knownTags) => {
   const indentOf = (node) => {
     const before = node.previousSibling;
     if (before?.nodeType !== Node.TEXT_NODE) return '';
-    return before.textContent.split('\n').pop().replace(/[^ \t]/g, '');
+    return before.textContent
+      .split('\n')
+      .pop()
+      .replace(/[^ \t]/g, '');
   };
   return children(el)
     .filter((c) => !knownTags.includes(c.tagName))

@@ -1,6 +1,6 @@
 import React from 'react';
 import ammo, { isSilenced } from '../modTypes/ammo.js';
-import usePersistentForm from '../hooks/usePersistentForm.js';
+import useItemForm from '../hooks/useItemForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import SingleInput from '../components/SingleInput.js';
@@ -10,10 +10,7 @@ import BackButton from '../components/BackButton.js';
 import FirearmsDisplay from '../components/FirearmsDisplay.js';
 
 const Ammo = () => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
-    ammo.type,
-    ammo.initial,
-  );
+  const [equipmentForm, setEquipmentForm, draft] = useItemForm(ammo);
 
   return (
     <div className="p-8 bg-gray-900">
@@ -225,7 +222,7 @@ const Ammo = () => {
         />
 
         {/* XML Preview */}
-        <XmlPreview equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} draft={draft} />
       </form>
     </div>
   );

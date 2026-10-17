@@ -1,9 +1,13 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 
-// Links one level up from the current page (e.g. /equipment/armor -> /equipment)
+// Links up to the parent menu (e.g. /equipment/armor -> /equipment).
+// When editing a saved item (/equipment/armor/<id>) it skips the blank editor.
 const BackButton = ({ text, to }) => {
   const { pathname } = useLocation();
-  const parent = pathname.replace(/\/[^/]+\/?$/, '') || '/';
+  const { itemId } = useParams();
+  const levels = itemId ? 2 : 1;
+  const parent =
+    pathname.replace(/\/$/, '').split('/').slice(0, -levels).join('/') || '/';
 
   return (
     <Link

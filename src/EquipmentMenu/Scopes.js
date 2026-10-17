@@ -1,6 +1,6 @@
 import React from 'react';
 import scope from '../modTypes/scope.js';
-import usePersistentForm from '../hooks/usePersistentForm.js';
+import useItemForm from '../hooks/useItemForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import ModifiableParams from '../constants/ModifiableParams.js';
@@ -17,10 +17,7 @@ import BackButton from '../components/BackButton.js';
 import FirearmsDisplay from '../components/FirearmsDisplay.js';
 
 const EquipmentForm = () => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
-    scope.type,
-    scope.initial,
-  );
+  const [equipmentForm, setEquipmentForm, draft] = useItemForm(scope);
 
   return (
     <div className="p-8 bg-gray-900">
@@ -117,7 +114,7 @@ const EquipmentForm = () => {
         />
 
         {/* XML Preview */}
-        <XmlPreview equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} draft={draft} />
       </form>
     </div>
   );

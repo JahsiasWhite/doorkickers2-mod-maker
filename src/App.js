@@ -1,9 +1,19 @@
 import React, { Suspense, useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useParams,
+} from 'react-router-dom';
 import './App.css';
 import Card from './components/Card.js';
 import BackButton from './components/BackButton.js';
+import Header from './components/Header.js';
 import SECTIONS from './routes.js';
+import { ProjectProvider, useProject } from './project/ProjectContext.js';
+import ModProjectPage from './project/ModProjectPage.js';
 
 const SITE_NAME = 'Doorkickers 2 Mod Maker';
 
@@ -50,6 +60,30 @@ const SectionMenu = ({ section }) => (
   </div>
 );
 
+// Editing an existing item: wait for the mod to load and check the item exists
+const ItemRoute = ({ type, Component }) => {
+  const { itemId } = useParams();
+  const { loading, project } = useProject();
+
+  if (loading) {
+    return <div className="p-8 text-gray-300">Loading your mod...</div>;
+  }
+
+  const item = project?.items.find((i) => i.id === itemId);
+  if (!item || item.type !== type) {
+    return (
+      <div className="p-8 text-gray-300 space-y-4">
+        <p>This item isn't in the mod you have open.</p>
+        <Link to="/mod" className="text-blue-400 hover:text-blue-300">
+          Go to your mod
+        </Link>
+      </div>
+    );
+  }
+
+  return <Component />;
+};
+
 const sectionRoutes = (section) => {
   if (!section.items) {
     const { Component } = section;
@@ -76,7 +110,7 @@ const sectionRoutes = (section) => {
         </Page>
       }
     />,
-    ...section.items.map(({ path, title, Component }) => (
+    ...section.items.flatMap(({ path, title, type, Component }) => [
       <Route
         key={`${section.path}/${path}`}
         path={`${section.path}/${path}`}
@@ -85,29 +119,49 @@ const sectionRoutes = (section) => {
             <Component />
           </Page>
         }
-      />
-    )),
+      />,
+      type && (
+        <Route
+          key={`${section.path}/${path}/item`}
+          path={`${section.path}/${path}/:itemId`}
+          element={
+            <Page title={title}>
+              <ItemRoute type={type} Component={Component} />
+            </Page>
+          }
+        />
+      ),
+    ]),
   ];
 };
 
 const ModMaker = () => (
   <BrowserRouter>
-    <Suspense
-      fallback={<div className="p-8 text-gray-300">Loading...</div>}
-    >
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Page>
-              <LandingPage />
-            </Page>
-          }
-        />
-        {SECTIONS.flatMap(sectionRoutes)}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Suspense>
+    <ProjectProvider>
+      <Header />
+      <Suspense fallback={<div className="p-8 text-gray-300">Loading...</div>}>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Page>
+                <LandingPage />
+              </Page>
+            }
+          />
+          <Route
+            path="mod"
+            element={
+              <Page title="Your mod">
+                <ModProjectPage />
+              </Page>
+            }
+          />
+          {SECTIONS.flatMap(sectionRoutes)}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </ProjectProvider>
   </BrowserRouter>
 );
 

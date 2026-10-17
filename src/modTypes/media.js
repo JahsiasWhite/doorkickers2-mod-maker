@@ -97,12 +97,16 @@ export const textures = {
           el(
             'Item',
             { name: 'Menu_Main_Background_Rangers' },
-            comment('global speed with which the layers move around in their default animation'),
+            comment(
+              'global speed with which the layers move around in their default animation',
+            ),
             el('Item', {
               name: '#parallax_speed',
               origin: `${form.parallaxSpeedX} ${form.parallaxSpeedY}`,
             }),
-            comment('multiplier for how much the screen moves with the mouse horizontally/vertically'),
+            comment(
+              'multiplier for how much the screen moves with the mouse horizontally/vertically',
+            ),
             el('Item', {
               name: '#parallax_mouse_scale',
               origin: `${form.mouseScaleX} ${form.mouseScaleY}`,

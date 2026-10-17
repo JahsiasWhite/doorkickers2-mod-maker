@@ -15,7 +15,8 @@ const normalizeAttrs = (attrs) => {
     ? attrs.map((a) => [a.label, a.value])
     : Object.entries(attrs);
   return entries.filter(
-    ([key, value]) => key && value !== undefined && value !== null && value !== '',
+    ([key, value]) =>
+      key && value !== undefined && value !== null && value !== '',
   );
 };
 
@@ -42,9 +43,7 @@ const renderRaw = (xml, indent) => {
     .map((l) => l.replace(/^[ \t]+/, (ws) => ws.replace(/\t/g, '  ')));
   // strip the common leading whitespace, then re-indent
   const nonEmpty = lines.filter((l) => l.trim());
-  const common = Math.min(
-    ...nonEmpty.map((l) => l.match(/^[ \t]*/)[0].length),
-  );
+  const common = Math.min(...nonEmpty.map((l) => l.match(/^[ \t]*/)[0].length));
   return lines
     .map((l) => l.slice(common).replace(/\s+$/, ''))
     .filter((l, i, all) => l || (i > 0 && i < all.length - 1))

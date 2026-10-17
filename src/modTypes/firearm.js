@@ -32,10 +32,22 @@ const DEFAULT_EXTRAS = [
   el(
     'AttackTypes',
     null,
-    el('AttackType', { name: 'Rangers_URGICarbineAutoFire', rangeMeters: 6, disabled: 'true' }),
+    el('AttackType', {
+      name: 'Rangers_URGICarbineAutoFire',
+      rangeMeters: 6,
+      disabled: 'true',
+    }),
     el('AttackType', { name: 'Rangers_RapidFire', rangeMeters: 7 }),
-    el('AttackType', { name: 'Rangers_UnregBurstFire', rangeMeters: 7, disabled: 'true' }),
-    el('AttackType', { name: 'Rangers_UnregBurstFireMed', rangeMeters: 17, disabled: 'true' }),
+    el('AttackType', {
+      name: 'Rangers_UnregBurstFire',
+      rangeMeters: 7,
+      disabled: 'true',
+    }),
+    el('AttackType', {
+      name: 'Rangers_UnregBurstFireMed',
+      rangeMeters: 17,
+      disabled: 'true',
+    }),
     el('AttackType', { name: 'Rangers_URGIRapidFireMed', rangeMeters: 20 }),
     el('AttackType', { name: 'Rangers_URGICarbineAimedFire', rangeMeters: 40 }),
     el('AttackType', { name: 'Rangers_CarbineAimedFireXX', rangeMeters: 9999 }),
@@ -118,7 +130,11 @@ const firearm = {
         'Equipment',
         null,
         bound.length > 0 &&
-          el('Bind', { eqp: form.name }, bound.map((n) => el('to', { name: n }))),
+          el(
+            'Bind',
+            { eqp: form.name },
+            bound.map((n) => el('to', { name: n })),
+          ),
         el(
           'Firearm',
           itemAttrs(form, {

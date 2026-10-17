@@ -18,6 +18,8 @@ const KHMConverter = React.lazy(() => import('./KHMConverter/KHMConverter.js'));
 /**
  * Every page in the app. A section either has its own `Component`, or a list
  * of `items` shown as a menu at /<section> with each item at /<section>/<item>.
+ * Items with a mod `type` are editors: /<section>/<item> starts a new one and
+ * /<section>/<item>/<itemId> edits that item in the open mod.
  */
 const SECTIONS = [
   {
@@ -27,10 +29,34 @@ const SECTIONS = [
     description:
       'Add new weapons, scopes, or items to the game. Customize their attributes and appearance.',
     items: [
-      { path: 'ammo', title: 'Ammo', icon: '/MenuIcons/ammo.svg', Component: Ammo },
-      { path: 'armor', title: 'Armor', icon: '/MenuIcons/shield.svg', Component: Armor },
-      { path: 'firearm', title: 'Firearm - WIP', icon: '/MenuIcons/gun.svg', Component: Firearm },
-      { path: 'scope', title: 'Scope', icon: '/MenuIcons/scope.svg', Component: Scopes },
+      {
+        path: 'ammo',
+        type: 'ammo',
+        title: 'Ammo',
+        icon: '/MenuIcons/ammo.svg',
+        Component: Ammo,
+      },
+      {
+        path: 'armor',
+        type: 'armor',
+        title: 'Armor',
+        icon: '/MenuIcons/shield.svg',
+        Component: Armor,
+      },
+      {
+        path: 'firearm',
+        type: 'firearm',
+        title: 'Firearm - WIP',
+        icon: '/MenuIcons/gun.svg',
+        Component: Firearm,
+      },
+      {
+        path: 'scope',
+        type: 'scope',
+        title: 'Scope',
+        icon: '/MenuIcons/scope.svg',
+        Component: Scopes,
+      },
     ],
   },
   {
@@ -47,9 +73,27 @@ const SECTIONS = [
     icon: '/MenuIcons/gear.svg',
     description: 'Update human parameters, sound ranges, or xp tables.',
     items: [
-      { path: 'human-params', title: 'Human Parameters', icon: '/MenuIcons/human_params.svg', Component: HumanParams },
-      { path: 'sound-ranges', title: 'Sound Ranges', icon: '/MenuIcons/sound.svg', Component: SoundRanges },
-      { path: 'xp-tables', title: 'XP Tables', icon: '/MenuIcons/graph.svg', Component: XPTables },
+      {
+        path: 'human-params',
+        type: 'humanParams',
+        title: 'Human Parameters',
+        icon: '/MenuIcons/human_params.svg',
+        Component: HumanParams,
+      },
+      {
+        path: 'sound-ranges',
+        type: 'soundRanges',
+        title: 'Sound Ranges',
+        icon: '/MenuIcons/sound.svg',
+        Component: SoundRanges,
+      },
+      {
+        path: 'xp-tables',
+        type: 'xpTables',
+        title: 'XP Tables',
+        icon: '/MenuIcons/graph.svg',
+        Component: XPTables,
+      },
     ],
   },
   {
@@ -58,7 +102,13 @@ const SECTIONS = [
     icon: '/MenuIcons/wall.svg',
     description: 'Add new main menu backgrounds.',
     items: [
-      { path: 'main-menu-background', title: 'Main Menu Background', icon: '/MenuIcons/bg_image.svg', Component: Textures },
+      {
+        path: 'main-menu-background',
+        type: 'textures',
+        title: 'Main Menu Background',
+        icon: '/MenuIcons/bg_image.svg',
+        Component: Textures,
+      },
     ],
   },
   {
@@ -67,7 +117,13 @@ const SECTIONS = [
     icon: '/MenuIcons/sound.svg',
     description: 'Replace the main menu, mission, win and lose music.',
     items: [
-      { path: 'music', title: 'Music', icon: '/MenuIcons/sound.svg', Component: Soundtrack },
+      {
+        path: 'music',
+        type: 'soundtrack',
+        title: 'Music',
+        icon: '/MenuIcons/sound.svg',
+        Component: Soundtrack,
+      },
     ],
   },
   {
@@ -85,5 +141,17 @@ const SECTIONS = [
     Component: HowToUseMods,
   },
 ];
+
+// Editor URL for a mod type, optionally for an existing item
+export const editorPath = (type, itemId) => {
+  for (const section of SECTIONS) {
+    const item = section.items?.find((i) => i.type === type);
+    if (item) {
+      const base = `/${section.path}/${item.path}`;
+      return itemId ? `${base}/${itemId}` : base;
+    }
+  }
+  return '/';
+};
 
 export default SECTIONS;

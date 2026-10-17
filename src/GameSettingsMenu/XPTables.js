@@ -1,6 +1,6 @@
 import React from 'react';
 import { xpTables } from '../modTypes/gameSettings.js';
-import usePersistentForm from '../hooks/usePersistentForm.js';
+import useItemForm from '../hooks/useItemForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import XPGainTable from '../constants/XPGainTable.js';
@@ -10,10 +10,7 @@ import Checklist from '../components/Checklist.js';
 import BackButton from '../components/BackButton.js';
 
 const XPTables = () => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
-    xpTables.type,
-    xpTables.initial,
-  );
+  const [equipmentForm, setEquipmentForm, draft] = useItemForm(xpTables);
 
   return (
     <div className="p-8 bg-gray-900">
@@ -34,7 +31,7 @@ const XPTables = () => {
         </div>
 
         {/* XML Preview */}
-        <XmlPreview equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} draft={draft} />
       </form>
     </div>
   );

@@ -65,17 +65,15 @@ const armor = {
   assets: iconAssets,
 
   async fromXml(item, ctx) {
-    const arcs = children(child(item, 'Params'), 'ProtectionArc').map(
-      (arc) => {
-        const degrees = arc.getAttribute('degrees');
-        return {
-          type: ARC_TYPES[degrees] || degrees,
-          degrees,
-          coveragePercent: attr(arc, 'coveragePercent', 0),
-          piercingProtectionLevel: attr(arc, 'piercingProtectionLevel', 0),
-        };
-      },
-    );
+    const arcs = children(child(item, 'Params'), 'ProtectionArc').map((arc) => {
+      const degrees = arc.getAttribute('degrees');
+      return {
+        type: ARC_TYPES[degrees] || degrees,
+        degrees,
+        coveragePercent: attr(arc, 'coveragePercent', 0),
+        piercingProtectionLevel: attr(arc, 'piercingProtectionLevel', 0),
+      };
+    });
 
     return {
       ...commonFromXml(item),

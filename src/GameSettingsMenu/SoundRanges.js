@@ -1,6 +1,6 @@
 import React from 'react';
 import { soundRanges } from '../modTypes/gameSettings.js';
-import usePersistentForm from '../hooks/usePersistentForm.js';
+import useItemForm from '../hooks/useItemForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import SoundRangeMeters from '../constants/SoundRangeMeters.js';
@@ -10,10 +10,7 @@ import Checklist from '../components/Checklist.js';
 import BackButton from '../components/BackButton.js';
 
 const SoundRanges = () => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
-    soundRanges.type,
-    soundRanges.initial,
-  );
+  const [equipmentForm, setEquipmentForm, draft] = useItemForm(soundRanges);
 
   return (
     <div className="p-8 bg-gray-900">
@@ -36,7 +33,7 @@ const SoundRanges = () => {
         </div>
 
         {/* XML Preview */}
-        <XmlPreview equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} draft={draft} />
       </form>
     </div>
   );

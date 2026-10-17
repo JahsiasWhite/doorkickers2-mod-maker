@@ -15,7 +15,8 @@ const FormToolbar = ({ type, draft }) => {
   );
   const [error, setError] = useState('');
 
-  const typeName = getModType(type).pluralLabel || type;
+  const modType = getModType(type);
+  const typeName = modType.pluralLabel || type;
 
   const loadCandidate = async (candidate) => {
     draft.load(await candidate.build());
@@ -65,13 +66,15 @@ const FormToolbar = ({ type, draft }) => {
   return (
     <div className="mb-6 p-3 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 space-y-2">
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => fileInput.current.click()}
-          className={`${buttonClass} bg-blue-600 hover:bg-blue-700 text-white`}
-        >
-          Import from mod or game file
-        </button>
+        {modType.fromXml && (
+          <button
+            type="button"
+            onClick={() => fileInput.current.click()}
+            className={`${buttonClass} bg-blue-600 hover:bg-blue-700 text-white`}
+          >
+            Import from mod or game file
+          </button>
+        )}
         <button
           type="button"
           onClick={handleReset}
@@ -80,8 +83,9 @@ const FormToolbar = ({ type, draft }) => {
           Start over
         </button>
         <span className="text-xs text-gray-400">
-          Your work is saved automatically in this browser. Uploaded files
-          aren't kept after a refresh.
+          {draft.keepsFiles
+            ? 'Saved automatically in this browser, uploaded files included.'
+            : "Your work is saved automatically in this browser. Uploaded files are kept once it's added to your mod."}
         </span>
         <input
           ref={fileInput}
@@ -92,10 +96,12 @@ const FormToolbar = ({ type, draft }) => {
         />
       </div>
 
-      <p className="text-xs text-gray-400">
-        Load a mod .zip or .xml, or a game file such as
-        data/equipment/various.xml to start from an existing item.
-      </p>
+      {modType.fromXml && (
+        <p className="text-xs text-gray-400">
+          Load a mod .zip or .xml, or a game file such as
+          data/equipment/various.xml to start from an existing item.
+        </p>
+      )}
 
       {candidates.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">

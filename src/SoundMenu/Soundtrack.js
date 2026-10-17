@@ -7,6 +7,8 @@
  */
 
 import React, { useState } from 'react';
+import useItemForm from '../hooks/useItemForm.js';
+import FormToolbar from '../components/FormToolbar.js';
 import { soundtrack } from '../modTypes/media.js';
 
 import XmlPreview from '../components/XmlPreview.js';
@@ -14,7 +16,7 @@ import BackButton from '../components/BackButton.js';
 import SingleFileUpload from '../components/SingleFileUpload.js';
 
 const Soundtrack = () => {
-  const [equipmentForm, setEquipmentForm] = useState(soundtrack.initial);
+  const [equipmentForm, setEquipmentForm, draft] = useItemForm(soundtrack);
 
   const [soundtracks, setSoundtracks] = useState(Array(9).fill(null));
   const [winSounds, setWinSounds] = useState(Array(2).fill(null));
@@ -73,7 +75,8 @@ const Soundtrack = () => {
       <BackButton text={'Audio'} />
 
       <h2 className="text-lg font-semibold mb-4 text-white">Edit Music</h2>
-      <form className="space-y-4">
+      <FormToolbar type="soundtrack" draft={draft} />
+      <form key={draft.version} className="space-y-4">
         <div className="mb-4 p-3 bg-green-800 text-white">
           Only .ogg files are accepted
         </div>
@@ -172,7 +175,7 @@ const Soundtrack = () => {
         </div>
 
         {/* XML Preview */}
-        <XmlPreview equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} draft={draft} />
       </form>
     </div>
   );

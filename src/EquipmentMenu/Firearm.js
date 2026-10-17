@@ -1,6 +1,6 @@
 import React from 'react';
 import firearm from '../modTypes/firearm.js';
-import usePersistentForm from '../hooks/usePersistentForm.js';
+import useItemForm from '../hooks/useItemForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import Classes from '../constants/Classes.js';
@@ -20,10 +20,7 @@ import BackButton from '../components/BackButton.js';
 import SingleFileUpload from '../components/SingleFileUpload.js';
 
 const Firearm = () => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
-    firearm.type,
-    firearm.initial,
-  );
+  const [equipmentForm, setEquipmentForm, draft] = useItemForm(firearm);
 
   return (
     <div className="p-8 bg-gray-900">
@@ -178,7 +175,7 @@ const Firearm = () => {
         </div>
 
         {/* XML Preview */}
-        <XmlPreview equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} draft={draft} />
       </form>
     </div>
   );

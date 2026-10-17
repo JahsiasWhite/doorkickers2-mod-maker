@@ -1,10 +1,10 @@
 import React from 'react';
-import ExportZip from '../ExportZIP.js';
+import ProjectPanel from './ProjectPanel.js';
 import { getModType } from '../modTypes/index.js';
 import { validateXml } from '../xml/xmlUtils.js';
 
-// Live XML preview plus the export panel, shown at the bottom of every editor
-const XmlPreview = ({ equipmentForm }) => {
+// Live XML preview plus the add-to-mod panel, shown at the bottom of every editor
+const XmlPreview = ({ equipmentForm, draft }) => {
   const xml = getModType(equipmentForm.type).generate(equipmentForm);
   const xmlError = validateXml(xml);
 
@@ -24,7 +24,7 @@ const XmlPreview = ({ equipmentForm }) => {
         </pre>
       </div>
 
-      <ExportZip equipmentForm={equipmentForm} />
+      <ProjectPanel form={equipmentForm} draft={draft} />
     </>
   );
 };

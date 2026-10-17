@@ -1,6 +1,6 @@
 import React from 'react';
 import { humanParams } from '../modTypes/gameSettings.js';
-import usePersistentForm from '../hooks/usePersistentForm.js';
+import useItemForm from '../hooks/useItemForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import HumanParameters from '../constants/HumanParameters.js';
@@ -10,10 +10,7 @@ import Checklist from '../components/Checklist.js';
 import BackButton from '../components/BackButton.js';
 
 const HumanParams = () => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
-    humanParams.type,
-    humanParams.initial,
-  );
+  const [equipmentForm, setEquipmentForm, draft] = useItemForm(humanParams);
 
   return (
     <div className="p-8 bg-gray-900">
@@ -36,7 +33,7 @@ const HumanParams = () => {
         </div>
 
         {/* XML Preview */}
-        <XmlPreview equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} draft={draft} />
       </form>
     </div>
   );

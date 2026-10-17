@@ -1,6 +1,6 @@
 import React from 'react';
 import armor from '../modTypes/armor.js';
-import usePersistentForm from '../hooks/usePersistentForm.js';
+import useItemForm from '../hooks/useItemForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import Classes from '../constants/Classes.js';
@@ -19,10 +19,7 @@ import BackButton from '../components/BackButton.js';
 import SingleFileUpload from '../components/SingleFileUpload.js';
 
 const Armor = () => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
-    armor.type,
-    armor.initial,
-  );
+  const [equipmentForm, setEquipmentForm, draft] = useItemForm(armor);
 
   return (
     <div className="p-8 bg-gray-900">
@@ -143,7 +140,7 @@ const Armor = () => {
         </div>
 
         {/* XML Preview */}
-        <XmlPreview equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} draft={draft} />
       </form>
     </div>
   );

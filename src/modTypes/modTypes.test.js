@@ -25,9 +25,24 @@ const SAMPLES = {
     equipmentModifier: [{ label: 'readyTime', value: '+50' }],
     attackTypeModifier: [{ label: 'accuracyAdd', value: '-5' }],
     protectionArc: [
-      { type: 'Front', degrees: '90', coveragePercent: '40', piercingProtectionLevel: '60' },
-      { type: 'Back', degrees: '270', coveragePercent: '20', piercingProtectionLevel: '40' },
-      { type: 'Side', degrees: '360', coveragePercent: '40', piercingProtectionLevel: '60' },
+      {
+        type: 'Front',
+        degrees: '90',
+        coveragePercent: '40',
+        piercingProtectionLevel: '60',
+      },
+      {
+        type: 'Back',
+        degrees: '270',
+        coveragePercent: '20',
+        piercingProtectionLevel: '40',
+      },
+      {
+        type: 'Side',
+        degrees: '360',
+        coveragePercent: '40',
+        piercingProtectionLevel: '60',
+      },
     ],
   },
 
@@ -275,15 +290,17 @@ describe('equipment details', () => {
   });
 
   it('includes uploaded music and background layers in the zip', () => {
-    expect(MOD_TYPES.soundtrack.assets(SAMPLES.soundtrack).map((a) => a.path)).toEqual([
+    expect(
+      MOD_TYPES.soundtrack.assets(SAMPLES.soundtrack).map((a) => a.path),
+    ).toEqual([
       'sounds/music/menu.ogg',
       'sounds/music/a.ogg',
       'sounds/music/b.ogg',
       'sounds/music/win.ogg',
     ]);
-    expect(MOD_TYPES.textures.assets(SAMPLES.textures).map((a) => a.path)).toEqual([
-      'textures/gui/sky.dds',
-    ]);
+    expect(
+      MOD_TYPES.textures.assets(SAMPLES.textures).map((a) => a.path),
+    ).toEqual(['textures/gui/sky.dds']);
   });
 });
 

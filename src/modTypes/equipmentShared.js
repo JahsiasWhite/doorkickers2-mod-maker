@@ -83,7 +83,11 @@ export const paramModifierNodes = (form) => [
 // <Bind eqp="item"><to name="..."/>...</Bind>, e.g. armor -> classes
 export const bindFromItem = (name, targets) =>
   nonEmpty(targets) &&
-  el('Bind', { eqp: name }, targets.map((t) => el('to', { name: t })));
+  el(
+    'Bind',
+    { eqp: name },
+    targets.map((t) => el('to', { name: t })),
+  );
 
 // <Bind eqp="firearm"><to name="item"/></Bind> for each firearm (ammo, scopes)
 export const bindToFirearms = (name, firearms) =>
