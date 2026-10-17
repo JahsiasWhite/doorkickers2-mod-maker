@@ -6,6 +6,7 @@ import Card from './components/Card.js';
 import HowToUseMods from './HowToUseMods.js';
 import TextureSelection from './TextureMenu/TextureSelection.js';
 import SoundSelection from './SoundMenu/SoundSelection.js';
+import SquadCreator from './SquadMenu/SquadCreator.js';
 
 // Lazy load the KHMConverter component to avoid downloading THREE.js until needed
 const KHMConverter = React.lazy(() => import('./KHMConverter/KHMConverter.js'));
@@ -26,6 +27,13 @@ const ModMaker = () => {
             title="Create New Equipment"
             description="Add new weapons, scopes, or items to the game. Customize their attributes and appearance."
             onClick={() => setSelectedOption('equipment')}
+          />
+
+          <Card
+            icon={'/MenuIcons/shield.svg'}
+            title="Create New Squad"
+            description="Create an entirely new squad with custom classes, equipment, portraits, and deploy UI."
+            onClick={() => setSelectedOption('squad')}
           />
 
           {/* <Card
@@ -76,6 +84,8 @@ const ModMaker = () => {
 
   if (selectedOption === 'equipment') {
     return <EquipmentTypeSelection setSelectedOption={setSelectedOption} />;
+  } else if (selectedOption === 'squad') {
+    return <SquadCreator setSelectedOption={setSelectedOption} />;
   } else if (selectedOption === 'game') {
     return <GameSettingsSelection setSelectedOption={setSelectedOption} />;
   } else if (selectedOption === 'textures') {

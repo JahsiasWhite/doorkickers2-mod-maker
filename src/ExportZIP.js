@@ -44,8 +44,8 @@ const ExportZip = ({ equipmentForm, generateXML }) => {
       'mod.xml',
       `<!--
 "title" uniquely identifies the mod name in Steam Workshop. Once published to workshop, the mod name can no longer be changed.
-"description" what is says
-"author" what is says
+"description" can be whatever
+"author" creator(s)
 "tags" only show up in Steam Workshop. comma-separated values. preferably one of: 
 	Missions,Campaign,New Unit,UI,Equipment,Sound,Translation,Total Conversion,Other
 "gameVersion" game version with which the mod is compatible (if the game says we're at 0.35 gameVersion="35". If the game says 1.24 gameVersion="124")
@@ -61,7 +61,7 @@ const ExportZip = ({ equipmentForm, generateXML }) => {
 	languageMod=""
 	gameVersion="100"
 />
-`
+`,
     );
 
     if (modDetails.image) {
@@ -85,7 +85,7 @@ const ExportZip = ({ equipmentForm, generateXML }) => {
           const ddsBlob = await equipmentForm.bgImages[i].bgFile.arrayBuffer();
           zip.file(
             `textures/gui/${equipmentForm.bgImages[i].bgFile.name}`,
-            ddsBlob
+            ddsBlob,
           );
         }
       }
@@ -97,42 +97,39 @@ const ExportZip = ({ equipmentForm, generateXML }) => {
           await equipmentForm.files.mainMenuMusic.file.arrayBuffer();
         zip.file(
           `sounds/music/${equipmentForm.files.mainMenuMusic.filePath}`,
-          ddsBlob
+          ddsBlob,
         );
       }
 
       if (equipmentForm.files.soundtracks?.length > 0) {
         for (let i = 0; i < equipmentForm.files.soundtracks.length; i++) {
-          const ddsBlob = await equipmentForm.files.soundtracks[
-            i
-          ].file.arrayBuffer();
+          const ddsBlob =
+            await equipmentForm.files.soundtracks[i].file.arrayBuffer();
           zip.file(
             `sounds/music/${equipmentForm.files.soundtracks[i].filePath}`,
-            ddsBlob
+            ddsBlob,
           );
         }
       }
 
       if (equipmentForm.files.winSounds?.length > 0) {
         for (let i = 0; i < equipmentForm.files.winSounds.length; i++) {
-          const ddsBlob = await equipmentForm.files.winSounds[
-            i
-          ].file.arrayBuffer();
+          const ddsBlob =
+            await equipmentForm.files.winSounds[i].file.arrayBuffer();
           zip.file(
             `sounds/music/${equipmentForm.files.winSounds[i].filePath}`,
-            ddsBlob
+            ddsBlob,
           );
         }
       }
 
       if (equipmentForm.files.loseSounds?.length > 0) {
         for (let i = 0; i < equipmentForm.files.loseSounds.length; i++) {
-          const ddsBlob = await equipmentForm.files.loseSounds[
-            i
-          ].file.arrayBuffer();
+          const ddsBlob =
+            await equipmentForm.files.loseSounds[i].file.arrayBuffer();
           zip.file(
             `sounds/music/${equipmentForm.files.loseSounds[i].filePath}`,
-            ddsBlob
+            ddsBlob,
           );
         }
       }
@@ -141,7 +138,7 @@ const ExportZip = ({ equipmentForm, generateXML }) => {
     } else {
       zip.file(
         `equipment/${equipmentForm.type}_${equipmentForm.name}.xml`,
-        generateXML()
+        generateXML(),
       );
 
       // Add DDS file if uploaded
@@ -149,14 +146,14 @@ const ExportZip = ({ equipmentForm, generateXML }) => {
         const ddsBlob = await equipmentForm.ddsFile.arrayBuffer();
         zip.file(
           `models/weapons/attachments/${equipmentForm.ddsFile.name}`,
-          ddsBlob
+          ddsBlob,
         );
       }
       if (equipmentForm.ddsFileSmall) {
         const ddsBlob = await equipmentForm.ddsFileSmall.arrayBuffer();
         zip.file(
           `models/weapons/attachments/${equipmentForm.ddsFileSmall.name}`,
-          ddsBlob
+          ddsBlob,
         );
       }
 
@@ -169,7 +166,7 @@ const ExportZip = ({ equipmentForm, generateXML }) => {
             await equipmentForm.model3DTexture.arrayBuffer();
           zip.file(
             `models/weapons/${equipmentForm.model3DTexture.name}`,
-            model3DTexture
+            model3DTexture,
           );
         }
       }
