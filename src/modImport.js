@@ -19,11 +19,19 @@ export const readImportFile = async (file) => {
       const doc = parseXml(await entry.async('text'));
       if (doc) docs.push(doc);
     }
-    return { docs, zip };
+    // The mod's own text, so imported names and descriptions show as text again
+    const strings = {};
+    for (const entry of zip.file(/(^|\/)localization\/[^/]+\.txt$/i)) {
+      (await entry.async('text')).split(/\r?\n/).forEach((line) => {
+        const match = line.match(/^(@[\w.-]+)=(.*)$/);
+        if (match) strings[match[1]] = match[2];
+      });
+    }
+    return { docs, zip, strings };
   }
 
   const doc = parseXml(await file.text());
-  return { docs: doc ? [doc] : [], zip: null };
+  return { docs: doc ? [doc] : [], zip: null, strings: {} };
 };
 
 // Finds a referenced asset (e.g. "data/models/x.dds") inside the uploaded zip
@@ -43,13 +51,14 @@ const zipFileLoader = (zip) => async (path) => {
  * Returns [{ label, build }] for every item of `type` in the upload.
  * build() resolves to the values to load into the form.
  */
-export const findImportCandidates = (type, { docs, zip }) => {
+export const findImportCandidates = (type, { docs, zip, strings }) => {
   const modType = getModType(type);
   if (!modType.fromXml) return [];
 
   const context = {
     docs,
     binds: collectBinds(docs),
+    strings: strings || {},
     loadFile: zip ? zipFileLoader(zip) : null,
   };
 

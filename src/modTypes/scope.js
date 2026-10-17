@@ -1,6 +1,7 @@
 import { el, render } from '../xml/builder.js';
 import { attr, child } from '../xml/read.js';
 import {
+  displayTextFiles,
   bindToFirearms,
   commonFromXml,
   commonInitial,
@@ -60,11 +61,12 @@ const scope = {
 
   outputPath: equipmentOutputPath,
   assets: iconAssets,
+  extraFiles: displayTextFiles,
 
   async fromXml(item, ctx) {
     const render3D = child(item, 'RenderObject3D');
     return {
-      ...commonFromXml(item),
+      ...commonFromXml(item, ctx),
       ...modifiersFromXml(item),
       bindTo: firearmsBoundTo(ctx.binds, item.getAttribute('name')),
       renderObject3D: render3D

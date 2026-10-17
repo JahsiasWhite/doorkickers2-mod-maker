@@ -46,7 +46,7 @@ const SECTIONS = [
       {
         path: 'firearm',
         type: 'firearm',
-        title: 'Firearm - WIP',
+        title: 'Firearm',
         icon: '/MenuIcons/gun.svg',
         Component: Firearm,
       },

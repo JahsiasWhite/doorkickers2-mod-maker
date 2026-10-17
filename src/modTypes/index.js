@@ -12,6 +12,8 @@ import { textures, soundtrack } from './media.js';
  *   generate(form)  - the XML file contents
  *   outputPath(form)- where that XML goes inside the mod zip
  *   assets(form)    - uploaded files to include: [{ path, file }]
+ *   extraFiles(form)- optional: more generated files, e.g. localization
+ *                     strings: [{ path, content }]
  *   requiresName    - item must be named before export
  *   importTag, pluralLabel, fromXml(element, ctx)
  *                   - optional: load an item from mod/game XML into the form
@@ -26,6 +28,15 @@ export const MOD_TYPES = {
   xpTables,
   textures,
   soundtrack,
+};
+
+// Every generated file for one item: its XML plus any extra files
+export const generatedFiles = (form) => {
+  const modType = getModType(form.type);
+  return [
+    { path: modType.outputPath(form), content: modType.generate(form) },
+    ...(modType.extraFiles ? modType.extraFiles(form) : []),
+  ];
 };
 
 export const getModType = (type) => {

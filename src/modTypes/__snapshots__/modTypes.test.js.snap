@@ -10,8 +10,8 @@ exports[`ammo generates valid XML that matches the snapshot 1`] = `
   </Bind>
   <Ammo
     name=\\"556_CUSTOM\\"
-    tooltip=\\"Custom 5.56\\"
-    description=\\"Hot loads\\"
+    tooltip=\\"@mod_ammo_556_custom_name\\"
+    description=\\"@mod_ammo_556_custom_desc\\"
     img=\\"data/models/weapons/attachments/m855_ammo_ui.dds\\"
   >
     <!-- defines base ROF and sound of weapon -->
@@ -57,8 +57,8 @@ exports[`armor generates valid XML that matches the snapshot 1`] = `
     name=\\"Heavy Vest\\"
     inventoryBinding=\\"Armor\\"
     unlockCost=\\"3\\"
-    tooltip=\\"Heavy vest\\"
-    description=\\"Stops rifle rounds\\"
+    tooltip=\\"@mod_armor_heavy_vest_name\\"
+    description=\\"@mod_armor_heavy_vest_desc\\"
     img=\\"data/models/equipment/armor_leveliv_ui.dds\\"
   >
     <MobilityModifiers moveSpeedModifierPercent=\\"-11\\" turnSpeedModifierPercent=\\"-2\\"/>
@@ -93,8 +93,8 @@ exports[`firearm generates valid XML that matches the snapshot 1`] = `
     category=\\"rifle\\"
     animationSet=\\"rifle\\"
     unlockCost=\\"4\\"
-    tooltip=\\"MP5\\"
-    description=\\"Custom SMG\\"
+    tooltip=\\"@mod_firearm_mp5_custom_name\\"
+    description=\\"@mod_firearm_mp5_custom_desc\\"
     img=\\"data/models/weapons/mp5a3_ui.dds\\"
   >
     <RenderObject3D
@@ -145,8 +145,8 @@ exports[`scope generates valid XML that matches the snapshot 1`] = `
     name=\\"LPVO_10X\\"
     inventoryBinding=\\"PrimaryWeaponScope\\"
     unlockCost=\\"2\\"
-    tooltip=\\"LPVO 10x\\"
-    description=\\"Long range optic\\"
+    tooltip=\\"@mod_scope_lpvo_10x_name\\"
+    description=\\"@mod_scope_lpvo_10x_desc\\"
     img=\\"data/models/weapons/attachments/lpvo_6x_ui.dds\\"
   >
     <RenderObject3D

@@ -1,6 +1,7 @@
 import { comment, el, render } from '../xml/builder.js';
 import { attr, child } from '../xml/read.js';
 import {
+  displayTextFiles,
   bindToFirearms,
   commonFromXml,
   commonInitial,
@@ -110,6 +111,7 @@ const ammo = {
 
   outputPath: equipmentOutputPath,
   assets: iconAssets,
+  extraFiles: displayTextFiles,
 
   async fromXml(item, ctx) {
     const params = child(item, 'Params');
@@ -122,7 +124,7 @@ const ammo = {
     });
 
     return {
-      ...commonFromXml(item),
+      ...commonFromXml(item, ctx),
       bindTo: firearmsBoundTo(ctx.binds, item.getAttribute('name')),
       rps: attr(params, 'roundsPerSecond'),
       soundRadius: attr(params, 'audibleSoundRadius'),

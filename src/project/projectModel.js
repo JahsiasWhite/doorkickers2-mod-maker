@@ -1,15 +1,8 @@
-import { MOD_TYPES, getModType } from '../modTypes/index.js';
+import { MOD_TYPES, generatedFiles, getModType } from '../modTypes/index.js';
 import { generateModXml } from '../modTypes/modInfo.js';
 import { safeFileName } from '../modTypes/equipmentShared.js';
 import { validateXml } from '../xml/xmlUtils.js';
-import {
-  FirearmsCIA,
-  FirearmsEnemy,
-  FirearmsNWS,
-  FirearmsPistols,
-  FirearmsRifles,
-  FirearmsSpecial,
-} from '../constants/Firearms.js';
+import { ALL_FIREARMS } from '../constants/Firearms.js';
 import Ammo from '../constants/Ammo.js';
 import Scopes from '../constants/Scopes.js';
 
@@ -86,16 +79,7 @@ export const duplicateItem = (project, id, newItemId = newId()) => {
 // so a mod can only contain one of each
 export const isSingleton = (type) => !getModType(type).requiresName;
 
-const BUILT_IN_NAMES = new Set([
-  ...FirearmsCIA,
-  ...FirearmsEnemy,
-  ...FirearmsNWS,
-  ...FirearmsPistols,
-  ...FirearmsRifles,
-  ...FirearmsSpecial,
-  ...Ammo,
-  ...Scopes,
-]);
+const BUILT_IN_NAMES = new Set([...ALL_FIREARMS, ...Ammo, ...Scopes]);
 
 /**
  * Problems that would stop the mod working, plus softer warnings.
@@ -126,25 +110,30 @@ export const validateProject = (project) => {
       return;
     }
 
-    const xmlError = validateXml(modType.generate(item.form));
-    if (xmlError) {
-      errors.push({
-        itemId: item.id,
-        message: `${label} makes invalid XML: ${xmlError}`,
+    const files = generatedFiles(item.form);
+    files
+      .filter((f) => f.path.endsWith('.xml'))
+      .forEach((f) => {
+        const xmlError = validateXml(f.content);
+        if (xmlError) {
+          errors.push({
+            itemId: item.id,
+            message: `${label} makes invalid XML: ${xmlError}`,
+          });
+        }
       });
-    }
 
-    const path = modType.outputPath(item.form);
-    if (byPath.has(path)) {
-      const other = byPath.get(path);
+    // Report a clash once, against the item that already owns the file
+    const clash = files.find((f) => byPath.has(f.path));
+    if (clash) {
       errors.push({
         itemId: item.id,
         message: isSingleton(item.type)
           ? `The mod has more than one ${modType.label}. Keep just one.`
-          : `${label} would overwrite ${other}'s file. Rename one of them.`,
+          : `${label} would overwrite ${byPath.get(clash.path)}'s file. Rename one of them.`,
       });
     } else {
-      byPath.set(path, label);
+      files.forEach((f) => byPath.set(f.path, label));
     }
 
     if (modType.requiresName) {
@@ -206,9 +195,12 @@ export const buildProjectFiles = (project) => {
   };
 
   project.items.forEach((item) => {
-    const modType = getModType(item.type);
-    push(modType.outputPath(item.form), modType.generate(item.form));
-    modType.assets(item.form).forEach(({ path, file }) => push(path, file));
+    generatedFiles(item.form).forEach(({ path, content }) =>
+      push(path, content),
+    );
+    getModType(item.type)
+      .assets(item.form)
+      .forEach(({ path, file }) => push(path, file));
   });
 
   return files;

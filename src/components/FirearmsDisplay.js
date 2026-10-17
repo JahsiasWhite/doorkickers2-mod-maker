@@ -5,7 +5,7 @@ import {
   FirearmsNWS,
   FirearmsPistols,
   FirearmsRifles,
-  FirearmsSpecial,
+  FirearmsOther,
 } from '../constants/Firearms.js';
 
 // break-inside-avoid
@@ -53,8 +53,8 @@ const FirearmsDisplay = ({ equipmentForm, setEquipmentForm }) => {
             setEquipmentForm={setEquipmentForm}
           />
           <Checklist
-            title={'Special'}
-            dataArray={FirearmsSpecial}
+            title={'Other'}
+            dataArray={FirearmsOther}
             type={equipmentForm.bindTo}
             typeStr={'bindTo'}
             setEquipmentForm={setEquipmentForm}

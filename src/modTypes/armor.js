@@ -1,6 +1,7 @@
 import { el, render } from '../xml/builder.js';
 import { attr, child, children } from '../xml/read.js';
 import {
+  displayTextFiles,
   bindFromItem,
   boundFrom,
   commonFromXml,
@@ -63,6 +64,7 @@ const armor = {
 
   outputPath: equipmentOutputPath,
   assets: iconAssets,
+  extraFiles: displayTextFiles,
 
   async fromXml(item, ctx) {
     const arcs = children(child(item, 'Params'), 'ProtectionArc').map((arc) => {
@@ -76,7 +78,7 @@ const armor = {
     });
 
     return {
-      ...commonFromXml(item),
+      ...commonFromXml(item, ctx),
       ...modifiersFromXml(item),
       protectionArc: arcs,
       bindTo: boundFrom(ctx.binds, item.getAttribute('name')),
