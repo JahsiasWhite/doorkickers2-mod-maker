@@ -1,108 +1,114 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
-import useSessionState from './hooks/useSessionState.js';
-import EquipmentTypeSelection from './EquipmentMenu/EquipmentTypeSelection.js';
-import GameSettingsSelection from './GameSettingsMenu/GameSettingsSelection.js';
 import Card from './components/Card.js';
-import HowToUseMods from './HowToUseMods.js';
-import TextureSelection from './TextureMenu/TextureSelection.js';
-import SoundSelection from './SoundMenu/SoundSelection.js';
-import SquadCreator from './SquadMenu/SquadCreator.js';
+import BackButton from './components/BackButton.js';
+import SECTIONS from './routes.js';
 
-// Lazy load the KHMConverter component to avoid downloading THREE.js until needed
-const KHMConverter = React.lazy(() => import('./KHMConverter/KHMConverter.js'));
+const SITE_NAME = 'Doorkickers 2 Mod Maker';
 
-const ModMaker = () => {
-  const [selectedOption, setSelectedOption] = useSessionState('main', null);
+// Sets the browser tab title for each page
+const Page = ({ title, children }) => {
+  useEffect(() => {
+    document.title = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+  }, [title]);
+  return children;
+};
 
-  const renderLandingPage = () => (
-    <div className="min-h-screen bg-gray-900 text-gray-100">
-      <div className="max-w-6xl mx-auto py-12">
-        <h1 className="text-3xl font-bold text-center mb-8">
-          Doorkickers 2 Mod Maker
-        </h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
+const LandingPage = () => (
+  <div className="min-h-screen bg-gray-900 text-gray-100">
+    <div className="max-w-6xl mx-auto py-12">
+      <h1 className="text-3xl font-bold text-center mb-8">{SITE_NAME}</h1>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
+        {SECTIONS.map((section) => (
           <Card
-            icon={'/MenuIcons/equipment.svg'}
-            title="Create New Equipment"
-            description="Add new weapons, scopes, or items to the game. Customize their attributes and appearance."
-            onClick={() => setSelectedOption('equipment')}
+            key={section.path}
+            to={`/${section.path}`}
+            icon={section.icon}
+            title={section.title}
+            description={section.description}
           />
-
-          <Card
-            icon={'/MenuIcons/shield.svg'}
-            title="Create New Squad"
-            description="Create an entirely new squad with custom classes, equipment, portraits, and deploy UI."
-            onClick={() => setSelectedOption('squad')}
-          />
-
-          {/* <Card
-            icon={'Shield'}
-            title="Create New Class"
-            description="Define a new soldier class and its equipment. Set up unique abilities and loadouts."
-            onClick={() => setSelectedOption('class')}
-          /> */}
-
-          <Card
-            icon={'/MenuIcons/gear.svg'}
-            title="Edit Game Settings"
-            description="Update human parameters, sound ranges, or xp tables."
-            onClick={() => setSelectedOption('game')}
-          />
-
-          <Card
-            icon={'/MenuIcons/wall.svg'}
-            title="Edit Textures"
-            description="Add new main menu backgrounds"
-            onClick={() => setSelectedOption('textures')}
-          />
-
-          <Card
-            icon={'/MenuIcons/sound.svg'}
-            title="Edit Audio"
-            description=""
-            onClick={() => setSelectedOption('sounds')}
-          />
-
-          <Card
-            icon={'/MenuIcons/convert.svg'}
-            title="KHM Converter - WIP"
-            description=""
-            onClick={() => setSelectedOption('khm-converter')}
-          />
-
-          <Card
-            icon={'/MenuIcons/question.svg'}
-            title="How To Use"
-            description=""
-            onClick={() => setSelectedOption('howto')}
-          />
-        </div>
+        ))}
       </div>
     </div>
-  );
+  </div>
+);
 
-  if (selectedOption === 'equipment') {
-    return <EquipmentTypeSelection setSelectedOption={setSelectedOption} />;
-  } else if (selectedOption === 'squad') {
-    return <SquadCreator setSelectedOption={setSelectedOption} />;
-  } else if (selectedOption === 'game') {
-    return <GameSettingsSelection setSelectedOption={setSelectedOption} />;
-  } else if (selectedOption === 'textures') {
-    return <TextureSelection setSelectedOption={setSelectedOption} />;
-  } else if (selectedOption === 'sounds') {
-    return <SoundSelection setSelectedOption={setSelectedOption} />;
-  } else if (selectedOption === 'khm-converter') {
+const SectionMenu = ({ section }) => (
+  <div className="p-8">
+    <BackButton text={'Main Menu'} />
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {section.items.map((item) => (
+        <Card
+          key={item.path}
+          to={`/${section.path}/${item.path}`}
+          icon={item.icon}
+          title={item.title}
+        />
+      ))}
+    </div>
+  </div>
+);
+
+const sectionRoutes = (section) => {
+  if (!section.items) {
+    const { Component } = section;
     return (
-      <Suspense fallback={<div>Loading 3D viewer...</div>}>
-        <KHMConverter setSelectedOption={setSelectedOption} />
-      </Suspense>
+      <Route
+        key={section.path}
+        path={section.path}
+        element={
+          <Page title={section.title}>
+            <Component />
+          </Page>
+        }
+      />
     );
-  } else if (selectedOption === 'howto') {
-    return <HowToUseMods setSelectedOption={setSelectedOption} />;
   }
 
-  return renderLandingPage();
+  return [
+    <Route
+      key={section.path}
+      path={section.path}
+      element={
+        <Page title={section.title}>
+          <SectionMenu section={section} />
+        </Page>
+      }
+    />,
+    ...section.items.map(({ path, title, Component }) => (
+      <Route
+        key={`${section.path}/${path}`}
+        path={`${section.path}/${path}`}
+        element={
+          <Page title={title}>
+            <Component />
+          </Page>
+        }
+      />
+    )),
+  ];
 };
+
+const ModMaker = () => (
+  <BrowserRouter>
+    <Suspense
+      fallback={<div className="p-8 text-gray-300">Loading...</div>}
+    >
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Page>
+              <LandingPage />
+            </Page>
+          }
+        />
+        {SECTIONS.flatMap(sectionRoutes)}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
+  </BrowserRouter>
+);
 
 export default ModMaker;

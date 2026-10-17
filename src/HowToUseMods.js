@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import BackButton from './components/BackButton';
 
-const HowToUseMods = ({ setSelectedOption }) => {
+const HowToUseMods = () => {
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 p-8">
-      <BackButton setEquipmentType={setSelectedOption} text={'Main Menu'} />
+      <BackButton text={'Main Menu'} />
 
       {/* <h1 className="text-3xl font-bold text-white mb-8">How to Use</h1> */}
 

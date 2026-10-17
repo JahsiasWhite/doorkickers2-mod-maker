@@ -1,50 +1,32 @@
 import React from 'react';
+import armor from '../modTypes/armor.js';
 import usePersistentForm from '../hooks/usePersistentForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import Classes from '../constants/Classes.js';
 import ModifiableParams from '../constants/ModifiableParams.js';
 import MobilityModifiers from '../constants/MobilityModifiers.js';
-import ConcealmentModifier from '../constants/ConcealmentModifier.js';
 import EquipmentModifier from '../constants/EquipmentModifier.js';
 import AttackTypeModifier from '../constants/AttackTypeModifier.js';
 
 import SingleInput from '../components/SingleInput.js';
-import GenerateXML from '../GenerateXML.js';
+import XmlPreview from '../components/XmlPreview.js';
 import Checklist from '../components/Checklist.js';
-import FileUpload from '../components/FileUpload.js';
-import Firearms from '../constants/Firearms.js';
 import ClassesChecklist from '../components/ClassesChecklist.js';
 import ProtectionArc from '../constants/ProtectionArc.js';
 import ProtectionArcChecklist from '../components/ProtectionArcChecklist.js';
 import BackButton from '../components/BackButton.js';
 import SingleFileUpload from '../components/SingleFileUpload.js';
 
-const Armor = ({ setEquipmentType }) => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm('armor', {
-    name: '',
-    type: 'armor',
-    inventoryBinding: 'Armor',
-    bindTo: [],
-    concealmentModifier: 0,
-    mobilityModifiers: [],
-    modifiableParams: [],
-    equipmentModifier: [],
-    attackTypeModifier: [],
-    protectionArc: [],
-    tooltip: '',
-    description: '',
-    img: '',
-    unlockCost: '',
-    ddsFile: null,
-  });
+const Armor = () => {
+  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
+    armor.type,
+    armor.initial,
+  );
 
   return (
     <div className="p-8 bg-gray-900">
-      <BackButton
-        setEquipmentType={setEquipmentType}
-        text={'Equipment Types'}
-      />
+      <BackButton text={'Equipment Types'} />
 
       <h2 className="text-lg font-semibold mb-4 text-white">
         Create New Armor
@@ -161,7 +143,7 @@ const Armor = ({ setEquipmentType }) => {
         </div>
 
         {/* XML Preview */}
-        <GenerateXML equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} />
       </form>
     </div>
   );

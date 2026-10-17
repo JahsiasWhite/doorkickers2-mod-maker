@@ -1,19 +1,17 @@
 import React from 'react';
+import firearm from '../modTypes/firearm.js';
 import usePersistentForm from '../hooks/usePersistentForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import Classes from '../constants/Classes.js';
-import ModifiableParams from '../constants/ModifiableParams.js';
 import ModifiableParamsFirearms from '../constants/ModifiableParamsFirearms.js';
 import MobilityModifiers from '../constants/MobilityModifiers.js';
-import EquipmentModifier from '../constants/EquipmentModifier.js';
-import AttackTypeModifier from '../constants/AttackTypeModifier.js';
 import Ammo from '../constants/Ammo.js';
 import Scopes from '../constants/Scopes.js';
 import FirearmParams from '../constants/FirearmParams.js';
 
 import SingleInput from '../components/SingleInput.js';
-import GenerateXML from '../GenerateXML.js';
+import XmlPreview from '../components/XmlPreview.js';
 import Checklist from '../components/Checklist.js';
 import FileUpload from '../components/FileUpload.js';
 import ClassesChecklist from '../components/ClassesChecklist.js';
@@ -21,38 +19,15 @@ import Categories from '../constants/Categories.js';
 import BackButton from '../components/BackButton.js';
 import SingleFileUpload from '../components/SingleFileUpload.js';
 
-const Firearm = ({ setEquipmentType }) => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm('firearm', {
-    name: '',
-    type: 'firearm',
-    inventoryBinding: 'PrimaryWeapon',
-    bindToClasses: [],
-    bindToAmmo: [],
-    bindToScopes: [],
-    concealmentModifier: 0,
-    mobilityModifiers: [],
-    modifiableParams: [],
-    equipmentModifier: [],
-    attackTypeModifier: [],
-    protectionArc: [],
-    params: [],
-    category: '',
-    tooltip: '',
-    description: '',
-    img: '',
-    unlockCost: '',
-    ddsFile: null,
-    ddsFileSmall: null,
-    model3D: null,
-    model3DTexture: null,
-  });
+const Firearm = () => {
+  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
+    firearm.type,
+    firearm.initial,
+  );
 
   return (
     <div className="p-8 bg-gray-900">
-      <BackButton
-        setEquipmentType={setEquipmentType}
-        text={'Equipment Types'}
-      />
+      <BackButton text={'Equipment Types'} />
 
       <h2 className="text-lg font-semibold mb-4 text-white">
         Create New Firearm - WORK IN PROGRESS. NOT ALL FEATURES PRESENT AND MAY
@@ -203,7 +178,7 @@ const Firearm = ({ setEquipmentType }) => {
         </div>
 
         {/* XML Preview */}
-        <GenerateXML equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} />
       </form>
     </div>
   );

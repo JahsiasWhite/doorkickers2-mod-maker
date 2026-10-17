@@ -1,0 +1,238 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ammo generates valid XML that matches the snapshot 1`] = `
+"<Equipment>
+  <Bind eqp=\\"M4A1\\">
+    <to name=\\"556_CUSTOM\\"/>
+  </Bind>
+  <Bind eqp=\\"MK 18 CIA BOps\\">
+    <to name=\\"556_CUSTOM\\"/>
+  </Bind>
+  <Ammo
+    name=\\"556_CUSTOM\\"
+    tooltip=\\"Custom 5.56\\"
+    description=\\"Hot loads\\"
+    img=\\"data/models/weapons/attachments/m855_ammo_ui.dds\\"
+  >
+    <!-- defines base ROF and sound of weapon -->
+    <Params
+      roundsPerSecond=\\"12.5\\"
+      audibleSoundRadius=\\"40\\"
+      physicsImpactForce=\\"2.0\\"
+      silenced=\\"1\\"
+    >
+      <!-- the damage value is linearly interpolated in the given range, between min/max damage -->
+      <Damage
+        start=\\"28\\"
+        end=\\"20\\"
+        startDist=\\"0\\"
+        endDist=\\"100\\"
+      />
+      <!-- base value, can be modified by AttackType/Abilities/Doctrine/etc. -->
+      <CriticalChancePercent
+        start=\\"35\\"
+        end=\\"15\\"
+        startDist=\\"0\\"
+        endDist=\\"45\\"
+      />
+      <!-- i.e. divides distance range in (end - start) discrete intervals for AP -->
+      <ArmorPenetration
+        start=\\"50\\"
+        end=\\"50\\"
+        startDist=\\"0\\"
+        endDist=\\"100\\"
+      />
+    </Params>
+  </Ammo>
+</Equipment>"
+`;
+
+exports[`armor generates valid XML that matches the snapshot 1`] = `
+"<Equipment>
+  <Bind eqp=\\"Heavy Vest\\">
+    <to name=\\"Rangers\\"/>
+    <to name=\\"BlackOps\\"/>
+  </Bind>
+  <Armor
+    name=\\"Heavy Vest\\"
+    inventoryBinding=\\"Armor\\"
+    unlockCost=\\"3\\"
+    tooltip=\\"Heavy vest\\"
+    description=\\"Stops rifle rounds\\"
+    img=\\"data/models/equipment/armor_leveliv_ui.dds\\"
+  >
+    <MobilityModifiers moveSpeedModifierPercent=\\"-11\\" turnSpeedModifierPercent=\\"-2\\"/>
+    <ConcealmentModifier add=\\"-2\\"/>
+    <ModifiableParams flinchResistance=\\"10\\"/>
+    <Params>
+      <EquipmentModifier>
+        <AddTo readyTime=\\"+50\\"/>
+      </EquipmentModifier>
+      <AttackTypeModifier>
+        <AddTo accuracyAdd=\\"-5\\"/>
+      </AttackTypeModifier>
+      <ProtectionArc degrees=\\"90\\" coveragePercent=\\"40\\" piercingProtectionLevel=\\"60\\"/>
+      <ProtectionArc degrees=\\"270\\" coveragePercent=\\"20\\" piercingProtectionLevel=\\"40\\"/>
+      <ProtectionArc degrees=\\"360\\" coveragePercent=\\"40\\" piercingProtectionLevel=\\"60\\"/>
+    </Params>
+  </Armor>
+</Equipment>"
+`;
+
+exports[`firearm generates valid XML that matches the snapshot 1`] = `
+"<Equipment>
+  <Bind eqp=\\"MP5 Custom\\">
+    <to name=\\"Assault\\"/>
+    <to name=\\"919FMJM882_Mp5SDSMG\\"/>
+    <to name=\\"IronSights\\"/>
+    <to name=\\"Holosight\\"/>
+  </Bind>
+  <Firearm
+    name=\\"MP5 Custom\\"
+    inventoryBinding=\\"PrimaryWeapon\\"
+    category=\\"rifle\\"
+    animationSet=\\"rifle\\"
+    unlockCost=\\"4\\"
+    tooltip=\\"MP5\\"
+    description=\\"Custom SMG\\"
+    img=\\"data/models/weapons/mp5a3_ui.dds\\"
+  >
+    <RenderObject3D
+      model=\\"data/models/weapons/mp5a3.khm\\"
+      attachSlot=\\"prop_front_rifle\\"
+      skipGOSSAO=\\"true\\"
+      diffuseTex=\\"data/models/weapons/mp5a3.dds\\"
+    />
+    <MobilityModifiers moveSpeedModifierPercent=\\"-2\\"/>
+    <ModifiableParams roundsPerMagazine=\\"30\\" reloadTime=\\"2700\\"/>
+    <Params caliberInfoText=\\"@firearm_caliber_9x19_name\\" ai_stopWhenShooting=\\"false\\"/>
+    <AttackTypes>
+      <AttackType name=\\"Rangers_URGICarbineAutoFire\\" rangeMeters=\\"6\\" disabled=\\"true\\"/>
+      <AttackType name=\\"Rangers_RapidFire\\" rangeMeters=\\"7\\"/>
+      <AttackType name=\\"Rangers_UnregBurstFire\\" rangeMeters=\\"7\\" disabled=\\"true\\"/>
+      <AttackType name=\\"Rangers_UnregBurstFireMed\\" rangeMeters=\\"17\\" disabled=\\"true\\"/>
+      <AttackType name=\\"Rangers_URGIRapidFireMed\\" rangeMeters=\\"20\\"/>
+      <AttackType name=\\"Rangers_URGICarbineAimedFire\\" rangeMeters=\\"40\\"/>
+      <AttackType name=\\"Rangers_CarbineAimedFireXX\\" rangeMeters=\\"9999\\"/>
+    </AttackTypes>
+    <MuzzleFlash lightTemplate=\\"ShotLightSmall\\" tracerTemplate=\\"Tracer_Rifle\\">
+      <Flare particles=\\"FX_MUZZLE_FLASH_RIFLE_05\\"/>
+      <Flare particles=\\"FX_MUZZLE_FLASH_RIFLE_06\\"/>
+      <Flare particles=\\"FX_MUZZLE_FLASH_RIFLE_07\\"/>
+      <Flare particles=\\"FX_MUZZLE_FLASH_RIFLE_08\\"/>
+    </MuzzleFlash>
+    <Sounds>
+      <Equip name=\\"rifle_eqp\\"/>
+      <Unequip name=\\"rifle_neqp\\"/>
+      <Reload name=\\"rifle_reld\\"/>
+      <ReloadEmpty name=\\"rifle_reldempt\\"/>
+      <Fire name=\\"m4sup_fire\\"/>
+      <ShellDrop name=\\"rifle_shell_drop\\"/>
+      <Empty name=\\"gen_empty\\"/>
+    </Sounds>
+  </Firearm>
+</Equipment>"
+`;
+
+exports[`humanParams generates valid XML that matches the snapshot 1`] = `"<HumanParams crouchDownTimeMsec=\\"250\\" meleeStartDistance=\\"1.0\\"/>"`;
+
+exports[`scope generates valid XML that matches the snapshot 1`] = `
+"<Equipment>
+  <Bind eqp=\\"M4A1\\">
+    <to name=\\"LPVO_10X\\"/>
+  </Bind>
+  <Scope
+    name=\\"LPVO_10X\\"
+    inventoryBinding=\\"PrimaryWeaponScope\\"
+    unlockCost=\\"2\\"
+    tooltip=\\"LPVO 10x\\"
+    description=\\"Long range optic\\"
+    img=\\"data/models/weapons/attachments/lpvo_6x_ui.dds\\"
+  >
+    <RenderObject3D
+      model=\\"data/models/weapons/attachments/scope_lpvo_6x.khm\\"
+      attachSlot=\\"optics_socket\\"
+      skipGOSSAO=\\"true\\"
+      diffuseTex=\\"data/models/weapons/attachments/scope_lpvo_6x.dds\\"
+    />
+    <MobilityModifiers turnSpeedModifierPercent=\\"-3\\"/>
+    <ConcealmentModifier add=\\"-1\\"/>
+    <Params>
+      <EquipmentModifier>
+        <AddTo reloadTime=\\"+150\\" changeOutTime=\\"+100\\"/>
+      </EquipmentModifier>
+      <AttackTypeModifier>
+        <AddTo minAimTime2=\\"-40\\"/>
+      </AttackTypeModifier>
+    </Params>
+  </Scope>
+</Equipment>"
+`;
+
+exports[`soundRanges generates valid XML that matches the snapshot 1`] = `"<SoundsRangeMeters doorKick=\\"9.0\\" running=\\"3.0\\"/>"`;
+
+exports[`soundtrack generates valid XML that matches the snapshot 1`] = `
+"<Sounds>
+  <Sound
+    ID=\\"music_main_menu\\"
+    channel=\\"music\\"
+    stream=\\"true\\"
+    preload=\\"true\\"
+  >
+    <Path name=\\"data/sounds/music/menu.ogg\\"/>
+  </Sound>
+  <Sound
+    ID=\\"music_ingame\\"
+    channel=\\"music\\"
+    stream=\\"true\\"
+    preload=\\"true\\"
+  >
+    <Path name=\\"data/sounds/music/a.ogg\\"/>
+    <Path name=\\"data/sounds/music/b.ogg\\"/>
+  </Sound>
+  <Sound
+    ID=\\"music_win\\"
+    channel=\\"music\\"
+    stream=\\"true\\"
+    preload=\\"true\\"
+  >
+    <Path name=\\"data/sounds/music/win.ogg\\"/>
+  </Sound>
+</Sounds>"
+`;
+
+exports[`textures generates valid XML that matches the snapshot 1`] = `
+"<GUIItems>
+  <Item name=\\"Menu_Main_Blurred_Background\\" hidden=\\"true\\">
+    <OnOpen>
+      <Action type=\\"MoveToBackground\\" target=\\"Menu_Main_Blurred_Background\\"/>
+    </OnOpen>
+    <!-- name is Menu_Main_Background_## , where the game tries to match the unit name as ## ; if not found, it will fall back to Rangers -->
+    <Item name=\\"Menu_Main_Background_Rangers\\">
+      <!-- global speed with which the layers move around in their default animation -->
+      <Item name=\\"#parallax_speed\\" origin=\\"0.5 0\\"/>
+      <!-- multiplier for how much the screen moves with the mouse horizontally/vertically -->
+      <Item name=\\"#parallax_mouse_scale\\" origin=\\"-1 0.003\\"/>
+      <Item name=\\"#parallax_elements\\">
+        <Item>
+          <StaticImage origin=\\"0 0.5\\">
+            <RenderObject2D texture=\\"data/textures/gui/sky.dds\\"/>
+            <ImageAnim type=\\"scroll\\" speed=\\"-0.01\\" direction=\\"1 0\\"/>
+            <!-- 'origin' for these is a multiplier for the movement speed of each layer, gets multiplied by #parallax_speed -->
+            <Item name=\\"#parallax_layer_speed\\" origin=\\"1 0\\"/>
+          </StaticImage>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</GUIItems>"
+`;
+
+exports[`xpTables generates valid XML that matches the snapshot 1`] = `
+"<XPTables>
+  <XPGainTable>
+    <Stat name=\\"kills\\" xpPerUnit=\\"150\\"/>
+    <Stat name=\\"mission3Star\\" xpPerUnit=\\"900\\"/>
+  </XPGainTable>
+</XPTables>"
+`;

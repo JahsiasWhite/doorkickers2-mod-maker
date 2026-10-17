@@ -1,35 +1,13 @@
 import React, { useState } from 'react';
+import { textures } from '../modTypes/media.js';
 
-import GenerateXML from '../GenerateXML.js';
+import XmlPreview from '../components/XmlPreview.js';
 import BackButton from '../components/BackButton.js';
 import SingleFileUpload from '../components/SingleFileUpload.js';
 import Slider from '../components/Slider.js';
-import SingleChecklist from '../components/SingleChecklist.js';
 
-const Textures = ({ setSelectedOption, setEquipmentType }) => {
-  const [equipmentForm, setEquipmentForm] = useState({
-    type: 'textures',
-
-    // Background Image
-    parallaxSpeedX: 0.0,
-    parallaxSpeedY: 0.0,
-    mouseScaleX: 0.0,
-    mouseScaleY: 0.0,
-    bgImages: [
-      {
-        xLoc: 0,
-        yLoc: 0,
-        xSpeed: 0.0,
-        ySpeed: 0.0,
-        bgFile: '',
-        bgPath: '',
-        anim: false,
-        animSpeed: -0.01,
-        animX: 1,
-        animY: 0,
-      },
-    ],
-  });
+const Textures = () => {
+  const [equipmentForm, setEquipmentForm] = useState(textures.initial);
 
   const handleFileUpload = (file, filePath) => {
     setEquipmentForm((prev) => ({
@@ -189,7 +167,7 @@ const Textures = ({ setSelectedOption, setEquipmentType }) => {
 
   return (
     <div className="p-8 bg-gray-900">
-      <BackButton setEquipmentType={setEquipmentType} text={'Main Menu'} />
+      <BackButton text={'Textures'} />
 
       <h2 className="text-lg font-semibold mb-4 text-white">Edit Textures</h2>
       <form className="space-y-4">
@@ -253,7 +231,7 @@ const Textures = ({ setSelectedOption, setEquipmentType }) => {
         </div>
 
         {/* XML Preview */}
-        <GenerateXML equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} />
       </form>
     </div>
   );

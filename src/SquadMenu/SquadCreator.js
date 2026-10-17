@@ -94,7 +94,7 @@ const EQUIPMENT_ITEMS = [
   { label: 'TEC Torch', value: 'TEC Torch' },
 ];
 
-const SquadCreator = ({ setSelectedOption }) => {
+const SquadCreator = () => {
   const [squadForm, setSquadForm] = useState({
     type: 'squad',
     // Basic Info
@@ -226,7 +226,7 @@ const SquadCreator = ({ setSelectedOption }) => {
 
   return (
     <div className="p-8 bg-gray-900 min-h-screen">
-      <BackButton setEquipmentType={setSelectedOption} text={'Main Menu'} />
+      <BackButton text={'Main Menu'} />
 
       <h2 className="text-2xl font-bold mb-6 text-white">Create New Squad</h2>
 

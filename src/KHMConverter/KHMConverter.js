@@ -9,7 +9,6 @@ import { KHMLoader } from './khmModel';
 import { KHMWriter } from './khmWriter';
 
 import './KHMConverter.css';
-import BackButton from '../components/BackButton';
 
 const OUTPUT = 'output.khm';
 
@@ -19,7 +18,7 @@ let meshMaterial = null;
 let currentModel = null;
 let previewModel = null;
 
-const KHMConverter = ({ setSelectedOption }) => {
+const KHMConverter = () => {
   const canvasRef = useRef();
   const vertexHandles = useRef([]);
   const scene = useRef(new THREE.Scene());
@@ -36,6 +35,7 @@ const KHMConverter = ({ setSelectedOption }) => {
     return () => {
       window.removeEventListener('pointerdown', onPointerDown);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- set up the scene once on mount
   }, []);
 
   const initScene = () => {
@@ -446,7 +446,7 @@ const KHMConverter = ({ setSelectedOption }) => {
   return (
     <div style={{ height: '100%', overflow: 'hidden', background: '#000' }}>
       {/* <div style={{ zIndex: '1', position: 'relative' }}>
-        <BackButton setEquipmentType={setSelectedOption} />
+        <BackButton />
       </div> */}
 
       <canvas ref={canvasRef} id="threeCanvas" />

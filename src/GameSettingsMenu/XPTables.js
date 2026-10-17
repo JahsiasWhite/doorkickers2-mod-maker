@@ -1,22 +1,23 @@
 import React from 'react';
+import { xpTables } from '../modTypes/gameSettings.js';
 import usePersistentForm from '../hooks/usePersistentForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import XPGainTable from '../constants/XPGainTable.js';
 
-import GenerateXML from '../GenerateXML.js';
+import XmlPreview from '../components/XmlPreview.js';
 import Checklist from '../components/Checklist.js';
 import BackButton from '../components/BackButton.js';
 
-const XPTables = ({ setEquipmentType }) => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm('xpTables', {
-    type: 'xpTables',
-    xpTables: [],
-  });
+const XPTables = () => {
+  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
+    xpTables.type,
+    xpTables.initial,
+  );
 
   return (
     <div className="p-8 bg-gray-900">
-      <BackButton setEquipmentType={setEquipmentType} text={'Game Settings'} />
+      <BackButton text={'Game Settings'} />
 
       <h2 className="text-lg font-semibold mb-4 text-white">Edit XP Tables</h2>
 
@@ -33,7 +34,7 @@ const XPTables = ({ setEquipmentType }) => {
         </div>
 
         {/* XML Preview */}
-        <GenerateXML equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} />
       </form>
     </div>
   );

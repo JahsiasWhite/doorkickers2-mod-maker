@@ -1,22 +1,23 @@
 import React from 'react';
+import { soundRanges } from '../modTypes/gameSettings.js';
 import usePersistentForm from '../hooks/usePersistentForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import SoundRangeMeters from '../constants/SoundRangeMeters.js';
 
-import GenerateXML from '../GenerateXML.js';
+import XmlPreview from '../components/XmlPreview.js';
 import Checklist from '../components/Checklist.js';
 import BackButton from '../components/BackButton.js';
 
-const SoundRanges = ({ setEquipmentType }) => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm('soundRanges', {
-    type: 'soundRanges',
-    soundRanges: [],
-  });
+const SoundRanges = () => {
+  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
+    soundRanges.type,
+    soundRanges.initial,
+  );
 
   return (
     <div className="p-8 bg-gray-900">
-      <BackButton setEquipmentType={setEquipmentType} text={'Game Settings'} />
+      <BackButton text={'Game Settings'} />
 
       <h2 className="text-lg font-semibold mb-4 text-white">
         Edit Sound Ranges
@@ -35,7 +36,7 @@ const SoundRanges = ({ setEquipmentType }) => {
         </div>
 
         {/* XML Preview */}
-        <GenerateXML equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} />
       </form>
     </div>
   );

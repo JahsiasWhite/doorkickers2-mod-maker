@@ -1,46 +1,23 @@
 import React from 'react';
+import ammo, { isSilenced } from '../modTypes/ammo.js';
 import usePersistentForm from '../hooks/usePersistentForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 
 import SingleInput from '../components/SingleInput.js';
-import GenerateXML from '../GenerateXML.js';
-import Checklist from '../components/Checklist.js';
+import XmlPreview from '../components/XmlPreview.js';
 import FileUpload from '../components/FileUpload.js';
 import BackButton from '../components/BackButton.js';
 import FirearmsDisplay from '../components/FirearmsDisplay.js';
 
-const Ammo = ({ setEquipmentType }) => {
-  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm('ammo', {
-    name: '',
-    type: 'ammo',
-    bindTo: [],
-    params: [],
-    rps: 12,
-    soundRadius: 60,
-    impactForce: 3.0,
-    silenced: false,
-    dmgStart: 40,
-    dmgEnd: 30,
-    dmgStartDist: 0,
-    dmgEndDist: 50,
-    critChanceStart: 45,
-    critChanceEnd: 20,
-    critChanceStartDist: 0,
-    critChanceEndDist: 50,
-    armorPenStart: 30,
-    armorPenEnd: 30,
-    armorPenStartDist: 0,
-    armorPenEndDist: 100,
-    ddsFile: null,
-    ddsFileSmall: null,
-  });
+const Ammo = () => {
+  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm(
+    ammo.type,
+    ammo.initial,
+  );
 
   return (
     <div className="p-8 bg-gray-900">
-      <BackButton
-        setEquipmentType={setEquipmentType}
-        text={'Equipment Types'}
-      />
+      <BackButton text={'Equipment Types'} />
 
       <h2 className="text-lg font-semibold mb-4 text-white">Create New Ammo</h2>
 
@@ -102,13 +79,20 @@ const Ammo = ({ setEquipmentType }) => {
               })
             }
           />
-          <Checklist
-            title={''}
-            dataArray={[{ label: 'Silent shooting', value: 1, readOnly: true }]}
-            type={equipmentForm.silenced}
-            typeStr={'silenced'}
-            setEquipmentForm={setEquipmentForm}
-          />
+          <label className="flex items-center space-x-2 pt-3 text-gray-300 break-inside-avoid">
+            <input
+              type="checkbox"
+              checked={isSilenced(equipmentForm.silenced)}
+              onChange={(e) =>
+                setEquipmentForm({
+                  ...equipmentForm,
+                  silenced: e.target.checked,
+                })
+              }
+              className="rounded cursor-pointer border-gray-500 bg-transparent"
+            />
+            <span>Silent shooting</span>
+          </label>
 
           <SingleInput
             title={'Damage Start'}
@@ -241,7 +225,7 @@ const Ammo = ({ setEquipmentType }) => {
         />
 
         {/* XML Preview */}
-        <GenerateXML equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} />
       </form>
     </div>
   );

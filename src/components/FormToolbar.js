@@ -1,9 +1,6 @@
 import React, { useRef, useState } from 'react';
-import {
-  findImportCandidates,
-  IMPORT_TYPE_NAMES,
-  readImportFile,
-} from '../modImport.js';
+import { findImportCandidates, readImportFile } from '../modImport.js';
+import { getModType } from '../modTypes/index.js';
 
 const buttonClass =
   'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors duration-200';
@@ -18,7 +15,7 @@ const FormToolbar = ({ type, draft }) => {
   );
   const [error, setError] = useState('');
 
-  const typeName = IMPORT_TYPE_NAMES[type] || type;
+  const typeName = getModType(type).pluralLabel || type;
 
   const loadCandidate = async (candidate) => {
     draft.load(await candidate.build());

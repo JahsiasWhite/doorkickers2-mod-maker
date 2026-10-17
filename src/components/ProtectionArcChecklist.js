@@ -29,6 +29,7 @@ const ProtectionArcComponent = ({ equipmentForm, setEquipmentForm }) => {
         [typeStr]: initialArcs,
       }));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only fill defaults on mount
   }, []);
 
   const handleValueChange = (arcType, field, value) => {

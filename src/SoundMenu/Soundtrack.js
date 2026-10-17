@@ -7,21 +7,14 @@
  */
 
 import React, { useState } from 'react';
+import { soundtrack } from '../modTypes/media.js';
 
-import GenerateXML from '../GenerateXML.js';
+import XmlPreview from '../components/XmlPreview.js';
 import BackButton from '../components/BackButton.js';
 import SingleFileUpload from '../components/SingleFileUpload.js';
 
-const Soundtrack = ({ setEquipmentType }) => {
-  const [equipmentForm, setEquipmentForm] = useState({
-    type: 'soundtrack',
-    files: {
-      mainMenuMusic: { file: '', filePath: '' },
-      soundtracks: [],
-      winSounds: [],
-      loseSounds: [],
-    },
-  });
+const Soundtrack = () => {
+  const [equipmentForm, setEquipmentForm] = useState(soundtrack.initial);
 
   const [soundtracks, setSoundtracks] = useState(Array(9).fill(null));
   const [winSounds, setWinSounds] = useState(Array(2).fill(null));
@@ -77,7 +70,7 @@ const Soundtrack = ({ setEquipmentType }) => {
 
   return (
     <div className="p-8 bg-gray-900">
-      <BackButton setEquipmentType={setEquipmentType} text={'Game Settings'} />
+      <BackButton text={'Audio'} />
 
       <h2 className="text-lg font-semibold mb-4 text-white">Edit Music</h2>
       <form className="space-y-4">
@@ -179,7 +172,7 @@ const Soundtrack = ({ setEquipmentType }) => {
         </div>
 
         {/* XML Preview */}
-        <GenerateXML equipmentForm={equipmentForm} />
+        <XmlPreview equipmentForm={equipmentForm} />
       </form>
     </div>
   );
