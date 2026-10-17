@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import useSessionState from '../hooks/useSessionState.js';
 import Card from '../components/Card.js';
 
 import Ammo from './Ammo.js';
@@ -8,12 +9,12 @@ import Firearm from './Firearm.js';
 import BackButton from '../components/BackButton.js';
 
 const EquipmentTypeSelection = ({ setSelectedOption }) => {
-  const [equipmentType, setEquipmentType] = useState(null);
+  const [equipmentType, setEquipmentType] = useSessionState('equipment', null);
 
   const equipmentTypes = [
     { name: 'Ammo', icon: '/MenuIcons/ammo.svg' },
     { name: 'Armor', icon: '/MenuIcons/shield.svg' },
-    { name: 'Firearm - WIP', icon: '/MenuIcons/Gun.svg' },
+    { name: 'Firearm - WIP', icon: '/MenuIcons/gun.svg' },
     { name: 'Scope', icon: '/MenuIcons/scope.svg' },
   ];
 

@@ -1,5 +1,6 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { Suspense } from 'react';
 import './App.css';
+import useSessionState from './hooks/useSessionState.js';
 import EquipmentTypeSelection from './EquipmentMenu/EquipmentTypeSelection.js';
 import GameSettingsSelection from './GameSettingsMenu/GameSettingsSelection.js';
 import Card from './components/Card.js';
@@ -12,8 +13,7 @@ import SquadCreator from './SquadMenu/SquadCreator.js';
 const KHMConverter = React.lazy(() => import('./KHMConverter/KHMConverter.js'));
 
 const ModMaker = () => {
-  const [selectedOption, setSelectedOption] = useState(null);
-  const [expandedSections, setExpandedSections] = useState({});
+  const [selectedOption, setSelectedOption] = useSessionState('main', null);
 
   const renderLandingPage = () => (
     <div className="min-h-screen bg-gray-900 text-gray-100">

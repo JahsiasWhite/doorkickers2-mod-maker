@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
+import usePersistentForm from '../hooks/usePersistentForm.js';
+import FormToolbar from '../components/FormToolbar.js';
 
 import SingleInput from '../components/SingleInput.js';
 import GenerateXML from '../GenerateXML.js';
@@ -8,7 +10,7 @@ import BackButton from '../components/BackButton.js';
 import FirearmsDisplay from '../components/FirearmsDisplay.js';
 
 const Ammo = ({ setEquipmentType }) => {
-  const [equipmentForm, setEquipmentForm] = useState({
+  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm('ammo', {
     name: '',
     type: 'ammo',
     bindTo: [],
@@ -41,7 +43,9 @@ const Ammo = ({ setEquipmentType }) => {
       />
 
       <h2 className="text-lg font-semibold mb-4 text-white">Create New Ammo</h2>
-      <form className="space-y-4">
+
+      <FormToolbar type="ammo" draft={draft} />
+      <form key={draft.version} className="space-y-4">
         <SingleInput
           title={'Name'}
           value={equipmentForm.name}
@@ -163,7 +167,7 @@ const Ammo = ({ setEquipmentType }) => {
             onChange={(e) =>
               setEquipmentForm({
                 ...equipmentForm,
-                critChanceStart: e.target.value,
+                critChanceStartDist: e.target.value,
               })
             }
           />
@@ -183,7 +187,7 @@ const Ammo = ({ setEquipmentType }) => {
             onChange={(e) =>
               setEquipmentForm({
                 ...equipmentForm,
-                critChanceStart: e.target.value,
+                critChanceEndDist: e.target.value,
               })
             }
           />

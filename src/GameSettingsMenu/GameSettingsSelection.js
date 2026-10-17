@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import useSessionState from '../hooks/useSessionState.js';
 import Card from '../components/Card.js';
 
 import HumanParams from './HumanParams.js';
@@ -7,7 +8,7 @@ import SoundRanges from './SoundRanges.js';
 import XPTables from './XPTables.js';
 
 const GameSettingsSelection = ({ setSelectedOption }) => {
-  const [equipmentType, setEquipmentType] = useState(null);
+  const [equipmentType, setEquipmentType] = useSessionState('settings', null);
 
   const equipmentTypes = [
     { name: 'Human Parameters', icon: '/MenuIcons/human_params.svg' },

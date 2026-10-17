@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
+import usePersistentForm from '../hooks/usePersistentForm.js';
+import FormToolbar from '../components/FormToolbar.js';
 
 import HumanParameters from '../constants/HumanParameters.js';
 
@@ -7,7 +9,7 @@ import Checklist from '../components/Checklist.js';
 import BackButton from '../components/BackButton.js';
 
 const HumanParams = ({ setEquipmentType }) => {
-  const [equipmentForm, setEquipmentForm] = useState({
+  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm('humanParams', {
     type: 'humanParams',
     humanParams: [],
   });
@@ -19,7 +21,9 @@ const HumanParams = ({ setEquipmentType }) => {
       <h2 className="text-lg font-semibold mb-4 text-white">
         Edit Human Params
       </h2>
-      <form className="space-y-4">
+
+      <FormToolbar type="humanParams" draft={draft} />
+      <form key={draft.version} className="space-y-4">
         <div className="columns-2">
           {/* Mobility Modifiers */}
           <Checklist

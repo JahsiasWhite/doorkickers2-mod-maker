@@ -2,12 +2,32 @@ import React, { useState } from 'react';
 import JSZip from 'jszip';
 import SingleInput from './components/SingleInput.js';
 import SingleFileUpload from './components/SingleFileUpload.js';
+import { esc, validateXml } from './xmlUtils.js';
+
+const AUTHOR_KEY = 'dk2mm:author';
+
+// Types that edit game settings/assets rather than defining a named item
+const NON_EQUIPMENT_TYPES = [
+  'humanParams',
+  'soundRanges',
+  'xpTables',
+  'textures',
+  'soundtrack',
+];
+
+const loadAuthor = () => {
+  try {
+    return localStorage.getItem(AUTHOR_KEY) || '';
+  } catch {
+    return '';
+  }
+};
 
 const ExportZip = ({ equipmentForm, generateXML }) => {
   const [modDetails, setModDetails] = useState({
     title: equipmentForm.name || '',
     description: equipmentForm.description || '',
-    author: '',
+    author: loadAuthor(),
     image: null,
   });
 
@@ -37,6 +57,24 @@ const ExportZip = ({ equipmentForm, generateXML }) => {
       return;
     }
 
+    const isEquipment = !NON_EQUIPMENT_TYPES.includes(equipmentForm.type);
+    if (isEquipment && !equipmentForm.name?.trim()) {
+      alert('Please give your item a name before exporting');
+      return;
+    }
+
+    const xmlError = validateXml(generateXML());
+    if (xmlError) {
+      alert(
+        `The generated XML is not valid, so the game would not load this mod:\n\n${xmlError}`,
+      );
+      return;
+    }
+
+    try {
+      localStorage.setItem(AUTHOR_KEY, modDetails.author);
+    } catch {}
+
     const zip = new JSZip();
 
     // Add required mod.xml with updated details
@@ -53,9 +91,9 @@ const ExportZip = ({ equipmentForm, generateXML }) => {
 "languageMod" should only be valid if this adds a new language to the game, in which case it will show up in the Languages options list
 -->
 <Mod
-	title="${modDetails.title}"
-	description="${modDetails.description}"
-	author="${modDetails.author}"
+	title="${esc(modDetails.title)}"
+	description="${esc(modDetails.description)}"
+	author="${esc(modDetails.author)}"
 	tags=""	
 	changeNotes=""
 	languageMod=""
@@ -137,7 +175,10 @@ const ExportZip = ({ equipmentForm, generateXML }) => {
       /* Equipment */
     } else {
       zip.file(
-        `equipment/${equipmentForm.type}_${equipmentForm.name}.xml`,
+        `equipment/${equipmentForm.type}_${equipmentForm.name.replace(
+          /[^\w.-]+/g,
+          '_',
+        )}.xml`,
         generateXML(),
       );
 

@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
+import usePersistentForm from '../hooks/usePersistentForm.js';
+import FormToolbar from '../components/FormToolbar.js';
 
 import Classes from '../constants/Classes.js';
 import ModifiableParams from '../constants/ModifiableParams.js';
@@ -20,7 +22,7 @@ import BackButton from '../components/BackButton.js';
 import SingleFileUpload from '../components/SingleFileUpload.js';
 
 const Firearm = ({ setEquipmentType }) => {
-  const [equipmentForm, setEquipmentForm] = useState({
+  const [equipmentForm, setEquipmentForm, draft] = usePersistentForm('firearm', {
     name: '',
     type: 'firearm',
     inventoryBinding: 'PrimaryWeapon',
@@ -56,7 +58,9 @@ const Firearm = ({ setEquipmentType }) => {
         Create New Firearm - WORK IN PROGRESS. NOT ALL FEATURES PRESENT AND MAY
         NOT WORK
       </h2>
-      <form className="space-y-4">
+
+      <FormToolbar type="firearm" draft={draft} />
+      <form key={draft.version} className="space-y-4">
         <SingleInput
           title={'Name'}
           value={equipmentForm.name}

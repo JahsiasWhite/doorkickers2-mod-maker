@@ -1,4 +1,5 @@
 import ExportZip from './ExportZIP.js';
+import { esc, isNonZero, validateXml } from './xmlUtils.js';
 
 const GenerateXML = ({ equipmentForm }) => {
   const generateXML = () => {
@@ -38,18 +39,31 @@ const GenerateXML = ({ equipmentForm }) => {
   function generateBindXML() {
     let bindXML = '';
 
-    bindXML += `  <Bind eqp="${equipmentForm.name}">\n`;
+    bindXML += `  <Bind eqp="${esc(equipmentForm.name)}">\n`;
     equipmentForm.bindTo.forEach((param) => {
-      bindXML += `    <to name="${param}" />\n`;
+      bindXML += `    <to name="${esc(param)}" />\n`;
     });
     bindXML += '  </Bind>\n';
     return bindXML;
   }
 
+  // Uploaded icon wins; otherwise keep the path from an imported item
+  function generateImgXML() {
+    if (equipmentForm.ddsFile?.name) {
+      return `\n\timg="data/models/weapons/attachments/${esc(
+        equipmentForm.ddsFile.name,
+      )}"`;
+    }
+    if (equipmentForm.img) {
+      return `\n\timg="${esc(equipmentForm.img)}"`;
+    }
+    return '';
+  }
+
   function generateMobilityModifiersXML() {
     let mobilityModifiersXML = `    <MobilityModifiers `;
     equipmentForm.mobilityModifiers.forEach((param) => {
-      mobilityModifiersXML += `${param.label}="${param.value}" `;
+      mobilityModifiersXML += `${param.label}="${esc(param.value)}" `;
     });
     mobilityModifiersXML += '/>';
     return mobilityModifiersXML;
@@ -58,7 +72,7 @@ const GenerateXML = ({ equipmentForm }) => {
   function generateModifiableParamsXML() {
     let modifiableParamsXML = `\n    <ModifiableParams\n`;
     equipmentForm.modifiableParams.forEach((param) => {
-      modifiableParamsXML += `       ${param.label}="${param.value}"\n`;
+      modifiableParamsXML += `       ${param.label}="${esc(param.value)}"\n`;
     });
     modifiableParamsXML += '    />';
     return modifiableParamsXML;
@@ -87,7 +101,7 @@ const GenerateXML = ({ equipmentForm }) => {
     let equipmentModifierXML = `\t\t<EquipmentModifier>\n`;
     equipmentModifierXML += `\t\t\t<AddTo\n`;
     equipmentForm.equipmentModifier.forEach((param) => {
-      equipmentModifierXML += `\t\t\t\t${param.label}="${param.value}"\n`;
+      equipmentModifierXML += `\t\t\t\t${param.label}="${esc(param.value)}"\n`;
     });
     equipmentModifierXML += `\t\t\t/>\n`;
     equipmentModifierXML += `\t\t</EquipmentModifier>\n`;
@@ -98,7 +112,7 @@ const GenerateXML = ({ equipmentForm }) => {
     let attackTypeModifierXML = `\t\t<AttackTypeModifier>\n`;
     attackTypeModifierXML += `\t\t\t<AddTo\n`;
     equipmentForm.attackTypeModifier.forEach((param) => {
-      attackTypeModifierXML += `\t\t\t\t${param.label}="${param.value}"\n`;
+      attackTypeModifierXML += `\t\t\t\t${param.label}="${esc(param.value)}"\n`;
     });
     attackTypeModifierXML += `\t\t\t/>\n`;
     attackTypeModifierXML += `\t\t</AttackTypeModifier>`;
@@ -115,9 +129,9 @@ const GenerateXML = ({ equipmentForm }) => {
         protectionArcXML += `\n\t\t<ProtectionArc`;
 
         // Add each property of the arc
-        protectionArcXML += ` degrees="${arc.degrees}"`;
-        protectionArcXML += ` coveragePercent="${arc.coveragePercent}"`;
-        protectionArcXML += ` piercingProtectionLevel="${arc.piercingProtectionLevel}"`;
+        protectionArcXML += ` degrees="${esc(arc.degrees)}"`;
+        protectionArcXML += ` coveragePercent="${esc(arc.coveragePercent)}"`;
+        protectionArcXML += ` piercingProtectionLevel="${esc(arc.piercingProtectionLevel)}"`;
 
         protectionArcXML += ` />`;
       });
@@ -127,14 +141,14 @@ const GenerateXML = ({ equipmentForm }) => {
   }
 
   function generateConcealmentModifierXML() {
-    return `\n    <ConcealmentModifier add="${equipmentForm.concealmentModifier}"/>`;
+    return `\n    <ConcealmentModifier add="${esc(equipmentForm.concealmentModifier)}"/>`;
   }
 
   function generateSoundRangesXML() {
     let xml = '<SoundsRangeMeters\n';
 
     equipmentForm.soundRanges.forEach((param) => {
-      xml += `\t${param.label}="${param.value}"\n`;
+      xml += `\t${param.label}="${esc(param.value)}"\n`;
     });
 
     xml += '/>';
@@ -146,7 +160,7 @@ const GenerateXML = ({ equipmentForm }) => {
     xml += '\t<XPGainTable>\n';
 
     equipmentForm.xpTables.forEach((param) => {
-      xml += `\t\t<Stat name="${param.label}" xpPerUnit="${param.value}" />\n`;
+      xml += `\t\t<Stat name="${esc(param.label)}" xpPerUnit="${esc(param.value)}" />\n`;
     });
 
     xml += '\t</XPGainTable>\n';
@@ -158,7 +172,7 @@ const GenerateXML = ({ equipmentForm }) => {
     let xml = '<HumanParams\n';
 
     equipmentForm.humanParams.forEach((param) => {
-      xml += `\t${param.label}="${param.value}"\n`;
+      xml += `\t${param.label}="${esc(param.value)}"\n`;
     });
 
     xml += '/>';
@@ -167,16 +181,16 @@ const GenerateXML = ({ equipmentForm }) => {
 
   function generateArmorXMLContent() {
     let scopeXML = `  <Armor ${
-      equipmentForm.unlockCost ? 'unlockCost=' + equipmentForm.unlockCost : ''
+      equipmentForm.unlockCost !== '' && equipmentForm.unlockCost != null
+        ? `unlockCost="${esc(equipmentForm.unlockCost)}"`
+        : ''
     }
-    name="${equipmentForm.name}" 
-    inventoryBinding="${equipmentForm.inventoryBinding}"
-    tooltip="${equipmentForm.tooltip}"
-    description="${equipmentForm.description}"`;
+    name="${esc(equipmentForm.name)}" 
+    inventoryBinding="${esc(equipmentForm.inventoryBinding)}"
+    tooltip="${esc(equipmentForm.tooltip)}"
+    description="${esc(equipmentForm.description)}"`;
 
-    if (equipmentForm.ddsFile?.name) {
-      scopeXML += `\n\timg="data/models/weapons/attachments/${equipmentForm.ddsFile.name}"`;
-    }
+    scopeXML += generateImgXML();
     scopeXML += `\n  >\n`;
 
     // Add RenderObject3D if available
@@ -190,7 +204,7 @@ const GenerateXML = ({ equipmentForm }) => {
     }
 
     // Add ConcealmentModifier if available
-    if (equipmentForm.concealmentModifier > 0) {
+    if (isNonZero(equipmentForm.concealmentModifier)) {
       scopeXML += generateConcealmentModifierXML();
     }
 
@@ -227,25 +241,28 @@ const GenerateXML = ({ equipmentForm }) => {
 
   function generateRenderObject3DXML() {
     // <RenderObject3D model="data/models/weapons/urg_i.khm" attachSlot="prop_front_rifle" skipGOSSAO="true" diffuseTex="data/models/weapons/urg_i.dds"/>
-    console.error(equipmentForm);
-    let renderObject3DXML = `\n    <RenderObject3D model="data/models/weapons/${equipmentForm.model3D?.name}" attachSlot="prop_front_rifle" skipGOSSAO="true" diffuseTex="data/models/weapons/${equipmentForm.model3DTexture?.name}"/>\n`;
+    let renderObject3DXML = `\n    <RenderObject3D model="data/models/weapons/${esc(
+      equipmentForm.model3D?.name,
+    )}" attachSlot="prop_front_rifle" skipGOSSAO="true" diffuseTex="data/models/weapons/${esc(
+      equipmentForm.model3DTexture?.name,
+    )}"/>\n`;
     return renderObject3DXML;
   }
 
   function generateFirearmXMLContent() {
     let scopeXML = `  <Firearm ${
-      equipmentForm.unlockCost ? 'unlockCost=' + equipmentForm.unlockCost : ''
+      equipmentForm.unlockCost !== '' && equipmentForm.unlockCost != null
+        ? `unlockCost="${esc(equipmentForm.unlockCost)}"`
+        : ''
     }
-    name="${equipmentForm.name}" 
-    inventoryBinding="${equipmentForm.inventoryBinding}"
-    category="${equipmentForm.category}"
-    tooltip="${equipmentForm.tooltip}"
-    description="${equipmentForm.description}"
-    animationSet="${equipmentForm.category}"`;
+    name="${esc(equipmentForm.name)}" 
+    inventoryBinding="${esc(equipmentForm.inventoryBinding)}"
+    category="${esc(equipmentForm.category)}"
+    tooltip="${esc(equipmentForm.tooltip)}"
+    description="${esc(equipmentForm.description)}"
+    animationSet="${esc(equipmentForm.category)}"`;
 
-    if (equipmentForm.ddsFile?.name) {
-      scopeXML += `\n\timg="data/models/weapons/attachments/${equipmentForm.ddsFile.name}"`;
-    }
+    scopeXML += generateImgXML();
     scopeXML += `\n  >\n`;
 
     // Add RenderObject3D if available
@@ -259,7 +276,7 @@ const GenerateXML = ({ equipmentForm }) => {
     }
 
     // Add ConcealmentModifier if available
-    if (equipmentForm.concealmentModifier > 0) {
+    if (isNonZero(equipmentForm.concealmentModifier)) {
       scopeXML += generateConcealmentModifierXML();
     }
 
@@ -307,14 +324,13 @@ const GenerateXML = ({ equipmentForm }) => {
   }
 
   function generateFirearmParamsXML() {
-    let xml = '\t<Params\n';
+    let xml = '\n    <Params\n';
 
-    console.error(equipmentForm.params);
     equipmentForm.params.forEach((param) => {
-      xml += `\t    ${param.label}="${param.value}" />\n`;
+      xml += `       ${param.label}="${esc(param.value)}"\n`;
     });
 
-    xml += '\t/>';
+    xml += '    />';
     return xml;
   }
 
@@ -323,27 +339,27 @@ const GenerateXML = ({ equipmentForm }) => {
 
     // Generate Bind section
     let bindXML = '';
-    bindXML += `  <Bind eqp="${equipmentForm.name}">\n`;
+    bindXML += `  <Bind eqp="${esc(equipmentForm.name)}">\n`;
     equipmentForm.bindToClasses.forEach((param) => {
-      bindXML += `    <to name="${param}" />\n`;
+      bindXML += `    <to name="${esc(param)}" />\n`;
     });
     bindXML +=
-      (equipmentForm.bindToClasses.length > 0) &
+      (equipmentForm.bindToClasses.length > 0) &&
       (equipmentForm.bindToAmmo.length > 0)
         ? '\n'
         : '';
 
     equipmentForm.bindToAmmo.forEach((param) => {
-      bindXML += `    <to name="${param}" />\n`;
+      bindXML += `    <to name="${esc(param)}" />\n`;
     });
     bindXML +=
-      (equipmentForm.bindToAmmo.length > 0) &
+      (equipmentForm.bindToAmmo.length > 0) &&
       (equipmentForm.bindToScopes.length > 0)
         ? '\n'
         : '';
 
     equipmentForm.bindToScopes.forEach((param) => {
-      bindXML += `    <to name="${param}" />\n`;
+      bindXML += `    <to name="${esc(param)}" />\n`;
     });
     bindXML += '  </Bind>\n';
     xml += bindXML;
@@ -362,7 +378,7 @@ const GenerateXML = ({ equipmentForm }) => {
     if (equipmentForm.files.mainMenuMusic.filePath) {
       xml += `
     <Sound ID="music_main_menu" channel="music" stream="true" preload="true">
-      <Path name="data/sounds/music/${equipmentForm.files.mainMenuMusic.filePath}" />
+      <Path name="data/sounds/music/${esc(equipmentForm.files.mainMenuMusic.filePath)}" />
 	</Sound>`;
     }
 
@@ -373,7 +389,7 @@ const GenerateXML = ({ equipmentForm }) => {
 
       equipmentForm.files.soundtracks.forEach((param) => {
         xml += `
-      <Path name="data/sounds/music/${param.filePath}"/>`;
+      <Path name="data/sounds/music/${esc(param.filePath)}"/>`;
       });
       xml += `
     </Sound>`;
@@ -385,7 +401,7 @@ const GenerateXML = ({ equipmentForm }) => {
 
       equipmentForm.files.winSounds.forEach((param) => {
         xml += `
-      <Path name="data/sounds/music/${param.filePath}"/>`;
+      <Path name="data/sounds/music/${esc(param.filePath)}"/>`;
       });
 
       xml += `
@@ -398,7 +414,7 @@ const GenerateXML = ({ equipmentForm }) => {
 
       equipmentForm.files.loseSounds.forEach((param) => {
         xml += `
-      <Path name="data/sounds/music/${param.filePath}"/>`;
+      <Path name="data/sounds/music/${esc(param.filePath)}"/>`;
       });
 
       xml += `
@@ -415,7 +431,7 @@ const GenerateXML = ({ equipmentForm }) => {
       if (equipmentForm.bgImages.length < 2) {
         return `<Item>
           <StaticImage origin="0 0">
-            <RenderObject2D texture="${equipmentForm.bgImages[0].bgPath}"/>
+            <RenderObject2D texture="${esc(equipmentForm.bgImages[0].bgPath)}"/>
 
             <!-- 'origin' for these is a multiplier for the movement speed of each layer, gets multiplied by #parallax_speed -->
             <Item name="#parallax_layer_speed" origin="${equipmentForm.bgImages[0].xSpeed} ${equipmentForm.bgImages[0].ySpeed}"/>
@@ -430,9 +446,9 @@ const GenerateXML = ({ equipmentForm }) => {
             <StaticImage origin="${equipmentForm.bgImages[i].xLoc} ${
           equipmentForm.bgImages[i].yLoc
         }">
-              <RenderObject2D texture="data/textures/gui/${
-                equipmentForm.bgImages[i].bgPath
-              }"/>
+              <RenderObject2D texture="data/textures/gui/${esc(
+                equipmentForm.bgImages[i].bgPath,
+              )}"/>
               ${
                 equipmentForm.bgImages[i].anim
                   ? `\n\t\t\t  <ImageAnim type="scroll" speed="${equipmentForm.bgImages[i].animSpeed}" direction="${equipmentForm.bgImages[i].animX} ${equipmentForm.bgImages[i].animY}"/>`
@@ -490,28 +506,28 @@ const GenerateXML = ({ equipmentForm }) => {
 
     // xml += generateBindXML();
     equipmentForm.bindTo.forEach((param) => {
-      xml += `  <Bind eqp="${param}">\n`;
-      xml += `    <to name="${equipmentForm.name}" />\n`;
+      xml += `  <Bind eqp="${esc(param)}">\n`;
+      xml += `    <to name="${esc(equipmentForm.name)}" />\n`;
       xml += '  </Bind>\n';
     });
 
     xml += `  <Ammo ${
-      equipmentForm.unlockCost ? 'unlockCost=' + equipmentForm.unlockCost : ''
+      equipmentForm.unlockCost !== '' && equipmentForm.unlockCost != null
+        ? `unlockCost="${esc(equipmentForm.unlockCost)}"`
+        : ''
     }
-    name="${equipmentForm.name}" 
-    tooltip="${equipmentForm.tooltip}"
-    description="${equipmentForm.description}"`;
+    name="${esc(equipmentForm.name)}" 
+    tooltip="${esc(equipmentForm.tooltip)}"
+    description="${esc(equipmentForm.description)}"`;
 
-    if (equipmentForm.ddsFile?.name) {
-      xml += `\n\timg="data/models/weapons/attachments/${equipmentForm.ddsFile.name}"`;
-    }
+    xml += generateImgXML();
     xml += `\n  >\n`;
 
     xml += `\t\t<!-- defines base ROF and sound of weapon -->
 		<Params roundsPerSecond="${equipmentForm.rps}"
 				audibleSoundRadius="${equipmentForm.soundRadius}"
 				physicsImpactForce="${equipmentForm.impactForce}"${
-      equipmentForm.silenced[0] ? '\n\t\t\t\tsilenced=1' : ''
+      equipmentForm.silenced?.[0] ? '\n\t\t\t\tsilenced="1"' : ''
     }
 				>
 
@@ -537,7 +553,7 @@ const GenerateXML = ({ equipmentForm }) => {
     }"/>
 		</Params>`;
 
-    xml += '\n  </Scope>';
+    xml += '\n  </Ammo>';
 
     xml += '\n</Equipment>';
     return xml;
@@ -548,32 +564,38 @@ const GenerateXML = ({ equipmentForm }) => {
 
     // xml += generateBindXML();
     equipmentForm.bindTo.forEach((param) => {
-      xml += `  <Bind eqp="${param}">\n`;
-      xml += `    <to name="${equipmentForm.name}" />\n`;
+      xml += `  <Bind eqp="${esc(param)}">\n`;
+      xml += `    <to name="${esc(equipmentForm.name)}" />\n`;
       xml += '  </Bind>\n';
     });
 
     xml += `  <Scope ${
-      equipmentForm.unlockCost ? 'unlockCost=' + equipmentForm.unlockCost : ''
+      equipmentForm.unlockCost !== '' && equipmentForm.unlockCost != null
+        ? `unlockCost="${esc(equipmentForm.unlockCost)}"`
+        : ''
     }
-    name="${equipmentForm.name}" 
-    inventoryBinding="${equipmentForm.inventoryBinding}"
-    tooltip="${equipmentForm.tooltip}"
-    description="${equipmentForm.description}"`;
+    name="${esc(equipmentForm.name)}" 
+    inventoryBinding="${esc(equipmentForm.inventoryBinding)}"
+    tooltip="${esc(equipmentForm.tooltip)}"
+    description="${esc(equipmentForm.description)}"`;
 
-    if (equipmentForm.ddsFile?.name) {
-      xml += `\n\timg="data/models/weapons/attachments/${equipmentForm.ddsFile.name}"`;
-    }
+    xml += generateImgXML();
     xml += `\n  >\n`;
 
     if (equipmentForm.renderObject3D) {
-      xml += `\n\n    <RenderObject3D model="${equipmentForm.renderObject3D.model}" attachSlot="${equipmentForm.renderObject3D.attachSlot}" skipGOSSA0="true" diffuseText="${equipmentForm.renderObject3D.diffuseText}"/>`;
+      xml += `\n\n    <RenderObject3D model="${esc(
+        equipmentForm.renderObject3D.model,
+      )}" attachSlot="${esc(
+        equipmentForm.renderObject3D.attachSlot,
+      )}" skipGOSSAO="true" diffuseTex="${esc(
+        equipmentForm.renderObject3D.diffuseTex,
+      )}"/>`;
     }
     if (equipmentForm.mobilityModifiers.length > 0) {
       xml += generateMobilityModifiersXML();
     }
-    if (equipmentForm.concealmentModifier > 0) {
-      xml += `\n    <ConcealmentModifier add="${equipmentForm.concealmentModifier}"/>`;
+    if (isNonZero(equipmentForm.concealmentModifier)) {
+      xml += `\n    <ConcealmentModifier add="${esc(equipmentForm.concealmentModifier)}"/>`;
     }
     if (equipmentForm.modifiableParams.length > 0) {
       // Is there a second RenderObject3D if this is true?
@@ -595,14 +617,22 @@ const GenerateXML = ({ equipmentForm }) => {
     return xml;
   }
 
+  const xml = generateXML();
+  const xmlError = validateXml(xml);
+
   return (
     <>
       <div>
         <label className="block text-sm font-medium mb-1 text-gray-300">
           Preview
         </label>
+        {xmlError && (
+          <p className="mb-2 p-2 rounded bg-red-900 text-red-100 text-sm">
+            This XML is not valid and the game will not load it: {xmlError}
+          </p>
+        )}
         <pre className="bg-gray-100 p-4 rounded overflow-x-auto text-sm">
-          {generateXML()}
+          {xml}
         </pre>
       </div>
 

@@ -4,7 +4,7 @@ const EquipmentModifier = [
   { label: 'readyTime', value: 0 },
   { label: 'guardTime', value: 0 },
   { label: 'changeInTime', value: 0 },
-  { label: 'changeOutTimes', value: 0 },
+  { label: 'changeOutTime', value: 0 },
 ];
 
 export default EquipmentModifier;
