@@ -1,14 +1,13 @@
-html,
-body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
+/* Scoped to the converter: this CSS stays loaded after leaving the page,
+   so it must never style html/body (that used to block scrolling site-wide) */
+.khm-converter {
+  position: relative;
   overflow: hidden;
   font-family: 'Segoe UI', sans-serif;
   background: #000;
 }
 
-#threeCanvas {
+.khm-converter #threeCanvas {
   position: absolute;
   top: 0;
   left: 0;
@@ -18,116 +17,336 @@ body {
   z-index: 0;
 }
 
-.ui-container {
+/* Left column of controls over the 3D view; scrolls when it gets long */
+.khm-converter .ui-container {
   position: absolute;
-  top: 20px;
-  left: 20px;
-  right: 20px;
+  top: 16px;
+  left: 16px;
+  bottom: 16px;
+  width: min(360px, calc(100% - 32px));
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
   z-index: 10;
+  overflow-y: auto;
   pointer-events: none;
 }
 
-.ui-warning {
-  background-color: rgba(20, 20, 20, 0.85);
-  padding: 1rem;
-  border-radius: 12px;
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
-  color: #fff;
-  z-index: 1;
-}
-
-.ui-panel {
-  background-color: rgba(20, 20, 20, 0.85);
-  padding: 1rem;
-  border-radius: 12px;
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
-  color: #fff;
-  z-index: 1;
-  width: 300px;
+.khm-converter .ui-container > * {
   pointer-events: all;
+  flex-shrink: 0;
 }
 
-.ui-panel h2 {
-  margin: 0 0 1rem;
-  font-size: 1.2rem;
+.khm-converter .tab-bar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(20, 20, 20, 0.85);
+}
+
+.khm-converter .tab-bar button {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #ccc;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.khm-converter .tab-bar button.active {
+  background: #61dafb;
+  color: #000;
+}
+
+.khm-converter .ui-warning,
+.khm-converter .ui-panel {
+  background-color: rgba(20, 20, 20, 0.88);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.khm-converter .ui-panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
   color: #61dafb;
 }
 
-.ui-panel label {
+.khm-converter .ui-panel h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.khm-converter .ui-panel label {
   display: block;
   margin: 0.5rem 0 0.25rem;
   font-size: 0.85rem;
   color: #ccc;
 }
 
-.ui-panel input[type='file'] {
+.khm-converter .ui-panel input[type='file'] {
   width: 100%;
   margin-bottom: 0.5rem;
   text-indent: 0.4rem;
-  padding-top: 0.4rem;
-  padding-bottom: 0.4rem;
+  padding: 0.4rem 0;
   border: none;
   border-radius: 6px;
   background: #333;
   color: #fff;
 }
 
-.ui-panel button {
-  margin-top: 0.5rem;
+.khm-converter .ui-panel input[type='text'],
+.khm-converter .ui-panel select {
   width: 100%;
-  padding: 0.6rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.khm-converter .ui-panel button {
+  padding: 0.5rem 0.75rem;
   border: none;
   border-radius: 6px;
+  background: #333;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.khm-converter .ui-panel button:hover {
+  background: #444;
+}
+
+.khm-converter .ui-panel button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.khm-converter .ui-panel button.primary {
+  width: 100%;
+  margin-top: 1rem;
   background: #61dafb;
   color: #000;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.3s;
 }
 
-.ui-panel button:hover {
-  background-color: #4dbde6;
+.khm-converter .ui-panel button.primary:hover {
+  background: #4dbde6;
 }
 
-#output {
-  margin-top: 1rem;
-  font-size: 0.75rem;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  max-height: 120px;
-  overflow-y: auto;
-  color: #ccc;
-  background: #111;
-  padding: 0.5rem;
-  border-radius: 8px;
-  border: 1px solid #333;
+.khm-converter .ui-panel button.danger:hover {
+  background: #b91c1c;
 }
 
-.helperLegend {
-  margin-bottom: 1em;
-  font-size: 14px;
-  font-family: monospace;
-  color: white;
-  background: #222;
-  padding: 8px;
-  border-radius: 6px;
-  display: none; /* hidden by default */
-}
-.helperLegend div {
+.khm-converter .button-row {
   display: flex;
-  align-items: center;
-  margin-bottom: 4px;
+  gap: 6px;
 }
-.helperLegend span {
+
+.khm-converter .button-row button {
+  flex: 1;
+}
+
+.khm-converter .panel-hint {
+  margin: 0.25rem 0;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.khm-converter .panel-warning {
+  margin: 0.25rem 0;
+  font-size: 0.8rem;
+  color: #fbbf24;
+}
+
+.khm-converter .loaded-file {
+  margin: -0.25rem 0 0.75rem;
+  font-size: 0.85rem;
+  color: #86efac;
+}
+
+/* Viewer stats and toggles */
+.khm-converter .stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+}
+
+.khm-converter .stats dt {
+  color: #aaa;
+}
+
+.khm-converter .stats dd {
+  margin: 0;
+}
+
+.khm-converter .toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.khm-converter .toggle {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  margin: 0 !important;
+  color: #fff !important;
+}
+
+/* Helper lists */
+.khm-converter .helper-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.khm-converter .helper-dot {
   display: inline-block;
   width: 12px;
   height: 12px;
-  margin-right: 6px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
-#helperLegendGLB {
+
+.khm-converter .helper-row {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: #222 !important;
+  font-weight: 400 !important;
+}
+
+.khm-converter .helper-row.selected,
+.khm-converter .helper-card.selected {
+  outline: 2px solid #61dafb;
+}
+
+.khm-converter .helper-name {
+  font-family: monospace;
+}
+
+.khm-converter .helper-tag {
+  font-size: 0.7rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #92400e;
+}
+
+.khm-converter .helper-pos {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #aaa;
+  font-family: monospace;
+}
+
+.khm-converter .helper-card {
+  padding: 8px;
+  border-radius: 8px;
+  background: #222;
+}
+
+.khm-converter .helper-card-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.khm-converter .helper-card-top .helper-rename {
+  flex: 1;
+  min-width: 0;
+  font-family: monospace;
+}
+
+.khm-converter .helper-xyz {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.khm-converter .number-field {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  margin: 0 !important;
+}
+
+.khm-converter .number-field input {
+  min-width: 0;
+  font-family: monospace;
+}
+
+.khm-converter .add-helper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: 0.5rem;
+}
+
+.khm-converter .add-helper select,
+.khm-converter .add-helper input {
+  flex: 1 1 140px;
+  width: auto;
+}
+
+/* Recommended helpers for a weapon kind */
+.khm-converter .recommend {
+  margin-top: 1rem;
+  padding: 8px;
+  border-radius: 8px;
+  background: #1b1b1b;
+}
+
+.khm-converter .recommend ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.khm-converter .recommend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  font-family: monospace;
+}
+
+.khm-converter .recommend li .done {
+  color: #86efac;
+}
+
+.khm-converter .recommend li .count {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #aaa;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.khm-converter .recommend li button {
+  padding: 0.15rem 0.5rem;
+}
+
+.khm-converter .button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.khm-converter .button-row {
+  margin-top: 6px;
 }

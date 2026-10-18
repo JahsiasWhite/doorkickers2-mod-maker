@@ -1,8 +1,50 @@
-// TODO: I should have thesee locally
-import * as THREE from 'https://unpkg.com/three@0.154.0/build/three.module.js';
+// Core and examples both come from esm.sh so there is a single three.js instance
+import * as THREE from 'https://esm.sh/three@0.154.0';
 import * as BufferGeometryUtils from 'https://esm.sh/three@0.154.0/examples/jsm/utils/BufferGeometryUtils.js';
 
+import { helperRotation } from './helperPresets.js';
+
 const MAX_NAME = 48;
+
+/**
+ * All meshes in `model` as one indexed geometry in world space, with exactly
+ * position, normal and uv (GLBs often mix attributes, which can't be merged).
+ */
+const mergeMeshes = (model) => {
+  model.updateWorldMatrix(true, true); // include parent transforms
+  const parts = [];
+  model.traverse((child) => {
+    if (!child.isMesh) return;
+    const source = child.geometry.clone();
+    source.applyMatrix4(child.matrixWorld);
+    const geo = new THREE.BufferGeometry();
+    const position = source.getAttribute('position');
+    geo.setAttribute('position', position);
+    geo.setAttribute(
+      'uv',
+      source.getAttribute('uv') ||
+        new THREE.Float32BufferAttribute(
+          new Float32Array(position.count * 2),
+          2,
+        ),
+    );
+    geo.setIndex(
+      source.index
+        ? Array.from(source.index.array)
+        : [...Array(position.count).keys()],
+    );
+    if (source.getAttribute('normal')) {
+      geo.setAttribute('normal', source.getAttribute('normal'));
+    } else {
+      geo.computeVertexNormals();
+    }
+    parts.push(geo);
+  });
+  if (parts.length === 0) throw new Error('The GLB has no meshes.');
+  return parts.length === 1
+    ? parts[0]
+    : BufferGeometryUtils.mergeGeometries(parts, false);
+};
 
 export class KHMWriter {
   constructor(model) {
@@ -30,66 +72,38 @@ export class KHMWriter {
     }
   }
 
-  writeKHM(model) {
+  /**
+   * Writes `model` exactly where it is in the scene (its world transform is
+   * baked in, nothing is re-centered or re-scaled), plus helpers given as
+   * [{ name, position: Vector3 in the same space }].
+   */
+  writeKHM(model, helpers = []) {
     this.writeHeader();
 
-    // Get all meshes from the model
-    model.updateMatrixWorld(true);
-    const geometries = [];
-    model.traverse((child) => {
-      if (child.isMesh) {
-        const geo = child.geometry.clone();
-        geo.applyMatrix4(child.matrixWorld);
-        geometries.push(geo);
-      }
-    });
-
-    if (geometries.length === 0) throw new Error('No meshes found');
-
-    // Merge meshes into one
-    const mergedGeometry = BufferGeometryUtils.mergeGeometries(
-      geometries,
-      false
-    );
-    const mesh = new THREE.Mesh(mergedGeometry);
-
-    // Normalize size and center of the model
-    const position = mesh.geometry.getAttribute('position');
+    const geometry = mergeMeshes(model);
+    const position = geometry.getAttribute('position');
+    if (position.count > 65535) {
+      throw new Error(
+        `The model has ${position.count.toLocaleString()} vertices; KHM files hold at most 65,535. Simplify it first.`,
+      );
+    }
     const box = new THREE.Box3().setFromBufferAttribute(position);
-    const size = new THREE.Vector3();
-    box.getSize(size);
 
-    // TODO: I have to center here to look right
-    // This is a hacky way to center the model, but it works for now
-    const maxDim = Math.max(size.x, size.y, size.z);
-    const scale = 1.0 / maxDim;
-    const center = box.getCenter(new THREE.Vector3());
-    mesh.geometry.translate(-center.x, -center.y, -center.z);
-    mesh.geometry.scale(scale, scale, scale);
-
-    // Bones (none for now)
     this.writeBones();
-
-    // Helpers (none for now)
-    this.writeHelpers(model);
-
-    // Meshes
-    this.writeMeshes(mesh, position, box);
-
-    // Animation
+    this.writeHelpers(helpers);
+    // the game numbers helpers 0..n-1 and gives the mesh the next id
+    this.writeMeshes(new THREE.Mesh(geometry), position, box, helpers.length);
     this.writeAnimation();
-
-    // Animation mask
     this.writeAnimationMask();
   }
 
-  writeMeshes(mesh, position, box) {
+  writeMeshes(mesh, position, box, meshId) {
     // Mesh present
     this.writeUint8(1);
 
     // sObjectBase
     this.writeString(mesh.name || 'mesh', MAX_NAME);
-    this.writeUint32(1); // id
+    this.writeUint32(meshId); // id
     this.writeUint32(4294967295); // parent id
 
     for (let i = 0; i < 16; i++)
@@ -182,60 +196,39 @@ export class KHMWriter {
     this.writeUint8(0);
   }
 
-  writeHelpers(model) {
-    const helpers = model.helpers;
-    if (!helpers) {
-      this.writeUint8(0);
-      return;
-    }
+  writeHelpers(helpers) {
+    this.writeUint8(helpers.length);
 
-    const count = helpers.length;
-    this.writeUint8(count);
-    if (!count) return;
+    helpers.forEach(({ name, position }, id) => {
+      this.writeString(name, MAX_NAME); // name string, fixed length
+      this.writeUint32(id);
+      this.writeUint32(helpers.length); // parent: the mesh
 
-    let id = 0;
-    for (const helper of helpers) {
-      this.writeString(helper.szName, 48); // name string, fixed length
-
-      this.writeUint32(id++);
-      this.writeUint32(helper.uiParentId);
-
-      const yUpToZUp = new THREE.Matrix4().set(
+      // The game's standard rotation for this helper, at its position.
+      // Stored row-major; the mesh has no transform, so local == global.
+      const r = helperRotation(name);
+      const matrix = [
+        r[0],
+        r[1],
+        r[2],
+        position.x,
+        r[3],
+        r[4],
+        r[5],
+        position.y,
+        r[6],
+        r[7],
+        r[8],
+        position.z,
+        0,
+        0,
+        0,
         1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        -1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1
-      );
-
-      const matLocal = new THREE.Matrix4()
-        .fromArray(helper.matLocal)
-        .multiply(yUpToZUp); // Convert to Z-up
-      const matGlobal = new THREE.Matrix4()
-        .fromArray(helper.matGlobal)
-        .multiply(yUpToZUp); // Convert to Z-up
-
-      const matLocalArray = matLocal.clone().transpose().toArray();
-      const matGlobalArray = matGlobal.clone().transpose().toArray();
-
-      for (const value of matLocalArray) {
-        this.writeFloat32(value);
+      ];
+      for (let i = 0; i < 2; i++) {
+        matrix.forEach((value) => this.writeFloat32(value));
       }
-      for (const value of matGlobalArray) {
-        this.writeFloat32(value);
-      }
-    }
+    });
   }
 
   writeAnimation() {

@@ -179,7 +179,7 @@ export class KHMLoader {
                 this.readFloat32(),
                 this.readFloat32(),
                 this.readFloat32(),
-              ])
+              ]),
             );
           }
           break;
@@ -206,7 +206,7 @@ export class KHMLoader {
           this.readFloat32(),
           this.readFloat32(),
           this.readFloat32(),
-        ])
+        ]),
       );
     }
 
@@ -217,7 +217,7 @@ export class KHMLoader {
           this.readFloat32(),
           this.readFloat32(),
           this.readFloat32(),
-        ])
+        ]),
       );
     }
 
@@ -235,7 +235,7 @@ export class KHMLoader {
           this.readFloat32(),
           this.readFloat32(),
           this.readFloat32(),
-        ])
+        ]),
       );
     }
 
