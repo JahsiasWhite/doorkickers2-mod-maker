@@ -1,17 +1,14 @@
 import SingleFileUpload from './SingleFileUpload';
 
 const FileUpload = ({ equipmentForm, setEquipmentForm }) => {
-  const handleFileUpload = (file, fileVar) => {
-    // const file = e.target.files[0];
-    if (file) {
-      setEquipmentForm({
-        ...equipmentForm,
-        [fileVar]: file,
-      });
-    } else {
-      alert('Please upload a valid file.');
-    }
-  };
+  // Functional update so a pick never overwrites a newer edit
+  const handleFileUpload = (file, fileVar) =>
+    setEquipmentForm((prev) => ({ ...prev, [fileVar]: file }));
+
+  const current = [equipmentForm.ddsFile, equipmentForm.ddsFileSmall]
+    .filter(Boolean)
+    .map((f) => f.name)
+    .join(', ');
 
   return (
     <div className="text-gray-300">
@@ -28,10 +25,13 @@ const FileUpload = ({ equipmentForm, setEquipmentForm }) => {
           }
           accept=".dds"
         />
-        <p className="ml-2 mt-2 text-sm text-red-600">
-          {`The second file must have the matching name of the first file but appended with
-          "_small". EX: lpvo_6x_ui.dds -> lpvo_6x_ui_small.dds`}
+        <p className="ml-2 mt-2 text-sm text-gray-400">
+          First the icon, then its small version. The small one is saved as
+          &lt;icon name&gt;_small.dds automatically.
         </p>
+        {current && (
+          <p className="ml-2 mt-1 text-sm text-green-400">Current: {current}</p>
+        )}
       </div>
     </div>
   );

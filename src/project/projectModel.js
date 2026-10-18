@@ -63,13 +63,13 @@ export const duplicateItem = (project, id, newItemId = newId()) => {
   const index = project.items.findIndex((item) => item.id === id);
   if (index < 0) return project;
   const original = project.items[index];
-  const copy = {
-    id: newItemId,
-    type: original.type,
-    form: original.form.name
-      ? { ...original.form, name: `${original.form.name} copy` }
-      : { ...original.form },
-  };
+  const modType = getModType(original.type);
+  let form = original.form.name
+    ? { ...original.form, name: `${original.form.name} copy` }
+    : { ...original.form };
+  // e.g. squads also rename their class IDs so the copy doesn't clash
+  if (modType.prepareCopy) form = modType.prepareCopy(form);
+  const copy = { id: newItemId, type: original.type, form };
   const items = [...project.items];
   items.splice(index + 1, 0, copy);
   return { ...project, items };

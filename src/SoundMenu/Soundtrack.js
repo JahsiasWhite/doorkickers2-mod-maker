@@ -6,7 +6,7 @@
  *
  */
 
-import React, { useState } from 'react';
+import React from 'react';
 import useItemForm from '../hooks/useItemForm.js';
 import FormToolbar from '../components/FormToolbar.js';
 import { soundtrack } from '../modTypes/media.js';
@@ -15,60 +15,67 @@ import XmlPreview from '../components/XmlPreview.js';
 import BackButton from '../components/BackButton.js';
 import SingleFileUpload from '../components/SingleFileUpload.js';
 
+// How many upload slots each list gets
+const SLOTS = { soundtracks: 9, winSounds: 2, loseSounds: 2 };
+
+const slotClass =
+  'w-full mb-2 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-gray-100';
+
+// One upload slot: shows the current file and lets you replace or clear it
+const MusicSlot = ({ entry, onUpload, onClear }) => (
+  <div className={slotClass}>
+    <SingleFileUpload onFileUpload={onUpload} accept=".ogg" />
+    {entry?.filePath && (
+      <div className="flex items-center justify-between gap-2 px-2 text-sm">
+        <span className="text-green-400 truncate">{entry.filePath}</span>
+        <button
+          type="button"
+          onClick={onClear}
+          className="text-red-400 hover:text-red-300"
+        >
+          Remove
+        </button>
+      </div>
+    )}
+  </div>
+);
+
 const Soundtrack = () => {
   const [equipmentForm, setEquipmentForm, draft] = useItemForm(soundtrack);
+  const files = equipmentForm.files;
 
-  const [soundtracks, setSoundtracks] = useState(Array(9).fill(null));
-  const [winSounds, setWinSounds] = useState(Array(2).fill(null));
-  const [loseSounds, setLoseSounds] = useState(Array(2).fill(null));
+  // Lists are kept by slot, so replacing a slot's file replaces it
+  const setSlot = (type, index, entry) =>
+    setEquipmentForm((prev) => {
+      const list = [...(prev.files[type] || [])];
+      list[index] = entry;
+      return { ...prev, files: { ...prev.files, [type]: list } };
+    });
 
-  const handleUpload = (file, type, index) => {
-    // const file = event.target.files[0];
-    if (!file) return;
-    const filePath = `${file.name}`;
-
-    if (type === 'mainMenuMusic') {
-      setEquipmentForm((prev) => ({
-        ...prev,
-        files: {
-          ...prev.files,
-          [type]: {
-            file: file,
-            filePath: filePath,
-          },
-        },
-      }));
-      return;
-    }
-
-    if (type === 'soundtracks') {
-      const updated = [...soundtracks];
-      updated[index] = file;
-      setSoundtracks(updated);
-    } else if (type === 'winSounds') {
-      const updated = [...winSounds];
-      updated[index] = file;
-      setWinSounds(updated);
-    } else if (type === 'loseSounds') {
-      const updated = [...loseSounds];
-      updated[index] = file;
-      setLoseSounds(updated);
-    }
-
+  const setMainMenu = (entry) =>
     setEquipmentForm((prev) => ({
       ...prev,
-      files: {
-        ...prev.files,
-        [type]: [
-          ...prev.files[type], // Keep existing entries
-          {
-            file: file,
-            filePath: filePath,
-          },
-        ],
-      },
+      files: { ...prev.files, mainMenuMusic: entry },
     }));
-  };
+
+  const list = (type, title) => (
+    <div style={{ paddingTop: '10px' }}>
+      <label className="block text-sm font-medium text-gray-300">{title}</label>
+      {Array.from(
+        { length: Math.max(SLOTS[type], files[type]?.length || 0) },
+        (_, index) => (
+          <MusicSlot
+            key={index}
+            entry={files[type]?.[index]}
+            onUpload={(file) =>
+              setSlot(type, index, { file, filePath: file.name })
+            }
+            onClear={() => setSlot(type, index, null)}
+          />
+        ),
+      )}
+    </div>
+  );
 
   return (
     <div className="p-8 bg-gray-900">
@@ -86,92 +93,15 @@ const Soundtrack = () => {
             <label className="block text-sm font-medium text-gray-300">
               Main Menu Music
             </label>
-            <div className="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
-              {/* <div key={index} className="flex items-center gap-2"> */}
-              <SingleFileUpload
-                dirPath="data/sounds"
-                onFileUpload={(file, filePath) =>
-                  handleUpload(file, 'mainMenuMusic')
-                }
-                accept=".ogg"
-              />
-            </div>
+            <MusicSlot
+              entry={files.mainMenuMusic}
+              onUpload={(file) => setMainMenu({ file, filePath: file.name })}
+              onClear={() => setMainMenu({ file: '', filePath: '' })}
+            />
           </div>
-
-          <div style={{ paddingTop: '10px' }}>
-            <label className="block text-sm font-medium text-gray-300">
-              Game Music
-            </label>
-            {soundtracks.map((sound, index) => (
-              <div className="w-full mb-2 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
-                {/* <div key={index} className="flex items-center gap-2"> */}
-                {/* <input
-                  type="file"
-                  accept=".ogg"
-                  onChange={(e) => handleUpload(e, 'soundtracks', index)}
-                  className="w-full p-2"
-                /> */}
-                <SingleFileUpload
-                  dirPath="data/sounds"
-                  onFileUpload={(file, filePath) =>
-                    handleUpload(file, 'soundtracks', index)
-                  }
-                  accept=".ogg"
-                />
-                {/* {sound && <span>{sound.name}</span>} */}
-              </div>
-            ))}
-          </div>
-
-          <div style={{ paddingTop: '10px' }}>
-            <label className="block text-sm font-medium text-gray-300">
-              Win Sounds
-            </label>
-            {winSounds.map((sound, index) => (
-              <div className="w-full mb-2 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
-                {/* <div key={index} className="flex items-center gap-2"> */}
-                {/* <input
-                  type="file"
-                  accept=".ogg"
-                  onChange={(e) => handleUpload(e, 'winSounds', index)}
-                  className="w-full p-2"
-                />
-                {sound && <span>{sound.name}</span>} */}
-                <SingleFileUpload
-                  dirPath="data/sounds"
-                  onFileUpload={(file, filePath) =>
-                    handleUpload(file, 'winSounds', index)
-                  }
-                  accept=".ogg"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div style={{ paddingTop: '10px' }}>
-            <label className="block text-sm font-medium text-gray-300">
-              Lose Sounds
-            </label>
-            {loseSounds.map((sound, index) => (
-              <div className="w-full mb-2 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
-                {/* <div key={index} className="flex items-center gap-2"> */}
-                {/* <input
-                  type="file"
-                  accept=".ogg"
-                  onChange={(e) => handleUpload(e, 'loseSounds', index)}
-                  className="w-full p-2"
-                />
-                {sound && <span>{sound.name}</span>} */}
-                <SingleFileUpload
-                  dirPath="data/sounds"
-                  onFileUpload={(file, filePath) =>
-                    handleUpload(file, 'loseSounds', index)
-                  }
-                  accept=".ogg"
-                />
-              </div>
-            ))}
-          </div>
+          {list('soundtracks', 'Game Music')}
+          {list('winSounds', 'Win Sounds')}
+          {list('loseSounds', 'Lose Sounds')}
         </div>
 
         {/* XML Preview */}

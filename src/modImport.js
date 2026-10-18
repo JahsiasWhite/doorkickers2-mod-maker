@@ -49,6 +49,11 @@ const zipFileLoader = (zip) => async (path) => {
   const relative = path.replace(/^data\//i, '');
   let entry = zip.file(relative) || zip.file(path);
   if (!entry) {
+    // zips usually hold the mod inside a folder: <Mod>/models/...
+    const suffix = `/${relative.toLowerCase()}`;
+    entry = zip.file(/.*/).find((f) => f.name.toLowerCase().endsWith(suffix));
+  }
+  if (!entry) {
     const name = basename(path).toLowerCase();
     entry = zip.file(/.*/).find((f) => basename(f.name).toLowerCase() === name);
   }

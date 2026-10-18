@@ -99,10 +99,26 @@ export const resolveText = (value, strings) =>
 export const iconPath = (form) =>
   form.ddsFile?.name ? `data/${ICON_DIR}/${form.ddsFile.name}` : form.img;
 
-export const iconAssets = (form) =>
-  [form.ddsFile, form.ddsFileSmall]
-    .filter(Boolean)
-    .map((file) => ({ path: `${ICON_DIR}/${file.name}`, file }));
+// The game finds the small icon by name: <icon>_small.dds next to the icon
+export const smallIconName = (iconName) =>
+  iconName.replace(/(\.dds)?$/i, '_small.dds');
+
+export const iconAssets = (form) => {
+  const assets = [];
+  if (form.ddsFile) {
+    assets.push({
+      path: `${ICON_DIR}/${form.ddsFile.name}`,
+      file: form.ddsFile,
+    });
+  }
+  if (form.ddsFileSmall) {
+    const name = form.ddsFile
+      ? smallIconName(form.ddsFile.name)
+      : form.ddsFileSmall.name;
+    assets.push({ path: `${ICON_DIR}/${name}`, file: form.ddsFileSmall });
+  }
+  return assets;
+};
 
 // Header attributes in the order the game's own files use
 export const itemAttrs = (form, extra = {}) => ({

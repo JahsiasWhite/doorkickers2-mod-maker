@@ -33,7 +33,13 @@ const armor = {
     ...modifierInitial,
     inventoryBinding: 'Armor',
     bindTo: [], // classes that can equip it
-    protectionArc: [], // [{ type, degrees, coveragePercent, piercingProtectionLevel }]
+    // [{ type, degrees, coveragePercent, piercingProtectionLevel }], one per arc
+    protectionArc: Object.entries(ARC_TYPES).map(([degrees, type]) => ({
+      type,
+      degrees: Number(degrees),
+      coveragePercent: 0,
+      piercingProtectionLevel: 0,
+    })),
   },
 
   generate(form) {

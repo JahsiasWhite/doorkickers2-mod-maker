@@ -1,13 +1,30 @@
 import JSZip from 'jszip';
 import { findImportCandidates, readImportFile } from '../modImport.js';
-import { buildProjectFiles, IMPORTABLE_TYPES, newId } from './projectModel.js';
+import {
+  buildProjectFiles,
+  exportFileName,
+  IMPORTABLE_TYPES,
+  newId,
+} from './projectModel.js';
 import { getModType } from '../modTypes/index.js';
 import { attr } from '../xml/read.js';
+
+/**
+ * Files as they go in the zip: inside one folder named after the mod, so
+ * extracting it into the game's mods folder gives mods/<Mod>/mod.xml.
+ */
+export const zipEntries = (project) => {
+  const folder = exportFileName(project).replace(/\.zip$/, '');
+  return buildProjectFiles(project).map(({ path, content }) => ({
+    path: `${folder}/${path}`,
+    content,
+  }));
+};
 
 // Builds the mod zip for a project
 export const projectToZip = async (project) => {
   const zip = new JSZip();
-  for (const { path, content } of buildProjectFiles(project)) {
+  for (const { path, content } of zipEntries(project)) {
     zip.file(
       path,
       typeof content === 'string' ? content : await content.arrayBuffer(),

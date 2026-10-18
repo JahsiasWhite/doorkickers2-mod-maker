@@ -11,26 +11,28 @@ import Slider from '../components/Slider.js';
 const Textures = () => {
   const [equipmentForm, setEquipmentForm, draft] = useItemForm(textures);
 
-  const handleFileUpload = (file, filePath) => {
-    setEquipmentForm((prev) => ({
-      ...prev,
-      bgImages: [
-        ...prev.bgImages,
-        {
-          xLoc: 0,
-          yLoc: 0,
-          xSpeed: 0.0,
-          ySpeed: 0.0,
-          bgFile: file,
-          bgPath: filePath,
-          anim: false,
-          animType: 'scroll',
-          animSpeed: -0.01,
-          animX: 1,
-          animY: 0,
-        }, // Default speeds for new file
-      ],
-    }));
+  // Card N edits layer N + 1 (layer 0 is a placeholder). Uploading into a card
+  // that already has a layer replaces its image; the last card adds a layer.
+  const handleFileUpload = (layerIndex, file, filePath) => {
+    setEquipmentForm((prev) => {
+      const bgImages = [...prev.bgImages];
+      bgImages[layerIndex] = bgImages[layerIndex]
+        ? { ...bgImages[layerIndex], bgFile: file, bgPath: filePath }
+        : {
+            xLoc: 0,
+            yLoc: 0,
+            xSpeed: 0.0,
+            ySpeed: 0.0,
+            bgFile: file,
+            bgPath: filePath,
+            anim: false,
+            animType: 'scroll',
+            animSpeed: -0.01,
+            animX: 1,
+            animY: 0,
+          }; // Default speeds for new file
+      return { ...prev, bgImages };
+    });
   };
 
   const updateLayerSpeed = (index, axis, value) => {
@@ -48,7 +50,7 @@ const Textures = () => {
     setEquipmentForm((prev) => ({
       ...prev,
       bgImages: prev.bgImages.map((image, i) =>
-        i === index + 1 ? { ...image, anim: !prev.bgImages[i].anim } : image
+        i === index + 1 ? { ...image, anim: !prev.bgImages[i].anim } : image,
       ),
     }));
   }
@@ -60,8 +62,15 @@ const Textures = () => {
         {/* File upload for additional layers */}
         <SingleFileUpload
           dirPath="data/textures"
-          onFileUpload={(file, filePath) => handleFileUpload(file, filePath)}
+          onFileUpload={(file, filePath) =>
+            handleFileUpload(index + 1, file, filePath)
+          }
         />
+        {equipmentForm.bgImages[index + 1]?.bgPath && (
+          <p className="text-sm text-green-400">
+            Current: {equipmentForm.bgImages[index + 1].bgPath}
+          </p>
+        )}
         {/* Sliders for each uploaded file */}
         {equipmentForm.bgImages[index + 1] && (
           <>

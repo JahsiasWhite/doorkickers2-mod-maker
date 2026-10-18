@@ -3,13 +3,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const PREFIX = 'dk2mm:draft:';
 
 // Uploaded files can't be stored in localStorage, so they're dropped when saving
-const withoutFiles = (key, value) => (value instanceof Blob ? undefined : value);
+const withoutFiles = (key, value) =>
+  value instanceof Blob ? undefined : value;
 
 const loadDraft = (storageKey, initial) => {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (saved && typeof saved === 'object') {
-      return { form: { ...initial, ...saved, type: initial.type }, restored: true };
+      const form = { ...initial, ...saved, type: initial.type };
+      // only call it restored if it holds something besides the defaults
+      const changed =
+        JSON.stringify(form, withoutFiles) !==
+        JSON.stringify(initial, withoutFiles);
+      return { form, restored: changed };
     }
   } catch {}
   return { form: initial, restored: false };
@@ -33,17 +39,40 @@ const usePersistentForm = (key, initial) => {
   );
   const [form, setForm] = useState(startForm);
   const [version, setVersion] = useState(0);
+  const latest = useRef(form);
+  latest.current = form;
+  const pending = useRef(false);
+  // Only the user's changes are saved, not the form we start (or reset) with,
+  // so an untouched form never comes back as a "restored draft"
+  const skipSave = useRef(true);
+
+  const save = useCallback(() => {
+    if (!pending.current) return;
+    pending.current = false;
+    try {
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify(latest.current, withoutFiles),
+      );
+    } catch {}
+  }, [storageKey]);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(form, withoutFiles));
-      } catch {}
-    }, 300);
+    if (skipSave.current) {
+      skipSave.current = false;
+      return undefined;
+    }
+    pending.current = true;
+    const timer = setTimeout(save, 300);
     return () => clearTimeout(timer);
-  }, [storageKey, form]);
+  }, [form, save]);
+
+  // Leaving the page before the timer fires still keeps the last edits
+  useEffect(() => save, [save]);
 
   const reset = useCallback(() => {
+    pending.current = false;
+    if (latest.current !== initialRef.current) skipSave.current = true;
     try {
       localStorage.removeItem(storageKey);
     } catch {}

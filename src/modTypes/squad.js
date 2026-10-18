@@ -589,6 +589,16 @@ const squad = {
   // Class IDs must be unique across the whole mod (and the game)
   globalIds: (form) => form.classes.map((c) => c.name).filter(Boolean),
 
+  // A duplicated squad needs its own class IDs
+  prepareCopy: (form) => ({
+    ...form,
+    classes: form.classes.map((c) => ({
+      ...c,
+      id: newId(),
+      name: c.name ? `${c.name}Copy` : c.name,
+    })),
+  }),
+
   validate(form) {
     const errors = [];
     const warnings = [];

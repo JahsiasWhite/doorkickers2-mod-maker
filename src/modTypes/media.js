@@ -175,9 +175,11 @@ export const soundtrack = {
         null,
         files.mainMenuMusic?.filePath &&
           soundNode('music_main_menu', [files.mainMenuMusic]),
-        SOUNDTRACK_SECTIONS.map(
-          ([key, id]) => files[key]?.length > 0 && soundNode(id, files[key]),
-        ),
+        SOUNDTRACK_SECTIONS.map(([key, id]) => {
+          // lists are kept by upload slot, so some slots may be empty
+          const entries = (files[key] || []).filter((e) => e?.filePath);
+          return entries.length > 0 && soundNode(id, entries);
+        }),
       ),
     );
   },

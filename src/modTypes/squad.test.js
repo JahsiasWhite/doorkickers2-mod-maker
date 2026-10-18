@@ -42,7 +42,11 @@ const seals = (fields = {}) => ({
 const files = (form) =>
   Object.fromEntries(generatedFiles(form).map((f) => [f.path, f.content]));
 
-const fakeFile = (name) => ({ name, size: 3, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer });
+const fakeFile = (name) => ({
+  name,
+  size: 3,
+  arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,
+});
 
 describe('squad files', () => {
   it('writes the six files of the game template, all valid', () => {
@@ -103,14 +107,21 @@ describe('squad files', () => {
     const doc = parseXml(identities);
     const portraits = Array.from(doc.getElementsByTagName('Portrait'));
     expect(portraits).toHaveLength(gameData.portraits.Rangers.length);
-    expect(portraits.every((p) => p.getAttribute('unit') === 'BABY SEALS')).toBe(true);
+    expect(
+      portraits.every((p) => p.getAttribute('unit') === 'BABY SEALS'),
+    ).toBe(true);
   });
 
   it('ships uploaded portraits with their large versions and the flag', () => {
     const form = seals({
       flagTexture: fakeFile('flag.dds'),
       portraits: [
-        { id: 'p', file: fakeFile('seal1.dds'), largeFile: fakeFile('big.dds'), gender: '0' },
+        {
+          id: 'p',
+          file: fakeFile('seal1.dds'),
+          largeFile: fakeFile('big.dds'),
+          gender: '0',
+        },
       ],
     });
     expect(squad.assets(form).map((a) => a.path)).toEqual([
@@ -149,7 +160,9 @@ describe('squad checks', () => {
   });
 
   it('rejects a unit ID the game already uses', () => {
-    expect(messages(seals({ name: 'Rangers' })).errors[0]).toMatch(/already a game unit/);
+    expect(messages(seals({ name: 'Rangers' })).errors[0]).toMatch(
+      /already a game unit/,
+    );
   });
 
   it('warns about untested layouts and missing large portraits', () => {
@@ -173,7 +186,9 @@ describe('squad checks', () => {
     let project = createProject({ title: 'Seals', author: 'Me' });
     project = addItem(project, 'squad', seals());
     const modXml = buildProjectFiles(project)[0].content;
-    expect(parseXml(modXml).documentElement.getAttribute('tags')).toBe('New Unit');
+    expect(parseXml(modXml).documentElement.getAttribute('tags')).toBe(
+      'New Unit',
+    );
   });
 });
 
@@ -234,41 +249,53 @@ describe('importing squads', () => {
   );
   const haveTemplate = fs.existsSync(templateDir);
 
-  (haveTemplate ? it : it.skip)('imports the official template mod', async () => {
-    const walk = (dir) =>
-      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-        e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)],
+  (haveTemplate ? it : it.skip)(
+    'imports the official template mod',
+    async () => {
+      const walk = (dir) =>
+        fs
+          .readdirSync(dir, { withFileTypes: true })
+          .flatMap((e) =>
+            e.isDirectory()
+              ? walk(path.join(dir, e.name))
+              : [path.join(dir, e.name)],
+          );
+      const upload = await zipOf(
+        walk(templateDir).map((p) => [
+          path.relative(templateDir, p).replace(/\\/g, '/'),
+          fs.readFileSync(p),
+        ]),
       );
-    const upload = await zipOf(
-      walk(templateDir).map((p) => [
-        path.relative(templateDir, p).replace(/\\/g, '/'),
-        fs.readFileSync(p),
-      ]),
-    );
 
-    const { details, items } = await readModFile(upload);
-    expect(details.title).toBe('baby seals mod');
-    const seal = items.find((i) => i.type === 'squad').form;
-    expect(seal.name).toBe('BABY SEALS');
-    expect(seal.classes.map((c) => [c.name, c.numSlots])).toEqual([
-      ['SeaLionClass', '8'],
-      ['WalrusClass', '2'],
-      ['HarpSealClass', '2'],
-    ]);
-    expect(seal.equipmentCategories.sort()).toEqual(
-      ['Armor', 'Explosives', 'Firearm', 'Grenade', 'Helmet', 'HelmetNVG'],
-    );
-    expect(seal.equipmentItems).toContain('Breaching Charge');
-    expect(seal.equipmentItems).toContain('Stinger Single');
-    expect(seal.squadNames).toHaveLength(12);
-    expect(seal.dayTexts).toEqual(['Squeal!', 'Growl!', 'Bark!', 'Honk!']);
-    expect(seal.portraits).toHaveLength(17);
-    expect(seal.portraits[0].largeFile).toBeTruthy();
-    expect(squad.validate(seal).errors).toEqual([]);
+      const { details, items } = await readModFile(upload);
+      expect(details.title).toBe('baby seals mod');
+      const seal = items.find((i) => i.type === 'squad').form;
+      expect(seal.name).toBe('BABY SEALS');
+      expect(seal.classes.map((c) => [c.name, c.numSlots])).toEqual([
+        ['SeaLionClass', '8'],
+        ['WalrusClass', '2'],
+        ['HarpSealClass', '2'],
+      ]);
+      expect(seal.equipmentCategories.sort()).toEqual([
+        'Armor',
+        'Explosives',
+        'Firearm',
+        'Grenade',
+        'Helmet',
+        'HelmetNVG',
+      ]);
+      expect(seal.equipmentItems).toContain('Breaching Charge');
+      expect(seal.equipmentItems).toContain('Stinger Single');
+      expect(seal.squadNames).toHaveLength(12);
+      expect(seal.dayTexts).toEqual(['Squeal!', 'Growl!', 'Bark!', 'Honk!']);
+      expect(seal.portraits).toHaveLength(17);
+      expect(seal.portraits[0].largeFile).toBeTruthy();
+      expect(squad.validate(seal).errors).toEqual([]);
 
-    // and it exports again as valid XML
-    Object.entries(files(seal))
-      .filter(([p]) => p.endsWith('.xml'))
-      .forEach(([, xml]) => expect(validateXml(xml)).toBeNull());
-  });
+      // and it exports again as valid XML
+      Object.entries(files(seal))
+        .filter(([p]) => p.endsWith('.xml'))
+        .forEach(([, xml]) => expect(validateXml(xml)).toBeNull());
+    },
+  );
 });

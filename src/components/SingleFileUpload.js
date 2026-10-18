@@ -4,18 +4,9 @@ const SingleFileUpload = ({
   accept = '.dds,.jpg,.png',
 }) => {
   const handleFileUpload = (e) => {
+    // Cancelling the file dialog fires a change with no file; ignore it
     const file = e.target.files[0];
-    if (
-      file
-      // (file.name.endsWith('.dds') ||
-      //   file.name.endsWith('.jpg') ||
-      //   file.name.endsWith('.png'))
-    ) {
-      const filePath = `${file.name}`;
-      onFileUpload(file, filePath);
-    } else {
-      alert('Invalid file');
-    }
+    if (file) onFileUpload(file, file.name);
   };
 
   return (

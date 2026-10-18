@@ -11,15 +11,52 @@ const HowToUseMods = () => {
       <div className="text-xl space-y-6 max-w-3xl mx-auto">
         <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">
           <h2 className="text-xl font-semibold text-white">Installing Mods</h2>
-          <p className="text-gray-400 mt-2 text-balance">
-            Once you have created your mod, you can install and play it!
-            <br />
-            1. Download the ZIP
-            <br />
-            2. Unzip it to your /DoorKickers2/mods_upload folder
-            <br />
-            3. Launch the game and enable your mod
+          <ol className="text-gray-400 mt-2 list-decimal pl-6 space-y-2">
+            <li>Download the ZIP from the mod page.</li>
+            <li>
+              Open{' '}
+              <code className="text-gray-200">
+                %LOCALAPPDATA%\KillHouseGames\DoorKickers2\mods\
+              </code>{' '}
+              (paste it into the File Explorer address bar).
+            </li>
+            <li>
+              Extract the ZIP there. It contains one folder named after your
+              mod, with mod.xml inside.
+            </li>
+            <li>Launch the game and enable the mod in the Mods menu.</li>
+          </ol>
+        </div>
+
+        <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">
+          <h2 className="text-xl font-semibold text-white">
+            Uploading to Steam Workshop
+          </h2>
+          <p className="text-gray-400 mt-2">
+            Extract the ZIP into{' '}
+            <code className="text-gray-200">
+              %LOCALAPPDATA%\KillHouseGames\DoorKickers2\mods_upload\
+            </code>{' '}
+            instead. In the game's Mods menu the mod shows a blue upload arrow.
+            Don't keep mods in the game's install folder; updates can remove
+            them.
           </p>
+        </div>
+
+        <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">
+          <h2 className="text-xl font-semibold text-white">Testing Tips</h2>
+          <ul className="text-gray-400 mt-2 list-disc pl-6 space-y-2">
+            <li>
+              Turn on dev mode to see errors: in Options, click the OPTIONS
+              title 10 times until DEV appears, then restart. Look for "Error"
+              lines in the log window. Turn it off the same way when you're
+              done.
+            </li>
+            <li>
+              Reload without restarting: Ctrl+T (textures), Ctrl+R (UI),
+              Ctrl+Shift+R (most things, including models).
+            </li>
+          </ul>
         </div>
 
         <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">

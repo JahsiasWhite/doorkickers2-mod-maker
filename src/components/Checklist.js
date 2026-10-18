@@ -25,7 +25,7 @@ const Checklist = ({ title, dataArray, type, typeStr, setEquipmentForm }) => {
               ...currentItems,
               {
                 label: key,
-                value: item.value ? item.value : '',
+                value: item.value ?? '',
               },
             ],
           };
@@ -47,7 +47,7 @@ const Checklist = ({ title, dataArray, type, typeStr, setEquipmentForm }) => {
     setEquipmentForm((prev) => {
       const currentItems = Array.isArray(prev[typeStr]) ? prev[typeStr] : [];
       const updatedItems = currentItems.map((item) =>
-        item.label === key ? { ...item, value } : item
+        item.label === key ? { ...item, value } : item,
       );
 
       return {
@@ -75,7 +75,7 @@ const Checklist = ({ title, dataArray, type, typeStr, setEquipmentForm }) => {
 
           const currentValue =
             isKeyValuePair && Array.isArray(type)
-              ? type.find((t) => t.label === key)?.value || ''
+              ? (type.find((t) => t.label === key)?.value ?? '')
               : '';
 
           return (

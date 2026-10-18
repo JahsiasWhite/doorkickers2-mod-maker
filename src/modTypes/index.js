@@ -19,6 +19,7 @@ import squad from './squad.js';
  *   validate(form)  - optional: { errors: [], warnings: [] } of messages
  *   workshopTag     - optional: Steam Workshop tag for mods containing it
  *   globalIds(form) - optional: IDs that must not repeat anywhere in the mod
+ *   prepareCopy(form) - optional: adjust a duplicated item (after " copy" is added)
  *   importTag, pluralLabel, fromXml(element, ctx)
  *                   - optional: load an item from mod/game XML into the form
  */
