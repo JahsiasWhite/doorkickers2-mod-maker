@@ -1,6 +1,10 @@
 import React, { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { findImportCandidates, readImportFile } from '../modImport.js';
 import { getModType } from '../modTypes/index.js';
+import { useGameFolder } from '../gameFolder/GameFolderContext.js';
+import { copyForMod } from '../gameFolder/gameLibrary.js';
+import { ComboInput } from './editor/EditorParts.js';
 
 const buttonClass =
   'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors duration-200';
@@ -17,6 +21,34 @@ const FormToolbar = ({ type, draft }) => {
 
   const modType = getModType(type);
   const typeName = modType.pluralLabel || type;
+
+  // Items of this type in the connected game folder
+  const game = useGameFolder();
+  const [gamePick, setGamePick] = useState('');
+  const gameEntries =
+    game.status === 'ready'
+      ? game.library.entries.filter((e) => e.type === type)
+      : [];
+  const gameLabel = (e) => (e.display ? `${e.name} (${e.display})` : e.name);
+
+  const loadFromGame = async () => {
+    const entry = gameEntries.find(
+      (e) => gameLabel(e) === gamePick || e.name === gamePick,
+    );
+    if (!entry) {
+      setError(`Pick one of the game's ${typeName} from the list.`);
+      return;
+    }
+    draft.load(copyForMod(type, await entry.build()));
+    setCandidates([]);
+    setError('');
+    setGamePick('');
+    setStatus(
+      modType.requiresName
+        ? `Copied the game's "${entry.name}" as "${entry.name} Custom". Edit it and add it to your mod.`
+        : `Loaded the game's ${modType.label.toLowerCase()}. Edit the values you want to change.`,
+    );
+  };
 
   const loadCandidate = async (candidate) => {
     draft.load(await candidate.build());
@@ -95,6 +127,35 @@ const FormToolbar = ({ type, draft }) => {
           onChange={handleFile}
         />
       </div>
+
+      {modType.fromXml && gameEntries.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm">From your game:</span>
+          <div className="flex-1 min-w-[14rem] max-w-md">
+            <ComboInput
+              value={gamePick}
+              onChange={setGamePick}
+              options={gameEntries.map(gameLabel)}
+              placeholder={`Search ${gameEntries.length} ${typeName}`}
+            />
+          </div>
+          <button
+            type="button"
+            onClick={loadFromGame}
+            className={`${buttonClass} bg-green-600 hover:bg-green-700 text-white`}
+          >
+            Start from it
+          </button>
+        </div>
+      )}
+      {modType.fromXml && game.supported && game.status !== 'ready' && (
+        <p className="text-xs text-gray-400">
+          <Link to="/game" className="text-blue-400 hover:text-blue-300">
+            Connect your game folder
+          </Link>{' '}
+          to start from any of the game's {typeName} in one click.
+        </p>
+      )}
 
       {modType.fromXml && (
         <p className="text-xs text-gray-400">

@@ -7,6 +7,97 @@ import { getModType } from '../modTypes/index.js';
 import SECTIONS, { editorPath } from '../routes.js';
 import SingleInput from '../components/SingleInput.js';
 import SingleFileUpload from '../components/SingleFileUpload.js';
+import { useGameFolder } from '../gameFolder/GameFolderContext.js';
+
+/**
+ * One-click install: writes the mod straight into the game's mods folder
+ * (or one the user chose), replacing an earlier install of it.
+ */
+const InstallButton = ({ project, disabled }) => {
+  const game = useGameFolder();
+  const [state, setState] = useState({ busy: false, message: '', error: '' });
+
+  if (!game.supported) return null;
+  const target = game.installTarget();
+
+  const install = async () => {
+    setState({ busy: true, message: '', error: '' });
+    try {
+      const folder = await game.install(project);
+      setState({
+        busy: false,
+        error: '',
+        message: `Installed to ${folder}. Enable it in the game's Mods menu, or press Ctrl+Shift+R in game to reload.`,
+      });
+    } catch (err) {
+      console.error(err);
+      setState({ busy: false, message: '', error: err.message });
+    }
+  };
+
+  if (!target) {
+    return (
+      <p className="text-sm text-gray-300">
+        <Link to="/game" className="text-blue-400 hover:text-blue-300">
+          Connect your game folder
+        </Link>{' '}
+        to install with one click, or{' '}
+        <button
+          type="button"
+          onClick={() => game.chooseModsFolder()}
+          className="text-blue-400 hover:text-blue-300"
+        >
+          choose a mods folder
+        </button>
+        .
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-1">
+      <button
+        type="button"
+        disabled={disabled || state.busy}
+        onClick={install}
+        className="w-full px-4 py-2 rounded-lg font-medium bg-green-600 hover:bg-green-700 text-white disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed"
+      >
+        {state.busy ? 'Installing...' : 'Install into game'}
+      </button>
+      <p className="text-xs text-gray-400">
+        Installs to <span className="font-mono text-gray-300">{target}</span>.{' '}
+        {game.modsFolderName ? (
+          <button
+            type="button"
+            onClick={game.useGameModsFolder}
+            className="text-blue-400 hover:text-blue-300"
+          >
+            Use the game folder's mods instead
+          </button>
+        ) : (
+          <>
+            Game updates can clear this folder; to keep mods safe, choose{' '}
+            <span className="font-mono">
+              %LOCALAPPDATA%\KillHouseGames\DoorKickers2\mods
+            </span>{' '}
+            <button
+              type="button"
+              onClick={() => game.chooseModsFolder()}
+              className="text-blue-400 hover:text-blue-300"
+            >
+              as the mods folder
+            </button>
+            .
+          </>
+        )}
+      </p>
+      {state.message && (
+        <p className="text-sm text-green-400">{state.message}</p>
+      )}
+      {state.error && <p className="text-sm text-red-400">{state.error}</p>}
+    </div>
+  );
+};
 
 const buttonClass =
   'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors duration-200';
@@ -313,18 +404,19 @@ const ModProjectPage = () => {
             ))}
           </ul>
         )}
+        <InstallButton project={project} disabled={errors.length > 0} />
         <button
           type="button"
           disabled={errors.length > 0 || exporting}
           onClick={handleExport}
-          className="w-full px-4 py-2 rounded-lg font-medium bg-green-600 hover:bg-green-700 text-white disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed"
+          className="w-full px-4 py-2 rounded-lg font-medium bg-gray-700 hover:bg-gray-600 text-white disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed"
         >
           {exporting
             ? 'Building zip...'
             : `Download ${exportFileName(project)}`}
         </button>
         <p className="text-xs text-gray-400">
-          Unzip it into the game's mods folder.{' '}
+          Or unzip the download into the game's mods folder.{' '}
           <Link to="/how-to" className="text-blue-400 hover:text-blue-300">
             How to install mods
           </Link>

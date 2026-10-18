@@ -14,6 +14,8 @@ import Header from './components/Header.js';
 import SECTIONS from './routes.js';
 import { ProjectProvider, useProject } from './project/ProjectContext.js';
 import ModProjectPage from './project/ModProjectPage.js';
+import { GameFolderProvider } from './gameFolder/GameFolderContext.js';
+import GameLibraryPage from './gameFolder/GameLibraryPage.js';
 
 const SITE_NAME = 'Doorkickers 2 Mod Maker';
 
@@ -30,6 +32,12 @@ const LandingPage = () => (
     <div className="max-w-6xl mx-auto py-12">
       <h1 className="text-3xl font-bold text-center mb-8">{SITE_NAME}</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
+        <Card
+          to="/game"
+          icon="/MenuIcons/gear.svg"
+          title="Start From the Game"
+          description="Connect your Door Kickers 2 folder to copy any weapon, ammo, armor, squad or setting into your mod in one click."
+        />
         {SECTIONS.map((section) => (
           <Card
             key={section.path}
@@ -149,29 +157,41 @@ const sectionRoutes = (section) => {
 const ModMaker = () => (
   <BrowserRouter>
     <ProjectProvider>
-      <Header />
-      <Suspense fallback={<div className="p-8 text-gray-300">Loading...</div>}>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Page>
-                <LandingPage />
-              </Page>
-            }
-          />
-          <Route
-            path="mod"
-            element={
-              <Page title="Your mod">
-                <ModProjectPage />
-              </Page>
-            }
-          />
-          {SECTIONS.flatMap(sectionRoutes)}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Suspense>
+      <GameFolderProvider>
+        <Header />
+        <Suspense
+          fallback={<div className="p-8 text-gray-300">Loading...</div>}
+        >
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Page>
+                  <LandingPage />
+                </Page>
+              }
+            />
+            <Route
+              path="game"
+              element={
+                <Page title="Your game files">
+                  <GameLibraryPage />
+                </Page>
+              }
+            />
+            <Route
+              path="mod"
+              element={
+                <Page title="Your mod">
+                  <ModProjectPage />
+                </Page>
+              }
+            />
+            {SECTIONS.flatMap(sectionRoutes)}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </GameFolderProvider>
     </ProjectProvider>
   </BrowserRouter>
 );

@@ -83,6 +83,7 @@ export const findImportCandidates = (
   return docs.flatMap((doc) =>
     Array.from(doc.getElementsByTagName(modType.importTag)).map((node) => ({
       label: node.getAttribute('name') || modType.label,
+      node,
       build: () => modType.fromXml(node, context),
     })),
   );
