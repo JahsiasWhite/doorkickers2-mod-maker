@@ -5,12 +5,28 @@ import * as BufferGeometryUtils from 'three/examples/jsm/utils/BufferGeometryUti
 import { helperRotation } from './helperPresets.js';
 
 const MAX_NAME = 48;
+const COLLISION_BOX = 1;
+const MIN_HALF_EXTENT = 0.001;
+
+// The mesh's UVs, with U moved into its slot of a combined texture
+const meshUvs = (source, count, region) => {
+  const uv = source.getAttribute('uv');
+  const out = new Float32Array(count * 2);
+  if (!uv) return new THREE.Float32BufferAttribute(out, 2);
+  const { offset, scale } = region || { offset: 0, scale: 1 };
+  for (let i = 0; i < count; i++) {
+    out[i * 2] = offset + uv.getX(i) * scale;
+    out[i * 2 + 1] = uv.getY(i);
+  }
+  return new THREE.Float32BufferAttribute(out, 2);
+};
 
 /**
  * All meshes in `model` as one indexed geometry in world space, with exactly
  * position, normal and uv (GLBs often mix attributes, which can't be merged).
+ * uvRegion(mesh) can return { offset, scale } to move a mesh's U.
  */
-const mergeMeshes = (model) => {
+const mergeMeshes = (model, uvRegion) => {
   model.updateWorldMatrix(true, true); // include parent transforms
   const parts = [];
   model.traverse((child) => {
@@ -22,11 +38,7 @@ const mergeMeshes = (model) => {
     geo.setAttribute('position', position);
     geo.setAttribute(
       'uv',
-      source.getAttribute('uv') ||
-        new THREE.Float32BufferAttribute(
-          new Float32Array(position.count * 2),
-          2,
-        ),
+      meshUvs(source, position.count, uvRegion && uvRegion(child)),
     );
     geo.setIndex(
       source.index
@@ -50,6 +62,8 @@ export class KHMWriter {
   constructor(model) {
     this.model = model;
     this.buffer = [];
+    // Things the export left out, to show the user
+    this.warnings = [];
   }
 
   writeUint8(v) {
@@ -65,8 +79,9 @@ export class KHMWriter {
     this.buffer.push(...new Uint8Array(new Float32Array([v]).buffer));
   }
 
+  // Fixed-size, always null-terminated (longer names are cut)
   writeString(str, length) {
-    const bytes = new TextEncoder().encode(str);
+    const bytes = new TextEncoder().encode(str).slice(0, length - 1);
     for (let i = 0; i < length; i++) {
       this.buffer.push(bytes[i] || 0x00);
     }
@@ -75,12 +90,26 @@ export class KHMWriter {
   /**
    * Writes `model` exactly where it is in the scene (its world transform is
    * baked in, nothing is re-centered or re-scaled), plus helpers given as
-   * [{ name, position: Vector3 in the same space }].
+   * [{ name, position: Vector3 in the same space }]. `uvRegion` comes from
+   * planAtlas when the model's textures are combined into one.
    */
-  writeKHM(model, helpers = []) {
+  writeKHM(model, helpers = [], { uvRegion } = {}) {
+    if (helpers.length > 255) {
+      throw new Error('A KHM file holds at most 255 helpers.');
+    }
+    let skinned = false;
+    model.traverse((child) => {
+      if (child.isSkinnedMesh) skinned = true;
+    });
+    if (skinned) {
+      this.warnings.push(
+        'The model is rigged; it was exported in its rest pose without bones or animation.',
+      );
+    }
+
     this.writeHeader();
 
-    const geometry = mergeMeshes(model);
+    const geometry = mergeMeshes(model, uvRegion);
     const position = geometry.getAttribute('position');
     if (position.count > 65535) {
       throw new Error(
@@ -137,23 +166,28 @@ export class KHMWriter {
       this.writeFloat32(normal.getZ(i));
     }
 
-    // Indices
+    // Indices (16-bit, which is why writeKHM caps the vertex count)
     this.writeUint32(index.count);
     for (let i = 0; i < index.count; i++) {
-      this.writeUint16(index.array[i]);
+      this.writeUint16(index.getX(i));
     }
 
-    // Face normals (placeholder)
-    // TODO
-    const faceCount = index.count / 3;
-    for (let i = 0; i < faceCount; i++) {
-      this.writeFloat32(0);
-      this.writeFloat32(1);
-      this.writeFloat32(0);
+    // Face normals: one per triangle, normalize((b - a) x (c - a)), the same
+    // winding the game's own files use
+    const a = new THREE.Vector3();
+    const b = new THREE.Vector3();
+    const c = new THREE.Vector3();
+    for (let i = 0; i + 2 < index.count; i += 3) {
+      a.fromBufferAttribute(position, index.getX(i));
+      b.fromBufferAttribute(position, index.getX(i + 1)).sub(a);
+      c.fromBufferAttribute(position, index.getX(i + 2)).sub(a);
+      b.cross(c).normalize(); // a degenerate triangle stays (0, 0, 0)
+      this.writeFloat32(b.x);
+      this.writeFloat32(b.y);
+      this.writeFloat32(b.z);
     }
 
-    // Vertex colors (placeholder)
-    // TODO
+    // Vertex colors: none (only a handful of game models use them)
     this.writeUint8(0);
 
     // TexCoord count
@@ -163,23 +197,38 @@ export class KHMWriter {
       this.writeFloat32(uv.getY(i));
     }
 
-    // Skinning
-    // TODO
+    // Skinning: none, the model is written as a static mesh
     this.writeUint8(0);
 
-    // Collision data
-    // TODO
-    this.writeUint32(0);
+    this.writeCollision(box);
 
-    // Bounding box (min/max)
+    // Bounding box (min/max). Nothing follows it in the mesh block.
     this.writeFloat32(box.min.x);
     this.writeFloat32(box.min.y);
     this.writeFloat32(box.min.z);
     this.writeFloat32(box.max.x);
     this.writeFloat32(box.max.y);
     this.writeFloat32(box.max.z);
+  }
 
-    this.writeFloat32(0); // volume
+  /**
+   * One box collision shape around the whole model, like the game gives
+   * nearly every weapon: a row-major transform with the box center as its
+   * translation, then the box's half extents.
+   */
+  writeCollision(box) {
+    const center = box.getCenter(new THREE.Vector3());
+    const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+
+    this.writeUint32(1); // number of shapes
+    this.writeUint32(COLLISION_BOX);
+    [1, 0, 0, center.x, 0, 1, 0, center.y, 0, 0, 1, center.z, 0, 0, 0, 1].forEach(
+      (value) => this.writeFloat32(value),
+    );
+    // a flat model would get a zero-thickness box
+    this.writeFloat32(Math.max(half.x, MIN_HALF_EXTENT));
+    this.writeFloat32(Math.max(half.y, MIN_HALF_EXTENT));
+    this.writeFloat32(Math.max(half.z, MIN_HALF_EXTENT));
   }
 
   /* KHM + version */

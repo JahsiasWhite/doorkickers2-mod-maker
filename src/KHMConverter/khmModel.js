@@ -153,15 +153,20 @@ export class KHMLoader {
           col.bShared = true;
           col.params = {};
 
+          // Each face of the hull: its plane (normal xyz, distance), then
+          // which run of pIndices holds its corners (PhysX hull layout)
           const numPolys = this.readUint32();
           col.params.pPolygons = [];
           for (let j = 0; j < numPolys; j++) {
             col.params.pPolygons.push({
-              indices: [
-                this.readUint16(),
-                this.readUint16(),
-                this.readUint16(),
+              plane: [
+                this.readFloat32(),
+                this.readFloat32(),
+                this.readFloat32(),
+                this.readFloat32(),
               ],
+              numVerts: this.readUint16(),
+              indexBase: this.readUint16(),
             });
           }
 

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { KHMLoader } from './khmModel';
 import { KHMWriter } from './khmWriter';
+import { drawAtlas, planAtlas } from './textureAtlas.js';
 import { buildMesh, helperOrbs } from './khmMesh.js';
 import {
   HELPER_PRESETS,
@@ -32,17 +33,7 @@ const download = (blob, fileName) => {
   link.click();
 };
 
-// Textures inside a GLB, as PNGs the user converts to .dds themselves
-const exportTextures = (model) =>
-  model.traverse((child) => {
-    const bitmap = child.isMesh && child.material.map?.source?.data;
-    if (!(bitmap instanceof ImageBitmap)) return;
-    const canvas = document.createElement('canvas');
-    canvas.width = bitmap.width;
-    canvas.height = bitmap.height;
-    canvas.getContext('2d').drawImage(bitmap, 0, 0);
-    canvas.toBlob((blob) => download(blob, 'diffuse.png'), 'image/png');
-  });
+const TEXTURE_OUTPUT = 'diffuse.png';
 
 const worldBox = (object) => {
   object.updateWorldMatrix(true, true); // parents too: the group moves it
@@ -464,25 +455,45 @@ const GlbConverter = ({ stage }) => {
       position: h.getWorldPosition(new THREE.Vector3()),
     }));
 
+    // All of the model's textures as one, which the UVs are written to match
+    const atlas = planAtlas(glb.model);
+
     let writer;
     try {
       writer = new KHMWriter(glb.model);
-      writer.writeKHM(glb.model, helperData);
+      writer.writeKHM(glb.model, helperData, { uvRegion: atlas.uvRegion });
     } catch (err) {
       console.error(err);
       setMessage(`Export failed: ${err.message}`);
       return;
     }
-    exportTextures(glb.model);
     download(
       new Blob([new Uint8Array(writer.buffer)], {
         type: 'application/octet-stream',
       }),
       OUTPUT,
     );
-    setMessage(
+
+    const { layout } = atlas;
+    const textureNote = !layout
+      ? 'The model has no texture.'
+      : layout.count === 1
+        ? `Saved its texture as ${TEXTURE_OUTPUT}.`
+        : `Combined its ${layout.count} textures into one ${TEXTURE_OUTPUT} (${layout.width}×${layout.height}).`;
+    const summary = [
       `Exported ${OUTPUT}: ${modelInfo?.length} m long with ${helperData.length} helpers.`,
-    );
+      textureNote,
+      ...atlas.warnings,
+      ...writer.warnings,
+    ].join(' ');
+    setMessage(summary);
+
+    drawAtlas(atlas)
+      .then((blob) => blob && download(blob, TEXTURE_OUTPUT))
+      .catch((err) => {
+        console.error(err);
+        setMessage(`${summary} The texture couldn't be saved: ${err.message}`);
+      });
   };
 
   /* ---------- Panel ---------- */
