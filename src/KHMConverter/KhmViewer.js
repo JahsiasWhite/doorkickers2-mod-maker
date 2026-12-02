@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'https://esm.sh/three@0.154.0';
-import { DDSLoader } from 'https://esm.sh/three@0.154.0/examples/jsm/loaders/DDSLoader.js';
+import * as THREE from 'three';
+import { DDSLoader } from 'three/examples/jsm/loaders/DDSLoader.js';
 import { KHMLoader } from './khmModel';
 import { disposeObject, PRESET_NAMES } from './helperPresets.js';
 import { buildMesh, helperOrbs } from './khmMesh.js';

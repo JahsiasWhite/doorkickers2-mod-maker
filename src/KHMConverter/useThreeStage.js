@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import * as THREE from 'https://esm.sh/three@0.154.0';
-import { OrbitControls } from 'https://esm.sh/three@0.154.0/examples/jsm/controls/OrbitControls.js';
-import { TransformControls } from 'https://esm.sh/three@0.154.0/examples/jsm/controls/TransformControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js';
 import { disposeObject } from './helperPresets.js';
 
 /**

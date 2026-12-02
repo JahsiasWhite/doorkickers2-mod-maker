@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import * as THREE from 'https://esm.sh/three@0.154.0';
+import * as THREE from 'three';
 
 // Points the camera at an object, at a distance that fits it on screen
 export const frameObject = (stage, object) => {

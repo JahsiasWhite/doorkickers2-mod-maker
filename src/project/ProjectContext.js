@@ -29,6 +29,14 @@ const rememberedAuthor = () => {
   }
 };
 
+// A message people can act on, especially when uploads fill the browser's storage
+const storageMessage = (err) => {
+  if (err?.name === 'QuotaExceededError') {
+    return 'Browser storage is full. Export your mods as zips, then remove large uploads (music, models) or delete mods you no longer need';
+  }
+  return err?.message || 'Could not save to browser storage';
+};
+
 const newProject = (details) =>
   model.createProject({ author: rememberedAuthor(), ...details });
 
@@ -42,6 +50,7 @@ export const ProjectProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [storageError, setStorageError] = useState(null);
   const dirty = useRef(new Set());
+  const pendingSaves = useRef(0);
   const latest = useRef(projects);
   latest.current = projects;
 
@@ -49,7 +58,7 @@ export const ProjectProvider = ({ children }) => {
     let cancelled = false;
     loadProjects()
       .catch((err) => {
-        setStorageError(err.message || 'Could not open browser storage');
+        setStorageError(storageMessage(err));
         return [];
       })
       .then((stored) => {
@@ -78,7 +87,13 @@ export const ProjectProvider = ({ children }) => {
     dirty.current.forEach((id) => {
       const project = latest.current[id];
       if (project) {
-        saveProject(project).catch((err) => setStorageError(err.message));
+        pendingSaves.current += 1;
+        saveProject(project)
+          .then(() => setStorageError(null))
+          .catch((err) => setStorageError(storageMessage(err)))
+          .finally(() => {
+            pendingSaves.current -= 1;
+          });
       }
     });
     dirty.current.clear();
@@ -94,6 +109,19 @@ export const ProjectProvider = ({ children }) => {
   useEffect(() => {
     window.addEventListener('pagehide', flush);
     return () => window.removeEventListener('pagehide', flush);
+  }, [flush]);
+
+  // The browser doesn't wait for a save started while the tab closes, so if
+  // one is still due, start it and ask the person to stay a moment
+  useEffect(() => {
+    const warn = (event) => {
+      if (dirty.current.size === 0 && pendingSaves.current === 0) return;
+      flush();
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
   }, [flush]);
 
   useEffect(() => {
@@ -159,7 +187,9 @@ export const ProjectProvider = ({ children }) => {
         putProject({ ...newProject(details), items }),
       switchProject: (id) => setCurrentId(id),
       deleteProject: (id) => {
-        deleteStoredProject(id).catch((err) => setStorageError(err.message));
+        deleteStoredProject(id).catch((err) =>
+          setStorageError(storageMessage(err)),
+        );
         dirty.current.delete(id);
         let rest = Object.values(projects).filter((p) => p.id !== id);
         if (rest.length === 0) {

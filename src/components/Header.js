@@ -5,7 +5,7 @@ import { useGameFolder } from '../gameFolder/GameFolderContext.js';
 
 // Top bar on every page, with a shortcut to the mod being built
 const Header = () => {
-  const { project } = useProject();
+  const { project, storageError } = useProject();
   const count = project?.items.length || 0;
   const game = useGameFolder();
   const gameLabel =
@@ -48,6 +48,15 @@ const Header = () => {
           )}
         </div>
       </div>
+      {storageError && (
+        <p className="px-4 sm:px-8 py-2 bg-yellow-900 text-yellow-100 text-sm text-center">
+          Your latest changes aren't saved: {storageError}. Export your mod from{' '}
+          <Link to="/mod" className="underline">
+            Your mod
+          </Link>{' '}
+          before closing the page.
+        </p>
+      )}
     </header>
   );
 };

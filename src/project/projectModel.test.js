@@ -182,6 +182,18 @@ describe('buildProjectFiles', () => {
     ).toHaveLength(1);
   });
 
+  it('warns when two different same-size files share a path', () => {
+    let project = readyProject();
+    const first = { ...fakeFile('shared.dds'), lastModified: 1 };
+    const second = { ...fakeFile('shared.dds'), lastModified: 2 };
+    project = updateItem(project, 'a1', (f) => ({ ...f, ddsFile: first }));
+    project = updateItem(project, 'a2', (f) => ({ ...f, ddsFile: second }));
+    const { warnings } = validateProject(project);
+    expect(warnings.some((w) => /both upload a different/.test(w.message))).toBe(
+      true,
+    );
+  });
+
   it('names the zip after the mod', () => {
     expect(exportFileName(readyProject())).toBe('My_Mod.zip');
     expect(exportFileName(createProject())).toBe('mod.zip');

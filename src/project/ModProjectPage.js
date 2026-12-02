@@ -295,7 +295,7 @@ const ItemList = ({ problemsByItem }) => {
 };
 
 const ModProjectPage = () => {
-  const { project, loading, storageError, setDetails } = useProject();
+  const { project, loading, setDetails } = useProject();
   const [exporting, setExporting] = useState(false);
 
   if (loading || !project) {
@@ -323,13 +323,6 @@ const ModProjectPage = () => {
   return (
     <div className="p-8 bg-gray-900 text-gray-100 max-w-5xl mx-auto space-y-6">
       <h1 className="text-2xl font-bold">Your mod</h1>
-
-      {storageError && (
-        <p className="p-3 rounded bg-yellow-900 text-yellow-100 text-sm">
-          Your browser blocked saving ({storageError}), so this mod will be lost
-          when you close the page. Export it before leaving.
-        </p>
-      )}
 
       <ProjectSwitcher />
 

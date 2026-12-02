@@ -1,4 +1,4 @@
-import * as THREE from 'https://esm.sh/three@0.154.0';
+import * as THREE from 'three';
 
 /**
  * Helper (attachment point) names the game's weapon models use, from a scan

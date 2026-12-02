@@ -1,6 +1,6 @@
-// Core and examples both come from esm.sh so there is a single three.js instance
-import * as THREE from 'https://esm.sh/three@0.154.0';
-import * as BufferGeometryUtils from 'https://esm.sh/three@0.154.0/examples/jsm/utils/BufferGeometryUtils.js';
+// Core and examples both come from the same three package so there is a single three.js instance
+import * as THREE from 'three';
+import * as BufferGeometryUtils from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 import { helperRotation } from './helperPresets.js';
 

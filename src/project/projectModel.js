@@ -79,6 +79,12 @@ export const duplicateItem = (project, id, newItemId = newId()) => {
 // so a mod can only contain one of each
 export const isSingleton = (type) => !getModType(type).requiresName;
 
+// Two uploads are treated as the same file when they match on size and
+// modified time (e.g. one file used by a duplicated item). Size alone isn't
+// enough: two different files can easily be the same size.
+const sameFile = (a, b) =>
+  a === b || (a.size === b.size && a.lastModified === b.lastModified);
+
 const BUILT_IN_NAMES = new Set([...ALL_FIREARMS, ...Ammo, ...Scopes]);
 
 /**
@@ -177,11 +183,7 @@ export const validateProject = (project) => {
 
     modType.assets(item.form).forEach(({ path: assetPath, file }) => {
       const existing = byAsset.get(assetPath);
-      if (
-        existing &&
-        existing.file !== file &&
-        existing.file.size !== file.size
-      ) {
+      if (existing && !sameFile(existing.file, file)) {
         warnings.push({
           itemId: item.id,
           message: `${label} and ${existing.label} both upload a different "${assetPath}". Only the first is kept.`,

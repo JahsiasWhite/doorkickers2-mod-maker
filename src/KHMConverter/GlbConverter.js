@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'https://esm.sh/three@0.154.0';
-import { GLTFLoader } from 'https://esm.sh/three@0.154.0/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { KHMLoader } from './khmModel';
 import { KHMWriter } from './khmWriter';
 import { buildMesh, helperOrbs } from './khmMesh.js';

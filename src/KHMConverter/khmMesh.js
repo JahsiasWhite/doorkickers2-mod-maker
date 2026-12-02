@@ -1,4 +1,4 @@
-import * as THREE from 'https://esm.sh/three@0.154.0';
+import * as THREE from 'three';
 import { helperColor } from './helperPresets.js';
 
 // Builds a three.js mesh from a parsed KHM model
