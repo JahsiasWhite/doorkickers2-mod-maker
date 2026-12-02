@@ -16,9 +16,11 @@ import {
   readFile,
   resolveGameFolder,
   saveHandle,
+  tryDir,
   writeModFolder,
 } from './fileSystem.js';
 import { loadGameLibrary } from './gameLibrary.js';
+import { checkMods, findModsInFolder } from './modCheck.js';
 import { zipEntries } from '../project/projectZip.js';
 import { exportFileName } from '../project/projectModel.js';
 
@@ -104,6 +106,28 @@ export const GameFolderProvider = ({ children }) => {
         const data = handles.current.game?.data;
         if (!data) throw new Error('Connect the game folder first.');
         return readFile(data, gamePath(path));
+      },
+
+      // Looks for mods a game update may have broken (see modCheck.js)
+      checkMods: (mods, onProgress) => {
+        const game = handles.current.game;
+        if (!game?.data) throw new Error('Connect the game folder first.');
+        return checkMods(mods, { data: game.data, root: game.root }, onProgress);
+      },
+
+      // Mods in the game's own mods and mods_upload folders
+      findGameMods: async () => {
+        const root = handles.current.game?.root;
+        if (!root) return [];
+        const mods = [];
+        for (const folder of ['mods', 'mods_upload']) {
+          const dir = await tryDir(root, folder);
+          if (dir) {
+            const found = await findModsInFolder(dir, 1);
+            mods.push(...found.map((m) => ({ ...m, folder })));
+          }
+        }
+        return mods;
       },
 
       connect: async () => {

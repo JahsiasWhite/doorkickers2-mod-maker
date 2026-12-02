@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useGameFolder } from './GameFolderContext.jsx';
 import { copyForMod } from './gameLibrary.js';
+import ModCheck from './ModCheck.jsx';
 import { useProject } from '../project/ProjectContext.jsx';
 import { isSingleton } from '../project/projectModel.js';
 import { getModType } from '../modTypes/index.js';
@@ -243,7 +244,14 @@ const GameLibraryPage = () => {
           they are.
         </p>
       </div>
-      {game.status === 'ready' ? <Library /> : <ConnectPanel />}
+      {game.status === 'ready' ? (
+        <>
+          <ModCheck />
+          <Library />
+        </>
+      ) : (
+        <ConnectPanel />
+      )}
     </div>
   );
 };
