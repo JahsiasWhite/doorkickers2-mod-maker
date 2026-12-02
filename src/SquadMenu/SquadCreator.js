@@ -145,7 +145,7 @@ const ClassEditor = ({ cls, index, canRemove, onChange, onRemove }) => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Field
           label="Class ID"
-          help="No spaces. Must be unique across all units, so prefix it with your unit (e.g. SealsAssault)."
+          help="No spaces. Must be unique across all units."
         >
           <input
             type="text"
@@ -315,18 +315,13 @@ const SquadCreator = () => {
           ? `Edit squad: ${form.nameUI || form.name || 'unnamed'}`
           : 'Create a new squad'}
       </h2>
-      <p className="mb-4 text-sm text-gray-400">
-        Follows the game's own template mod for new units
-        (mods/template_new_squad_with_custom_deploy_ui).
-      </p>
-
       <FormToolbar type="squad" draft={draft} />
       <form key={draft.version} className="space-y-6">
         <Section title="Unit">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field
               label="Unit ID"
-              help="Used everywhere in the files. Spaces are fine (the template uses BABY SEALS)."
+              help="Spaces are fine."
             >
               <input
                 type="text"

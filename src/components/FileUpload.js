@@ -26,8 +26,7 @@ const FileUpload = ({ equipmentForm, setEquipmentForm }) => {
           accept=".dds"
         />
         <p className="ml-2 mt-2 text-sm text-gray-400">
-          First the icon, then its small version. The small one is saved as
-          &lt;icon name&gt;_small.dds automatically.
+          The icon, then its small version.
         </p>
         {current && (
           <p className="ml-2 mt-1 text-sm text-green-400">Current: {current}</p>

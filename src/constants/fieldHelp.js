@@ -79,4 +79,4 @@ export const ATTACK_TYPE_HELP = {
 };
 
 export const ATTACK_TYPES_HELP =
-  'Each row picks an attack type (how the trooper aims and fires) for targets up to that many meters away. The game lists them from shortest to longest range, and 9999 covers everything beyond. Rows marked "off by default" are alternate fire modes the player can switch on.';
+  'Each row is the attack type used for targets up to that many meters away. 9999 covers everything beyond.';

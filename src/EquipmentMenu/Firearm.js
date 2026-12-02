@@ -42,8 +42,7 @@ const AI_PARAM_KEYS = [
 ];
 const MODEL_SLOTS = ['prop_front_rifle', 'prop_back_rifle', 'prop_sidearm'];
 
-const TEXT_HELP =
-  "Plain text is saved to the mod's own text file. An @key (like @firearm_mp5a_name) uses the game's existing text.";
+const TEXT_HELP = "Plain text, or an @key for the game's existing text.";
 
 const Firearm = () => {
   const [form, setForm, draft] = useItemForm(firearm);
@@ -190,7 +189,7 @@ const Firearm = () => {
 
         <Section
           title="Handling"
-          help="Times are in milliseconds. Tick a stat to set it; unticked stats use the game's defaults."
+          help="Times in ms. Unticked stats use the game's defaults."
         >
           <StatList
             pairs={form.modifiableParams}
@@ -290,7 +289,7 @@ const Firearm = () => {
 
         <Section
           title="Model and icon"
-          help="The game ships a Blender .khm exporter in its tools folder (tools/blender_3.1_khm_plugin.zip)."
+          help="The game's tools folder has a Blender .khm exporter."
         >
           <FileUpload equipmentForm={form} setEquipmentForm={setForm} />
           {form.renderObject3D?.model && !form.model3D && (

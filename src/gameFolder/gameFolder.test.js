@@ -1,11 +1,17 @@
 import fs from 'fs';
 import path from 'path';
-import { resolveGameFolder, writeModFolder } from './fileSystem.js';
+import { gamePath, readFile, resolveGameFolder, writeModFolder } from './fileSystem.js';
+import { WEAPON_KINDS, kindForCategory } from '../KHMConverter/helperPresets.js';
+import { KHMLoader } from '../KHMConverter/khmModel.js';
 import { copyForMod, loadGameLibrary } from './gameLibrary.js';
 import { MOD_TYPES, generatedFiles } from '../modTypes/index.js';
 import { addItem, createProject, validateProject } from '../project/projectModel.js';
 import { zipEntries } from '../project/projectZip.js';
 import { validateXml } from '../xml/xmlUtils.js';
+import { TextDecoder } from 'util';
+
+// jsdom has no TextDecoder; the KHM reader needs it for names
+global.TextDecoder = global.TextDecoder || TextDecoder;
 
 /* ---------- Folder handles for tests ---------- */
 
@@ -101,7 +107,14 @@ class DiskDir {
     if (!fs.existsSync(p)) throw new Error(`NotFound: ${name}`);
     return {
       kind: 'file',
-      getFile: async () => ({ name, text: async () => fs.readFileSync(p, 'utf8') }),
+      getFile: async () => ({
+        name,
+        text: async () => fs.readFileSync(p, 'utf8'),
+        arrayBuffer: async () => {
+          const bytes = fs.readFileSync(p);
+          return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length);
+        },
+      }),
     };
   }
 
@@ -121,6 +134,7 @@ const GAME = {
         <Bind eqp="MP5A"><to name="Assault"/><to name="919_MP5"/><to name="IronSights"/></Bind>
         <Firearm name="MP5A" inventoryBinding="PrimaryWeapon" category="rifle" tooltip="@firearm_mp5a_name">
           <ModifiableParams roundsPerMagazine="30"/>
+          <RenderObject3D model="data/models/weapons/mp5.khm" attachSlot="RightHand"/>
           <AttackTypes><AttackType name="Rangers_RapidFire" rangeMeters="7"/></AttackTypes>
         </Firearm>
       </Equipment>`,
@@ -185,6 +199,9 @@ describe('the game library', () => {
     const mp5 = entries.find((e) => e.name === 'MP5A');
     expect(mp5.display).toBe('MP5A5 SMG');
     expect(mp5.file).toBe('equipment/firearms_rifles.xml');
+    // the KHM converter lists game weapons of a kind by these
+    expect(mp5.category).toBe('rifle');
+    expect(mp5.model).toBe('data/models/weapons/mp5.khm');
   });
 
   it('uses the patched version when a later file redefines an item', async () => {
@@ -272,6 +289,20 @@ const gameDir = process.env.DK2_DIR || 'D:/Steam/steamapps/common/DoorKickers2';
     for (const unit of entries.filter((e) => e.type === 'squad')) {
       const squad = copyForMod('squad', await unit.build());
       expect(MOD_TYPES.squad.validate(squad).errors).toEqual([]);
+    }
+  });
+
+  it('has a readable reference model for every weapon kind', async () => {
+    const game = await resolveGameFolder(new DiskDir(gameDir));
+    const { entries } = await loadGameLibrary(game.data);
+    for (const kind of Object.keys(WEAPON_KINDS)) {
+      const weapons = entries.filter(
+        (e) => e.type === 'firearm' && e.model && kindForCategory(e.category) === kind,
+      );
+      expect(weapons.length).toBeGreaterThan(0);
+      const file = await readFile(game.data, gamePath(weapons[0].model));
+      const { model } = new KHMLoader(await file.arrayBuffer()).loadModel();
+      expect(model).toBeTruthy();
     }
   });
 });

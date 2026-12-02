@@ -9,9 +9,11 @@ import React, {
 } from 'react';
 import {
   forgetHandle,
+  gamePath,
   isSupported,
   loadHandle,
   permission,
+  readFile,
   resolveGameFolder,
   saveHandle,
   writeModFolder,
@@ -96,6 +98,13 @@ export const GameFolderProvider = ({ children }) => {
       error,
       modsFolderName,
       hasGameRoot: Boolean(handles.current.game?.root),
+
+      // A file from the game, by the path its XML uses ("data/models/x.khm")
+      readGameFile: async (path) => {
+        const data = handles.current.game?.data;
+        if (!data) throw new Error('Connect the game folder first.');
+        return readFile(data, gamePath(path));
+      },
 
       connect: async () => {
         try {

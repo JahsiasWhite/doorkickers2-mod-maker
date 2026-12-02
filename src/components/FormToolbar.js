@@ -153,14 +153,7 @@ const FormToolbar = ({ type, draft }) => {
           <Link to="/game" className="text-blue-400 hover:text-blue-300">
             Connect your game folder
           </Link>{' '}
-          to start from any of the game's {typeName} in one click.
-        </p>
-      )}
-
-      {modType.fromXml && (
-        <p className="text-xs text-gray-400">
-          Load a mod .zip or .xml, or a game file such as
-          data/equipment/various.xml to start from an existing item.
+          to start from a game item.
         </p>
       )}
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { KHMLoader } from './khmModel';
@@ -10,8 +10,10 @@ import {
   WEAPON_KINDS,
   disposeObject,
   helperColor,
+  kindForCategory,
 } from './helperPresets.js';
 import { Dot, NumberField, frameObject } from './ConverterParts.js';
+import { useGameFolder } from '../gameFolder/GameFolderContext.js';
 
 const OUTPUT = 'output.khm';
 const CUSTOM = '__custom__';
@@ -72,7 +74,31 @@ const GlbConverter = ({ stage }) => {
   const [customName, setCustomName] = useState('');
   const [message, setMessage] = useState('');
 
+  const [referenceKey, setReferenceKey] = useState(''); // picked game weapon
+
   const kindInfo = WEAPON_KINDS[kind];
+
+  // With the game connected, references come from its weapons of this kind.
+  // Several guns can share a model, so each model is listed once.
+  const game = useGameFolder();
+  const gameConnected = game.status === 'ready' && Boolean(game.library);
+  const gameWeapons = useMemo(() => {
+    if (!gameConnected) return [];
+    const byModel = new Map();
+    game.library.entries
+      .filter(
+        (e) =>
+          e.type === 'firearm' &&
+          e.model &&
+          kindForCategory(e.category) === kind,
+      )
+      .forEach((e) => {
+        if (!byModel.has(e.model.toLowerCase())) byModel.set(e.model.toLowerCase(), e);
+      });
+    return [...byModel.values()].sort((a, b) =>
+      (a.display || a.name).localeCompare(b.display || b.name),
+    );
+  }, [gameConnected, game.library, kind]);
 
   /* ---------- Keeping the panel in sync with the 3D objects ---------- */
 
@@ -114,6 +140,7 @@ const GlbConverter = ({ stage }) => {
     }
     referenceRef.current = null;
     setReferenceName('');
+    setReferenceKey('');
   };
 
   const clear = () => {
@@ -228,8 +255,8 @@ const GlbConverter = ({ stage }) => {
     setFileName(file.name);
     setMessage(
       looksLikeMeters
-        ? `Kept the model's size (${round(longest)} m). Check the muzzle points along the red arrow.`
-        : `Scaled to ${kindInfo.length} m, a typical ${kindInfo.label.toLowerCase()} length. Set the real length below, and check the muzzle points along the red arrow.`,
+        ? `Kept the model's size (${round(longest)} m).`
+        : `Scaled to ${kindInfo.length} m, a typical ${kindInfo.label.toLowerCase()} length.`,
     );
   };
 
@@ -260,7 +287,27 @@ const GlbConverter = ({ stage }) => {
   const loadReference = async (e) => {
     const file = e.target.files[0];
     e.target.value = '';
-    if (!file) return;
+    if (file) await showReference(file, file.name);
+  };
+
+  // Shows a game weapon's model, read from the connected game folder
+  const loadGameReference = async (key) => {
+    const entry = gameWeapons.find((w) => w.key === key);
+    if (!entry) return clearReference();
+    let file;
+    try {
+      file = await game.readGameFile(entry.model);
+    } catch (err) {
+      console.error(err);
+      setMessage(`Couldn't find ${entry.model} in the game folder.`);
+      return;
+    }
+    if (await showReference(file, entry.display || entry.name)) {
+      setReferenceKey(key);
+    }
+  };
+
+  const showReference = async (file, label) => {
     clearReference();
 
     let model;
@@ -269,7 +316,7 @@ const GlbConverter = ({ stage }) => {
     } catch (err) {
       console.error(err);
       setMessage(`Couldn't read ${file.name} as a KHM model.`);
-      return;
+      return false;
     }
 
     const mesh = buildMesh(
@@ -284,8 +331,9 @@ const GlbConverter = ({ stage }) => {
     const orbs = helperOrbs(model, 0.008, 0.6);
     stage.scene.add(mesh, ...orbs);
     referenceRef.current = { mesh, orbs };
-    setReferenceName(file.name);
+    setReferenceName(label);
     if (!glbRef.current) frameObject(stage, mesh);
+    return true;
   };
 
   // Places a helper of each name the reference has, at the same spot
@@ -479,8 +527,7 @@ const GlbConverter = ({ stage }) => {
           <>
             <h3>Orientation</h3>
             <p className="panel-hint">
-              Game weapons point the muzzle along the red arrow (+X) with the
-              top along green (+Y). Helpers turn with the model.
+              Muzzle along the red arrow, top along green.
             </p>
             <div className="button-grid">
               <button type="button" onClick={() => rotate('y', 90)}>
@@ -511,8 +558,7 @@ const GlbConverter = ({ stage }) => {
 
             <h3>Origin</h3>
             <p className="panel-hint">
-              The origin is where the weapon attaches to the hand, near the
-              grip.
+              Where the weapon attaches to the hand, near the grip.
             </p>
             <div className="helper-xyz">
               {['X', 'Y', 'Z'].map((axis, i) => (
@@ -535,15 +581,38 @@ const GlbConverter = ({ stage }) => {
 
         <h3>Reference model</h3>
         <p className="panel-hint">
-          Optional: load a game .khm (data/models/weapons) to line yours up
-          against, and copy its helper positions.
+          Optional: a game weapon to line yours up against.
         </p>
-        <input
-          type="file"
-          id="referenceInput"
-          accept=".khm"
-          onChange={loadReference}
-        />
+        {gameConnected ? (
+          <select
+            id="referenceSelect"
+            aria-label="Reference weapon"
+            value={
+              gameWeapons.some((w) => w.key === referenceKey)
+                ? referenceKey
+                : ''
+            }
+            onChange={(e) => loadGameReference(e.target.value)}
+          >
+            <option value="">
+              {gameWeapons.length
+                ? `Pick a game ${kindInfo.label.split(' ')[0].toLowerCase()}…`
+                : 'No game weapons of this kind'}
+            </option>
+            {gameWeapons.map((w) => (
+              <option key={w.key} value={w.key}>
+                {w.display || w.name}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <input
+            type="file"
+            id="referenceInput"
+            accept=".khm"
+            onChange={loadReference}
+          />
+        )}
         {referenceName && (
           <>
             <p className="loaded-file">Reference {referenceName}</p>
@@ -564,8 +633,7 @@ const GlbConverter = ({ stage }) => {
 
         <h3>Helpers</h3>
         <p className="panel-hint">
-          Attachment points the game looks for by name. Pick one, then drag it
-          into place or type its position in meters.
+          Pick one, then drag it into place or type its position.
         </p>
 
         <div className="add-helper">
@@ -605,7 +673,7 @@ const GlbConverter = ({ stage }) => {
         </div>
         <p className="panel-hint">
           {choice === CUSTOM
-            ? 'Any name works, but the game only reacts to names its code looks for.'
+            ? 'The game only uses names it knows.'
             : HELPER_PRESETS.find((p) => p.name === choice)?.description}
         </p>
         {customUnknown && (

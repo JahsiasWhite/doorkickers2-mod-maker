@@ -221,8 +221,7 @@ const AttackTypesEditor = ({ form, setForm }) => {
         <div>
           <h4 className="font-semibold text-white">New attack types</h4>
           <p className="text-sm text-gray-400">
-            Define your own fire mode, then pick it in a row above. A new one
-            starts as a copy of the first row's attack type.
+            Define your own fire mode, then pick it in a row above.
           </p>
         </div>
         {custom.map((at, i) => (

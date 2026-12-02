@@ -143,10 +143,6 @@ const KhmViewer = ({ stage }) => {
 
       <div className="ui-panel" id="khmPanel">
         <h2>View a KHM model</h2>
-        <p className="panel-hint">
-          Open a model from the game's data/models folder (or one you exported)
-          to check its size and helpers.
-        </p>
         <label htmlFor="fileInput">KHM file</label>
         <input type="file" id="fileInput" accept=".khm" onChange={loadKhm} />
         {info && <p className="loaded-file">Showing {info.fileName}</p>}

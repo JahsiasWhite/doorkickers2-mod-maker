@@ -34,7 +34,7 @@ const MuzzleSoundEditor = ({ form, setForm }) => {
   return (
     <Section
       title="Muzzle flash and sounds"
-      help="Names come from the game's own weapons. Type to search; leave a sound empty to have none."
+      help="Leave a sound empty for none."
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Field label="Muzzle light">

@@ -112,6 +112,17 @@ export const WEAPON_KINDS = {
   },
 };
 
+// The weapon kind for a firearm's category in the game's XML, or null
+// (e.g. melee). Faction variants like "opforrifle" or "uslmg" count too.
+export const kindForCategory = (category = '') => {
+  const c = category.toLowerCase();
+  if (c.endsWith('pistol')) return 'pistol';
+  if (c.endsWith('shotgun')) return 'shotgun';
+  if (c === 'rpg' || c.endsWith('launcher')) return 'launcher';
+  if (/(rifle|lmg|dmr|smg)$/.test(c)) return 'rifle';
+  return null;
+};
+
 // A stable color for each helper name
 export const helperColor = (name) => {
   const hash = [...name].reduce((acc, c) => acc + c.charCodeAt(0), 0);

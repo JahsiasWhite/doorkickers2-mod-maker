@@ -79,6 +79,10 @@ export const readFile = async (dir, path) => {
   return (await folder.getFileHandle(name)).getFile();
 };
 
+// A path from the game's XML ("data\models\x.khm") made relative to data/
+export const gamePath = (xmlPath) =>
+  xmlPath.replace(/\\/g, '/').replace(/^data\//i, '');
+
 // Files in a folder (not subfolders) whose name matches `pattern`
 export const listFiles = async (dir, pattern = /./) => {
   const names = [];

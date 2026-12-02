@@ -58,9 +58,7 @@ const ConnectPanel = () => {
           Your browser can't open folders.
         </p>
         <p className="text-gray-400 text-sm">
-          Connecting your game folder works in Chrome and Edge. You can still
-          import single files with the Import button in each editor, and
-          download your mod as a zip.
+          Connecting your game folder works in Chrome and Edge.
         </p>
       </div>
     );
@@ -98,20 +96,11 @@ const ConnectPanel = () => {
     <div className={`${panelClass} space-y-3`}>
       <p className="text-gray-300">
         Pick your <span className="text-white font-medium">DoorKickers2</span>{' '}
-        folder, for example{' '}
-        <code className="text-gray-200">
-          D:\Steam\steamapps\common\DoorKickers2
-        </code>
-        . (In Steam: right-click the game, Manage, Browse local files.)
+        folder (in Steam: right-click the game, Manage, Browse local files).
       </p>
-      <ul className="text-sm text-gray-400 list-disc pl-5 space-y-1">
-        <li>
-          Then copy any weapon, ammo, scope, armor, squad or game setting into
-          your mod with one click.
-        </li>
-        <li>Files are read on your computer. Nothing is uploaded.</li>
-        <li>The site only asks to write when you install a mod.</li>
-      </ul>
+      <p className="text-sm text-gray-400">
+        Files are read on your computer. Nothing is uploaded.
+      </p>
       <button
         type="button"
         onClick={game.connect}

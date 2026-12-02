@@ -55,7 +55,9 @@ const displayName = (node, strings) => {
 /**
  * Reads the game folder (the `data` directory handle).
  * Returns { entries, counts, stats } where each entry is
- *   { key, type, name, display, file, build() }
+ *   { key, type, name, display, file, category, model, build() }
+ * (category and model are set for firearms, e.g. "rifle" and
+ * "data/models/weapons/m4.khm")
  * and build() resolves to the item's form values, ready for an editor.
  */
 export const loadGameLibrary = async (data) => {
@@ -85,6 +87,11 @@ export const loadGameLibrary = async (data) => {
         name: candidate.label,
         display: displayName(candidate.node, strings),
         file: fileOf.get(candidate.node.ownerDocument) || '',
+        category: candidate.node.getAttribute('category') || '',
+        model:
+          candidate.node
+            .getElementsByTagName('RenderObject3D')[0]
+            ?.getAttribute('model') || '',
         build: candidate.build,
       });
     });
