@@ -1,13 +1,13 @@
 import React from 'react';
 import { humanParams } from '../modTypes/gameSettings.js';
 import useItemForm from '../hooks/useItemForm.js';
-import FormToolbar from '../components/FormToolbar.js';
+import FormToolbar from '../components/FormToolbar.jsx';
 
 import HumanParameters from '../constants/HumanParameters.js';
 
-import XmlPreview from '../components/XmlPreview.js';
-import Checklist from '../components/Checklist.js';
-import BackButton from '../components/BackButton.js';
+import XmlPreview from '../components/XmlPreview.jsx';
+import Checklist from '../components/Checklist.jsx';
+import BackButton from '../components/BackButton.jsx';
 
 const HumanParams = () => {
   const [equipmentForm, setEquipmentForm, draft] = useItemForm(humanParams);

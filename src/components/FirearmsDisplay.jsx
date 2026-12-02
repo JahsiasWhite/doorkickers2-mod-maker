@@ -1,4 +1,4 @@
-import Checklist from './Checklist.js';
+import Checklist from './Checklist.jsx';
 import {
   FirearmsCIA,
   FirearmsEnemy,

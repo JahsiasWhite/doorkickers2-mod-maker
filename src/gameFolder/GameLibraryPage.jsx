@@ -1,15 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useGameFolder } from './GameFolderContext.js';
+import { useGameFolder } from './GameFolderContext.jsx';
 import { copyForMod } from './gameLibrary.js';
-import { useProject } from '../project/ProjectContext.js';
+import { useProject } from '../project/ProjectContext.jsx';
 import { isSingleton } from '../project/projectModel.js';
 import { getModType } from '../modTypes/index.js';
 import { editorPath } from '../routes.js';
 import {
   inputClass,
   smallButtonClass,
-} from '../components/editor/EditorParts.js';
+} from '../components/editor/EditorParts.jsx';
 
 const TYPE_ORDER = [
   'firearm',

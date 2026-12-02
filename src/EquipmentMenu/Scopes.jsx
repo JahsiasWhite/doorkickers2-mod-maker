@@ -1,20 +1,20 @@
 import React from 'react';
 import scope from '../modTypes/scope.js';
 import useItemForm from '../hooks/useItemForm.js';
-import FormToolbar from '../components/FormToolbar.js';
+import FormToolbar from '../components/FormToolbar.jsx';
 
 import ModifiableParams from '../constants/ModifiableParams.js';
 import MobilityModifiers from '../constants/MobilityModifiers.js';
 import EquipmentModifier from '../constants/EquipmentModifier.js';
 import AttackTypeModifier from '../constants/AttackTypeModifier.js';
 
-import SingleInput from '../components/SingleInput.js';
-import XmlPreview from '../components/XmlPreview.js';
-import Checklist from '../components/Checklist.js';
-import FileUpload from '../components/FileUpload.js';
+import SingleInput from '../components/SingleInput.jsx';
+import XmlPreview from '../components/XmlPreview.jsx';
+import Checklist from '../components/Checklist.jsx';
+import FileUpload from '../components/FileUpload.jsx';
 // import Firearms from '../constants/Firearms.js';
-import BackButton from '../components/BackButton.js';
-import FirearmsDisplay from '../components/FirearmsDisplay.js';
+import BackButton from '../components/BackButton.jsx';
+import FirearmsDisplay from '../components/FirearmsDisplay.jsx';
 
 const EquipmentForm = () => {
   const [equipmentForm, setEquipmentForm, draft] = useItemForm(scope);

@@ -9,10 +9,10 @@ import useItemForm from '../hooks/useItemForm.js';
 import gameData from '../constants/gameData.json';
 import { ALL_FIREARMS } from '../constants/Firearms.js';
 import Scopes from '../constants/Scopes.js';
-import BackButton from '../components/BackButton.js';
-import FormToolbar from '../components/FormToolbar.js';
-import XmlPreview from '../components/XmlPreview.js';
-import SingleFileUpload from '../components/SingleFileUpload.js';
+import BackButton from '../components/BackButton.jsx';
+import FormToolbar from '../components/FormToolbar.jsx';
+import XmlPreview from '../components/XmlPreview.jsx';
+import SingleFileUpload from '../components/SingleFileUpload.jsx';
 import {
   ComboInput,
   Field,
@@ -20,7 +20,7 @@ import {
   Select,
   inputClass,
   smallButtonClass,
-} from '../components/editor/EditorParts.js';
+} from '../components/editor/EditorParts.jsx';
 
 const PRESETS = gameData.trooperClasses;
 const ALL_EQUIPMENT = [

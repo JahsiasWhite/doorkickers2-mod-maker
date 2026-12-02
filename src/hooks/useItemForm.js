@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import usePersistentForm from './usePersistentForm.js';
-import { useProject } from '../project/ProjectContext.js';
+import { useProject } from '../project/ProjectContext.jsx';
 
 /**
  * Form state for an editor page.

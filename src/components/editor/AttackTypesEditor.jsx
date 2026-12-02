@@ -10,7 +10,7 @@ import {
   StatList,
   inputClass,
   smallButtonClass,
-} from './EditorParts.js';
+} from './EditorParts.jsx';
 
 const BUILT_IN = new Map(gameData.attackTypes.map((a) => [a.name, a]));
 const ATTACK_PARAM_KEYS = Object.keys(ATTACK_TYPE_HELP);

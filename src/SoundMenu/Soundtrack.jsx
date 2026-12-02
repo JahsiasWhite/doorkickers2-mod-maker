@@ -8,12 +8,12 @@
 
 import React from 'react';
 import useItemForm from '../hooks/useItemForm.js';
-import FormToolbar from '../components/FormToolbar.js';
+import FormToolbar from '../components/FormToolbar.jsx';
 import { soundtrack } from '../modTypes/media.js';
 
-import XmlPreview from '../components/XmlPreview.js';
-import BackButton from '../components/BackButton.js';
-import SingleFileUpload from '../components/SingleFileUpload.js';
+import XmlPreview from '../components/XmlPreview.jsx';
+import BackButton from '../components/BackButton.jsx';
+import SingleFileUpload from '../components/SingleFileUpload.jsx';
 
 // How many upload slots each list gets
 const SLOTS = { soundtracks: 9, winSounds: 2, loseSounds: 2 };

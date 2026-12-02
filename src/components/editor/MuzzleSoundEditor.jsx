@@ -1,7 +1,7 @@
 import React from 'react';
 import gameData from '../../constants/gameData.json';
 import { SOUND_SLOTS } from '../../modTypes/firearm.js';
-import { ComboInput, Field, Section, smallButtonClass } from './EditorParts.js';
+import { ComboInput, Field, Section, smallButtonClass } from './EditorParts.jsx';
 
 const SOUND_HELP = {
   Equip: 'Taking the weapon out.',

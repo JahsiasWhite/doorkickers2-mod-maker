@@ -1,5 +1,5 @@
 import React from 'react';
-import ProjectPanel from './ProjectPanel.js';
+import ProjectPanel from './ProjectPanel.jsx';
 import { generatedFiles } from '../modTypes/index.js';
 import { validateXml } from '../xml/xmlUtils.js';
 

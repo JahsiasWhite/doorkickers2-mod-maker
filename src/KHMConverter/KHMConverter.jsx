@@ -1,8 +1,8 @@
 import React, { useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import useThreeStage from './useThreeStage.js';
-import KhmViewer from './KhmViewer.js';
-import GlbConverter from './GlbConverter.js';
+import KhmViewer from './KhmViewer.jsx';
+import GlbConverter from './GlbConverter.jsx';
 
 import './KHMConverter.css';
 

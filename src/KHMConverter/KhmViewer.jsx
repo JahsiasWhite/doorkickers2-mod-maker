@@ -4,7 +4,7 @@ import { DDSLoader } from 'three/examples/jsm/loaders/DDSLoader.js';
 import { KHMLoader } from './khmModel';
 import { disposeObject, PRESET_NAMES } from './helperPresets.js';
 import { buildMesh, helperOrbs } from './khmMesh.js';
-import { Dot, Toggle, formatMeters, frameObject } from './ConverterParts.js';
+import { Dot, Toggle, formatMeters, frameObject } from './ConverterParts.jsx';
 
 const round = (n) => Math.round(n * 1000) / 1000;
 

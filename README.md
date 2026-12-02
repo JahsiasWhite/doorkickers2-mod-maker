@@ -32,18 +32,26 @@ Try it at: [dk2modmaker.com](https://dk2modmaker.com/)
 
 ## Getting Started
 
+Needs Node 22.13 or newer. Built with [Vite](https://vite.dev/).
+
 ```bash
 npm install
 npm run start
 ```
 
+The dev server runs at http://localhost:3000.
+
 ## Tests
+
+Tests run with [Vitest](https://vitest.dev/). `npm test` runs them once; `npm run test:watch` reruns on changes.
 
 ```bash
 npm test
 ```
 
 ## Build for Production
+
+The site is written to `build/`. `npm run preview` serves that build locally.
 
 ```bash
 npm run build

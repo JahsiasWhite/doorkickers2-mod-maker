@@ -1,19 +1,19 @@
 import React from 'react';
 
-import Ammo from './EquipmentMenu/Ammo.js';
-import Armor from './EquipmentMenu/Armor.js';
-import Firearm from './EquipmentMenu/Firearm.js';
-import Scopes from './EquipmentMenu/Scopes.js';
-import HumanParams from './GameSettingsMenu/HumanParams.js';
-import SoundRanges from './GameSettingsMenu/SoundRanges.js';
-import XPTables from './GameSettingsMenu/XPTables.js';
-import Textures from './TextureMenu/Textures.js';
-import Soundtrack from './SoundMenu/Soundtrack.js';
-import SquadCreator from './SquadMenu/SquadCreator.js';
-import HowToUseMods from './HowToUseMods.js';
+import Ammo from './EquipmentMenu/Ammo.jsx';
+import Armor from './EquipmentMenu/Armor.jsx';
+import Firearm from './EquipmentMenu/Firearm.jsx';
+import Scopes from './EquipmentMenu/Scopes.jsx';
+import HumanParams from './GameSettingsMenu/HumanParams.jsx';
+import SoundRanges from './GameSettingsMenu/SoundRanges.jsx';
+import XPTables from './GameSettingsMenu/XPTables.jsx';
+import Textures from './TextureMenu/Textures.jsx';
+import Soundtrack from './SoundMenu/Soundtrack.jsx';
+import SquadCreator from './SquadMenu/SquadCreator.jsx';
+import HowToUseMods from './HowToUseMods.jsx';
 
 // Lazy load the KHMConverter component to avoid downloading THREE.js until needed
-const KHMConverter = React.lazy(() => import('./KHMConverter/KHMConverter.js'));
+const KHMConverter = React.lazy(() => import('./KHMConverter/KHMConverter.jsx'));
 
 /**
  * Every page in the app. A section either has its own `Component`, or a list

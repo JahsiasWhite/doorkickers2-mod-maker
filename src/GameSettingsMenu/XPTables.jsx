@@ -1,13 +1,13 @@
 import React from 'react';
 import { xpTables } from '../modTypes/gameSettings.js';
 import useItemForm from '../hooks/useItemForm.js';
-import FormToolbar from '../components/FormToolbar.js';
+import FormToolbar from '../components/FormToolbar.jsx';
 
 import XPGainTable from '../constants/XPGainTable.js';
 
-import XmlPreview from '../components/XmlPreview.js';
-import Checklist from '../components/Checklist.js';
-import BackButton from '../components/BackButton.js';
+import XmlPreview from '../components/XmlPreview.jsx';
+import Checklist from '../components/Checklist.jsx';
+import BackButton from '../components/BackButton.jsx';
 
 const XPTables = () => {
   const [equipmentForm, setEquipmentForm, draft] = useItemForm(xpTables);

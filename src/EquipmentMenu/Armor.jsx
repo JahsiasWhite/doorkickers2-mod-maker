@@ -1,7 +1,7 @@
 import React from 'react';
 import armor from '../modTypes/armor.js';
 import useItemForm from '../hooks/useItemForm.js';
-import FormToolbar from '../components/FormToolbar.js';
+import FormToolbar from '../components/FormToolbar.jsx';
 
 import Classes from '../constants/Classes.js';
 import ModifiableParams from '../constants/ModifiableParams.js';
@@ -9,14 +9,14 @@ import MobilityModifiers from '../constants/MobilityModifiers.js';
 import EquipmentModifier from '../constants/EquipmentModifier.js';
 import AttackTypeModifier from '../constants/AttackTypeModifier.js';
 
-import SingleInput from '../components/SingleInput.js';
-import XmlPreview from '../components/XmlPreview.js';
-import Checklist from '../components/Checklist.js';
-import ClassesChecklist from '../components/ClassesChecklist.js';
+import SingleInput from '../components/SingleInput.jsx';
+import XmlPreview from '../components/XmlPreview.jsx';
+import Checklist from '../components/Checklist.jsx';
+import ClassesChecklist from '../components/ClassesChecklist.jsx';
 import ProtectionArc from '../constants/ProtectionArc.js';
-import ProtectionArcChecklist from '../components/ProtectionArcChecklist.js';
-import BackButton from '../components/BackButton.js';
-import SingleFileUpload from '../components/SingleFileUpload.js';
+import ProtectionArcChecklist from '../components/ProtectionArcChecklist.jsx';
+import BackButton from '../components/BackButton.jsx';
+import SingleFileUpload from '../components/SingleFileUpload.jsx';
 
 const Armor = () => {
   const [equipmentForm, setEquipmentForm, draft] = useItemForm(armor);

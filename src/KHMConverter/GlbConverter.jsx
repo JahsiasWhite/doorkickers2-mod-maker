@@ -13,8 +13,8 @@ import {
   helperColor,
   kindForCategory,
 } from './helperPresets.js';
-import { Dot, NumberField, frameObject } from './ConverterParts.js';
-import { useGameFolder } from '../gameFolder/GameFolderContext.js';
+import { Dot, NumberField, frameObject } from './ConverterParts.jsx';
+import { useGameFolder } from '../gameFolder/GameFolderContext.jsx';
 
 const OUTPUT = 'output.khm';
 const CUSTOM = '__custom__';

@@ -8,14 +8,14 @@ import {
   useParams,
 } from 'react-router-dom';
 import './App.css';
-import Card from './components/Card.js';
-import BackButton from './components/BackButton.js';
-import Header from './components/Header.js';
+import Card from './components/Card.jsx';
+import BackButton from './components/BackButton.jsx';
+import Header from './components/Header.jsx';
 import SECTIONS from './routes.js';
-import { ProjectProvider, useProject } from './project/ProjectContext.js';
-import ModProjectPage from './project/ModProjectPage.js';
-import { GameFolderProvider } from './gameFolder/GameFolderContext.js';
-import GameLibraryPage from './gameFolder/GameLibraryPage.js';
+import { ProjectProvider, useProject } from './project/ProjectContext.jsx';
+import ModProjectPage from './project/ModProjectPage.jsx';
+import { GameFolderProvider } from './gameFolder/GameFolderContext.jsx';
+import GameLibraryPage from './gameFolder/GameLibraryPage.jsx';
 
 const SITE_NAME = 'Doorkickers 2 Mod Maker';
 

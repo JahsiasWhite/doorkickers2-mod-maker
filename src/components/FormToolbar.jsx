@@ -2,9 +2,9 @@ import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { findImportCandidates, readImportFile } from '../modImport.js';
 import { getModType } from '../modTypes/index.js';
-import { useGameFolder } from '../gameFolder/GameFolderContext.js';
+import { useGameFolder } from '../gameFolder/GameFolderContext.jsx';
 import { copyForMod } from '../gameFolder/gameLibrary.js';
-import { ComboInput } from './editor/EditorParts.js';
+import { ComboInput } from './editor/EditorParts.jsx';
 
 const buttonClass =
   'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors duration-200';

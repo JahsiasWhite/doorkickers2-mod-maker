@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useProject } from '../project/ProjectContext.js';
-import { useGameFolder } from '../gameFolder/GameFolderContext.js';
+import { useProject } from '../project/ProjectContext.jsx';
+import { useGameFolder } from '../gameFolder/GameFolderContext.jsx';
 
 // Top bar on every page, with a shortcut to the mod being built
 const Header = () => {

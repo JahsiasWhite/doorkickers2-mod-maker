@@ -1,7 +1,7 @@
 import React from 'react';
 import firearm, { defaultModelSlot } from '../modTypes/firearm.js';
 import useItemForm from '../hooks/useItemForm.js';
-import FormToolbar from '../components/FormToolbar.js';
+import FormToolbar from '../components/FormToolbar.jsx';
 
 import Classes from '../constants/Classes.js';
 import Ammo from '../constants/Ammo.js';
@@ -13,14 +13,14 @@ import {
   MOBILITY_HELP,
 } from '../constants/fieldHelp.js';
 
-import XmlPreview from '../components/XmlPreview.js';
-import Checklist from '../components/Checklist.js';
-import FileUpload from '../components/FileUpload.js';
-import ClassesChecklist from '../components/ClassesChecklist.js';
-import BackButton from '../components/BackButton.js';
-import SingleFileUpload from '../components/SingleFileUpload.js';
-import AttackTypesEditor from '../components/editor/AttackTypesEditor.js';
-import MuzzleSoundEditor from '../components/editor/MuzzleSoundEditor.js';
+import XmlPreview from '../components/XmlPreview.jsx';
+import Checklist from '../components/Checklist.jsx';
+import FileUpload from '../components/FileUpload.jsx';
+import ClassesChecklist from '../components/ClassesChecklist.jsx';
+import BackButton from '../components/BackButton.jsx';
+import SingleFileUpload from '../components/SingleFileUpload.jsx';
+import AttackTypesEditor from '../components/editor/AttackTypesEditor.jsx';
+import MuzzleSoundEditor from '../components/editor/MuzzleSoundEditor.jsx';
 import {
   ComboInput,
   Field,
@@ -28,7 +28,7 @@ import {
   Select,
   StatList,
   inputClass,
-} from '../components/editor/EditorParts.js';
+} from '../components/editor/EditorParts.jsx';
 
 const STAT_KEYS = Object.keys(FIREARM_STAT_HELP);
 const AI_PARAM_KEYS = [

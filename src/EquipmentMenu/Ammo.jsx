@@ -1,13 +1,13 @@
 import React from 'react';
 import ammo, { isSilenced } from '../modTypes/ammo.js';
 import useItemForm from '../hooks/useItemForm.js';
-import FormToolbar from '../components/FormToolbar.js';
+import FormToolbar from '../components/FormToolbar.jsx';
 
-import SingleInput from '../components/SingleInput.js';
-import XmlPreview from '../components/XmlPreview.js';
-import FileUpload from '../components/FileUpload.js';
-import BackButton from '../components/BackButton.js';
-import FirearmsDisplay from '../components/FirearmsDisplay.js';
+import SingleInput from '../components/SingleInput.jsx';
+import XmlPreview from '../components/XmlPreview.jsx';
+import FileUpload from '../components/FileUpload.jsx';
+import BackButton from '../components/BackButton.jsx';
+import FirearmsDisplay from '../components/FirearmsDisplay.jsx';
 
 const Ammo = () => {
   const [equipmentForm, setEquipmentForm, draft] = useItemForm(ammo);

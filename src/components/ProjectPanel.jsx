@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useProject } from '../project/ProjectContext.js';
+import { useProject } from '../project/ProjectContext.jsx';
 import { isSingleton } from '../project/projectModel.js';
 import { getModType } from '../modTypes/index.js';
 import { editorPath } from '../routes.js';

@@ -1,13 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useProject } from './ProjectContext.js';
+import { useProject } from './ProjectContext.jsx';
 import { exportFileName, itemName, validateProject } from './projectModel.js';
 import { projectToZip, readModFile } from './projectZip.js';
 import { getModType } from '../modTypes/index.js';
 import SECTIONS, { editorPath } from '../routes.js';
-import SingleInput from '../components/SingleInput.js';
-import SingleFileUpload from '../components/SingleFileUpload.js';
-import { useGameFolder } from '../gameFolder/GameFolderContext.js';
+import SingleInput from '../components/SingleInput.jsx';
+import SingleFileUpload from '../components/SingleFileUpload.jsx';
+import { useGameFolder } from '../gameFolder/GameFolderContext.jsx';
 
 /**
  * One-click install: writes the mod straight into the game's mods folder
